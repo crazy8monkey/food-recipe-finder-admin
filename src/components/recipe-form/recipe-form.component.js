@@ -86,7 +86,7 @@ class RecipeForm extends React.Component {
 
     handleSubmit = (event)=> {
         event.preventDefault();
-     }
+    }
 
     render() {
         const { name, reference, ingredients, instructions } = this.state;
@@ -114,7 +114,7 @@ class RecipeForm extends React.Component {
             </Grid>
             
             <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
-              <Grid container style={{margin: '10px 0px 20px 0px'}}>
+              <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
                 <Grid item xs={10}>
                   <Typography variant="h4">
                     Ingredients  
@@ -152,7 +152,7 @@ class RecipeForm extends React.Component {
             </Paper>
             
             <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
-              <Grid container style={{margin: '10px 0px 20px 0px'}}>
+              <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
                 <Grid item xs={10}>
                   <Typography variant="h4">
                     Instructions

@@ -6,6 +6,15 @@ import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
 
 import RecipeForm from '../../components/recipe-form/recipe-form.component';
+import { useNavigate } from 'react-router-dom';
+
+function withNavigate(Component) {
+  function ComponentWithRouter(props) {
+    const navigate = useNavigate();
+    return <Component {...{ navigate}} />
+  }
+  return ComponentWithRouter
+}
 
 class AddRecipe extends React.Component {
   
@@ -20,10 +29,15 @@ class AddRecipe extends React.Component {
     this.childRef = React.createRef();
   }
 
+  closeSnackBar = () => {
+    this.setState({ snackBar: false });
+  }
+
   submitRecipe = e => {
+    const { navigate } = this.props;
     this.childRef.current.handleSubmit(e);
     RecipeService.Add(this.childRef.current.state).then((response) => {
-      // deal with this later
+      navigate(`/edit/${response.recipe}`);
     });
   }
 
@@ -37,4 +51,6 @@ class AddRecipe extends React.Component {
   }
 }
 
-export default AddRecipe;
+const HOCAddRecipe = withNavigate(AddRecipe);
+
+export default HOCAddRecipe;

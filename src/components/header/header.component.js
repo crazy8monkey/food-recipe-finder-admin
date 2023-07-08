@@ -5,20 +5,32 @@ import Button from '@mui/material/Button';
 
 import './header.component.styles.scss';
 
-class Header extends React.Component {
-  
-  render() {
-    return(
-        <div className="buttonWrapper">
-            <Link to="">
-              <Button variant="text">RECIPES</Button>
-            </Link>
-            <Link to="add">
-              <Button variant="text">ADD RECIPE</Button>
-            </Link>
-        </div>
-    )
+import { useNavigate } from 'react-router-dom';
+
+const Header = () => {
+  const navigate = useNavigate();
+
+  const logout = () => {
+    localStorage.removeItem('admin_token');
+    navigate(`/`);
   }
+
+  return (
+    <div className="buttonWrapper">
+      {localStorage.getItem("admin_token") != null &&
+        <>
+          <Link to="recipes">
+            <Button variant="text">RECIPES</Button>
+          </Link>
+          <Link to="add">
+            <Button variant="text">ADD RECIPE</Button>
+          </Link>
+          <Button variant="text">SEARCH RESULTS</Button>
+          <Button variant="text" onClick={logout}>LOGOUT</Button>
+        </>              
+      }
+    </div>
+  );
 }
 
 export default Header;
