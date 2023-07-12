@@ -16,8 +16,6 @@ import RecipeService from '../../services/recipe.service';
 
 import './recipes.component.styles.scss';
 
-
-
 class Recipes extends React.Component {
   
   constructor(props) {
@@ -26,7 +24,6 @@ class Recipes extends React.Component {
       recipes: [],
       snackBar: false
     }
-    console.log(props);
   }
 
   componentDidMount() {

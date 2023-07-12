@@ -2,8 +2,7 @@ import axios from "axios"
 //import TokenService from './token.service';
 
 const instance = axios.create({
-  baseURL: "http://api.foodrecipefinder.com/",
-  //baseURL: "http://127.0.0.1:5001/",
+  baseURL: "http://127.0.0.1:5001",
   headers: {
     "Content-Type": "application/json",
     "Authorization": `Bearer ${localStorage.getItem("admin_token")}`

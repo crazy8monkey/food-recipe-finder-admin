@@ -25,7 +25,9 @@ const Header = () => {
           <Link to="add">
             <Button variant="text">ADD RECIPE</Button>
           </Link>
-          <Button variant="text">SEARCH RESULTS</Button>
+          <Link to="search-results">
+            <Button variant="text">SEARCH RESULTS</Button>
+          </Link>
           <Button variant="text" onClick={logout}>LOGOUT</Button>
         </>              
       }
