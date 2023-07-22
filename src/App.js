@@ -10,10 +10,19 @@ import EditRecipe from './pages/edit-recipe/edit-recipe.component';
 import AddRecipe from './pages/add-recipe/add-recipe.component';
 import Login from './pages/login/login.component'
 import SearchResults from './pages/search-results/search-results.component'
-
+import Snackbar from '@mui/material/Snackbar';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { appMessageState } from './state/app'
 
 
 function App() {
+  const currentAppMessage = useRecoilValue(appMessageState);
+  const setAppMessage = useSetRecoilState(appMessageState)
+
+  const closeSnackBar = () => {
+    setAppMessage((oldMessage) => "");
+  }
+
   return (
     <>
       {localStorage.getItem("admin_token") != null && 
@@ -28,6 +37,15 @@ function App() {
           <Route path="/edit/:id" element={<EditRecipe />} />
         </Route>        
       </Routes>
+      <Snackbar
+        anchorOrigin= {{
+          vertical: 'top',
+            horizontal: 'center',
+          }}
+          open={currentAppMessage != ""}
+          onClose={closeSnackBar}
+          message={currentAppMessage}
+      />
     </>    
   );
 }

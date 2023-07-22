@@ -6,7 +6,7 @@ class RecipeService {
     return api.get(apiUrl).then((resp) => resp.data).then((resp) => resp.data);
   }
   Add(data) {
-    return api.post(apiUrl, data).then((resp) => resp.data)
+    return api.post(apiUrl, data).then((resp) => resp.data).then((resp) => resp.data);
   }
   Get(id) {
     return api.get(`${apiUrl}/${id}`).then((resp) => resp.data).then((resp) => resp.data);

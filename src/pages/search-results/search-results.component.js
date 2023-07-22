@@ -12,11 +12,15 @@ import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 import SearchResultsService from '../../services/search-results.service';
+import { useSetRecoilState } from 'recoil';
+
+import { appMessageState } from '../../state/app'
 
 
 const SearchResults = () => {
 
     const [searchResults, setSearchResults] = useState([]);
+    const setAppMessage = useSetRecoilState(appMessageState);
     
     useEffect(() => {
         SearchResultsService.List().then((results) => {
@@ -29,7 +33,8 @@ const SearchResults = () => {
             const newSearchResults = searchResults
             const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
             newSearchResults.splice(searchResultIndex, 1);
-            setSearchResults(prevSearchResults => ([...prevSearchResults, ...newSearchResults]));
+            setSearchResults(prevSearchResults => ([...newSearchResults]));
+            setAppMessage((oldMessage) => "Search Result Removed");
         });
     }
 

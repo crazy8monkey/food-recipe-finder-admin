@@ -1,5 +1,5 @@
 
-import React from 'react';
+import { useEffect, useState } from 'react';
 
 import Box from '@mui/material/Box';
 import List from '@mui/material/List';
@@ -9,84 +9,61 @@ import ListItemButton from '@mui/material/ListItemButton';
 import IconButton from '@mui/material/IconButton';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
-import Snackbar from '@mui/material/Snackbar';
 import Container from '@mui/material/Container';
 
 import RecipeService from '../../services/recipe.service';
 
 import './recipes.component.styles.scss';
+import { useSetRecoilState } from 'recoil';
+import { appMessageState } from '../../state/app'
 
-class Recipes extends React.Component {
-  
-  constructor(props) {
-    super(props);
-    this.state = {
-      recipes: [],
-      snackBar: false
-    }
-  }
+const Recipes = () => {
+  const [recipes, setRecipes] = useState([]);
+  const setAppMessage = useSetRecoilState(appMessageState);
 
-  componentDidMount() {
+  useEffect(() => {
     RecipeService.List().then((recipes) => {
-      this.setState({ recipes });
+      setRecipes(recipes);
     });
-  }
+  }, []);
 
-  removeRecipe = id => {
-    const { recipes } = this.state;
+  const removeRecipe = id => {
     RecipeService.Remove(id).then((response) => {
-      const recipeIndex = recipes.findIndex((recipe) => recipe.recipe_id === id);
-      recipes.splice(recipeIndex, 1);
-      this.setState({ recipes, snackBar: true });
+      const newRecipeResults = recipes
+      const recipeIndex = newRecipeResults.findIndex((recipe) => recipe.recipe_id === id);
+      newRecipeResults.splice(recipeIndex, 1);
+      setRecipes(prevRecipeResults => ([...newRecipeResults]));
+      setAppMessage((oldMessage) => "Recipe Removed");
     });
   }
 
-  closeSnackBar = () => {
-    this.setState({ snackBar: false });
-  }
-
-  render() {
-    const { recipes, snackBar } = this.state;
-    return (
-      <Container maxWidth="sm">
-        <Box>
-          <List>
+  return (
+    <Container maxWidth="sm">
+      <Box>
+        <List>
           {recipes.map((recipe) => 
             <div key={recipe.recipe_id}>
-              <ListItem 
-              
-              secondaryAction={
-                <IconButton edge="end" aria-label="delete" onClick={() => this.removeRecipe(recipe.recipe_id)}>
-                  <DeleteIcon />
-                </IconButton>
-              }
-            >
-              <ListItemButton to={`/edit/${recipe.recipe_id}`}>
-                <ListItemText
-                  primary={recipe.name}
-                />
-              </ListItemButton>
-              
-            </ListItem>
-            <Divider />
+              <ListItem     
+                secondaryAction={
+                  <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.recipe_id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                }
+              >
+                <ListItemButton to={`/edit/${recipe.recipe_id}`}>
+                  <ListItemText
+                    primary={recipe.name}
+                  />
+                </ListItemButton>
+              </ListItem>
+              <Divider />
             </div>
-            
           )}
-          </List>
-          <Snackbar
-            anchorOrigin= {{
-              vertical: 'top',
-              horizontal: 'center',
-            }}
-            open={snackBar}
-            onClose={this.closeSnackBar}
-            message="Recipe Removed"
-          />
-        </Box>
-      </Container>
-      
-    )
-  }
+        </List>    
+      </Box>
+    </Container>
+  );
 }
+
 
 export default Recipes;
