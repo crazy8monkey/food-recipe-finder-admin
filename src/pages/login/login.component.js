@@ -1,4 +1,5 @@
 import React from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
@@ -8,71 +9,49 @@ import LoginService from '../../services/login.service';
 
 import './login.component.styles.scss';
 
-function withNavigate(Component) {
-    function ComponentWithRouter(props) {
-      const navigate = useNavigate();
-      return <Component {...{ navigate}} />
-    }
-    return ComponentWithRouter
-  }
 
-class Login extends React.Component {
+const Login = () => {
 
-    constructor() {
-        super();
-        this.state = {
-          email: '',
-          password: ''
-        }
-    }
+    const navigate = useNavigate();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
-    handleChange = event => {
-        const { value, name } = event.target;
-        this.setState({ [name]: value });
-    };
-
-    handleSubmit = (evt)=> {
-        const { navigate } = this.props;
+    const handleSubmit = (evt)=> {
         evt.preventDefault();
-        LoginService.Login(this.state).then((response) => {
+
+        console.log(email, password)
+        LoginService.Login({ email, password }).then((response) => {
             localStorage.setItem("admin_token", response.token);
-            setTimeout(() => navigate(`/recipes`), 500);
+            setTimeout(() => navigate(`/recipes`), 1000);
         });
     }
-
-    render() {    
-        const { email, password } = this.state
-
-        return(
-            <Container maxWidth="sm">
-                <form onSubmit={this.handleSubmit}>
-                    <div className="inputSection">
-                        <TextField 
-                            label="Email" 
-                            name="email"
-                            fullWidth  
-                            value={email}
-                            onChange={this.handleChange} 
-                            variant="outlined" />
-                    </div>
-                    <div className="inputSection">
-                        <TextField 
-                            label="Password" 
-                            name="password"
-                            fullWidth  
-                            type="password"
-                            value={password}
-                            onChange={this.handleChange} 
-                            variant="outlined" />
-                    </div>                
-                    <Button type="submit" variant="text">LOGIN</Button>
-                </form>
-                
-            </Container>
-        )
-    }
+    
+    return (
+        <Container maxWidth="sm">
+            <form onSubmit={handleSubmit}>
+                <div className="inputSection">
+                    <TextField 
+                        label="Email" 
+                        name="email"
+                        fullWidth  
+                        value={email}
+                        onChange={(evt) => setEmail(evt.target.value) } 
+                        variant="outlined" />
+                </div>
+                <div className="inputSection">
+                    <TextField 
+                        label="Password" 
+                        name="password"
+                        fullWidth  
+                        type="password"
+                        value={password}
+                        onChange={(evt) => setPassword(evt.target.value)} 
+                        variant="outlined" />
+                </div>                
+                <Button type="submit" variant="text">LOGIN</Button>
+            </form>        
+        </Container>
+    )
 }
 
-const HOCLogin = withNavigate(Login);
-
-export default HOCLogin;
+export default Login;

@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react';
-
 import Container from '@mui/material/Container';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -12,63 +10,68 @@ import IconButton from '@mui/material/IconButton';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 import SearchResultsService from '../../services/search-results.service';
-import { useSetRecoilState } from 'recoil';
+import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 
 import { appMessageState } from '../../state/app'
+import { searchListAtom } from '../../state/searches'
 
 
 const SearchResults = () => {
 
-    const [searchResults, setSearchResults] = useState([]);
     const setAppMessage = useSetRecoilState(appMessageState);
-    
-    useEffect(() => {
-        SearchResultsService.List().then((results) => {
-            setSearchResults(results);
-        });
-    }, []);
 
+    const [searchResults, setSearchList]  = useRecoilStateLoadable(searchListAtom);
+    
     const removeResult = (id) => {
         SearchResultsService.Remove(id).then((results) => {
-            const newSearchResults = searchResults
+            const newSearchResults = [...searchResults.contents]
             const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
             newSearchResults.splice(searchResultIndex, 1);
-            setSearchResults(prevSearchResults => ([...newSearchResults]));
+            setSearchList(prevSearchResults => ([...newSearchResults]));
             setAppMessage((oldMessage) => "Search Result Removed");
         });
     }
 
-    return (
-        <Container maxWidth="sm">
-            <TableContainer component={Paper}>
-                <Table aria-label="simple table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell align="left">Text</TableCell>
-                            <TableCell align="left">Result</TableCell>
-                            <TableCell align="right"></TableCell>
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {searchResults.map((row) => (
-                            <TableRow key={row.id}>
-                            <TableCell align="left">
-                                {row.searched_text}
-                            </TableCell>
-                            <TableCell align="left">{row.results_length}</TableCell>
-                            <TableCell align="right">
-                            <IconButton edge="end" aria-label="delete" onClick={() => removeResult(row.id)}>
-                                <DeleteIcon />
-                            </IconButton>
-                            </TableCell>
+    if (searchResults.state === "hasError") {
+        return <Container maxWidth="sm"> There is some problem! </Container>;
+    }
+
+    if (searchResults.state === "hasError") {
+        return <Container maxWidth="sm"> Some error occurred grabbing search results</Container>;
+    }
+
+    if (searchResults.state === "hasValue") {
+        return (
+            <Container maxWidth="sm">
+                <TableContainer component={Paper}>
+                    <Table aria-label="simple table">
+                        <TableHead>
+                            <TableRow>
+                                <TableCell align="left">Text</TableCell>
+                                <TableCell align="left">Result</TableCell>
+                                <TableCell align="right"></TableCell>
                             </TableRow>
-                        ))}
-                        </TableBody>
-                </Table>
-            </TableContainer>
-        </Container>
-        
-    )
+                        </TableHead>
+                        <TableBody>
+                            {searchResults.contents.map((row) => (
+                                <TableRow key={row.id}>
+                                <TableCell align="left">
+                                    {row.searched_text}
+                                </TableCell>
+                                <TableCell align="left">{row.results_length}</TableCell>
+                                <TableCell align="right">
+                                <IconButton edge="end" aria-label="delete" onClick={() => removeResult(row.id)}>
+                                    <DeleteIcon />
+                                </IconButton>
+                                </TableCell>
+                                </TableRow>
+                            ))}
+                            </TableBody>
+                    </Table>
+                </TableContainer>
+            </Container>    
+        )
+    }
 
 }
 

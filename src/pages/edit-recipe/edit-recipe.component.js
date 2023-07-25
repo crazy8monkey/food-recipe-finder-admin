@@ -1,87 +1,55 @@
-import React from 'react';
+import React, { useRef } from 'react';
 
 import RecipeService from '../../services/recipe.service';
 import Container from '@mui/material/Container';
 import Button from '@mui/material/Button';
-import Snackbar from '@mui/material/Snackbar';
-
 
 import RecipeForm from '../../components/recipe-form/recipe-form.component';
 import { useParams } from 'react-router-dom';
+import { useRecoilValueLoadable } from 'recoil';
+import { viewRecipeAtom } from '../../state/recipes'
+import { useSetRecoilState } from 'recoil';
+import { appMessageState } from '../../state/app'
 
 
+const EditRecipe = () => {
 
-function withRouter(Component) {
-  function ComponentWithRouter(props) {
-    let params = useParams()
-    return <Component {...props} params={params} />
+  const params = useParams()
+  const childRef = useRef(null);
+  const viewRecipe = useRecoilValueLoadable(viewRecipeAtom(params.id));
+  const setAppMessage = useSetRecoilState(appMessageState);
+
+  const submitRecipe = e => {
+    const recipe = childRef.current.getRecipe();
+    RecipeService.Update(params.id, recipe).then((response) => {
+      setAppMessage((oldMessage) => "Recipe Updated");
+    });
   }
-  return ComponentWithRouter
-}
 
-class EditRecipe extends React.Component {
-  
-  constructor(props) {
-    super(props);
-    this.state = {
-      name: '',
-      reference: '',
-      ingredients: [],
-      instructions: [],
-      categories: [],
-      snackBar: false
+  if (viewRecipe.state === "hasError") {
+    return <Container maxWidth="sm"> There is some problem! </Container>;
+  }
+
+  if (viewRecipe.state === "loading") {
+    return <Container maxWidth="sm">Loading...</Container>;
+  }
+
+  if (viewRecipe.state === "hasValue") {
+    const props = {
+      name: viewRecipe.contents.name, 
+      reference: viewRecipe.contents.reference, 
+      ingredients: viewRecipe.contents.ingredients, 
+      instructions: viewRecipe.contents.instructions, 
+      ref: childRef
     }
-    this.childRef = React.createRef();
-  }
-  
-  componentDidMount() {
-    RecipeService.Get(this.props.params.id).then((recipe) => {
-      this.setState({
-        name : recipe.name,
-        reference: recipe.reference,
-        ingredients: recipe.ingredients,
-        instructions: recipe.instructions,
-        categories: recipe.categories
-      });
-    });
-    
-  }
 
-  submitRecipe = e => {
-    this.childRef.current.handleSubmit(e);
-    const { name, reference, ingredients, instructions, categories } = this.childRef.current.state;
-    const updatedRecipe = { name, reference, ingredients, instructions, categories };
-    RecipeService.Update(this.props.params.id, updatedRecipe).then((response) => {
-      this.setState({ snackBar: true });
-    });
-  }
-
-  closeSnackBar = () => {
-    this.setState({ snackBar: false });
-  }
-
-  render() {
-    const { name, reference, ingredients, instructions, categories, snackBar } = this.state;
-    const recipe = { name, reference, ingredients, instructions, categories }
     return(
       <Container maxWidth="sm">
-        <RecipeForm {...recipe} ref={this.childRef} />
-        <Button variant="text" onClick={this.submitRecipe}>Save</Button>
-        <Snackbar
-            anchorOrigin= {{
-              vertical: 'top',
-              horizontal: 'center',
-            }}
-            open={snackBar}
-            onClose={this.closeSnackBar}
-            message="Recipe Saved"
-          />
+        <RecipeForm {...props} />
+        <Button variant="text" onClick={submitRecipe}>Save</Button>
       </Container>
     )
   }
-  
-}
+} 
 
-const HOCEditRecipe = withRouter(EditRecipe);
-
-export default HOCEditRecipe;
+export default EditRecipe;

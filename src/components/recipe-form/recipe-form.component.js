@@ -1,6 +1,5 @@
 
-import React from 'react';
-
+import React, { useImperativeHandle, useState, forwardRef } from 'react';
 
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
@@ -10,180 +9,154 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
 import { Typography } from '@mui/material';
 
-class RecipeForm extends React.Component {
-  
-    constructor(props) {
-        super(props);
-        this.state = {
-            name: props.name,
-            reference: props.reference,
-            ingredients: props.ingredients,
-            instructions: props.instructions,
-        }
-        this.myRef = React.createRef();
-    }
+const RecipeForm = forwardRef((props, ref) => {
+  const [name, setName] = useState(props.name)
+  const [reference, setReference] = useState(props.reference)
+  const [ingredients, setIngredients] = useState(props.ingredients)
+  const [instructions, setInstructions] = useState(props.instructions)
 
-
-    componentDidMount() {
-      
-    }
-   
-
-    componentWillReceiveProps(props) {
-      this.setState({ 
-        name: props.name,
-        reference: props.reference,
-        ingredients: props.ingredients,
-        instructions: props.instructions
-      })
-    }
-
-    handleChange = event => {
-        const { value, name } = event.target;
-        this.setState({ [name]: value });
-    };
-    
-    handleIngredientChange = (evt, index) => {
-        const { value, name } = evt.target;
-        const { ingredients } = this.state;
-        ingredients[index][name] = value;
-        this.setState({ ingredients });
-    }
-
-    handleInstructionChange = (evt, index) => {
-      const { value, name } = evt.target;
-      const { instructions } = this.state;
-      instructions[name] = value;
-      this.setState({ instructions });
+  const addIngredient = () => {
+    const currentIngredients = [...ingredients];
+    currentIngredients.push({
+      measurement: '',
+      name: ''
+    });
+    setIngredients(currentIngredients);
   }
 
-    addIngredient = () => {
-        const { ingredients } = this.state;
-        ingredients.push({
-          measurement: '',
-          name: ''
-        });
-        this.setState({ ingredients });
+  const handleIngredientChange = (evt, index) => {
+    const currentIngredients = [...ingredients];
+    const { value, name } = evt.target;
+    currentIngredients[index][name] = value;
+    setIngredients(currentIngredients);
+  }
+
+  const removeIngredient = (index) => {
+    const currentIngredients = [...ingredients];
+    currentIngredients.splice(index, 1);
+    setIngredients(currentIngredients);
+  }
+  
+  const addInstructions = () => {
+    const currentInstructions = [...instructions]
+    currentInstructions.push('');
+    setInstructions(currentInstructions);
+  }
+
+  const handleInstructionChange = (evt, index) => {
+    const currentInstructions = [...instructions]
+    const { value } = evt.target;
+    currentInstructions[index] = value;
+
+    setInstructions(currentInstructions);
+  }
+
+  const removeStep = (index) => {
+    const currentInstructions = [...instructions]
+    currentInstructions.splice(index, 1);
+    setInstructions(currentInstructions);
+  }
+
+  useImperativeHandle(ref, () => ({
+    getRecipe: () => {
+      return { 
+        name,
+        reference,
+        ingredients,
+        instructions
+      }
     }
+  }));
 
-    removeIngredient = (index) => {
-      const { ingredients } = this.state;
-      ingredients.splice(index, 1);
-      this.setState({ ingredients });
-    }
-
-    addInstructions = () => {
-      const { instructions } = this.state;
-      instructions.push('');
-      this.setState({ instructions });
-    }
-
-    removeStep = (index) => {
-      const { instructions } = this.state;
-      instructions.splice(index, 1);
-      this.setState({ instructions });
-    }
-
-    handleSubmit = (event)=> {
-        event.preventDefault();
-    }
-
-    render() {
-        const { name, reference, ingredients, instructions } = this.state;
-
-        return(
-          <form ref={this.myRef}>
-            <Grid>
+  return(
+    <>
+      <Grid>
+        <TextField 
+          label="Recipe Name" 
+          name='name'
+          fullWidth
+          value={name}
+          onChange={(evt) => setName(evt.target.value)}
+          variant='outlined' />
+      </Grid>
+      <Grid style={{margin: '15px 0px'}}>
+        <TextField 
+          label="Website" 
+          name='reference'
+          fullWidth
+          value={reference}
+          onChange={(evt) => setReference(evt.target.value)}
+          variant='outlined' />
+      </Grid>
+      <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
+        <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
+          <Grid item xs={10}>
+            <Typography variant="h4">
+              Ingredients  
+            </Typography>
+          </Grid>
+          <Grid item xs={2} style={{textAlign:'right'}}>
+            <AddIcon onClick={addIngredient} />
+          </Grid>
+        </Grid>
+        {ingredients?.map((ingredient, index) => (
+          <Grid container key={index} style={{margin:'15px 0px'}}>
+            <Grid item xs={5}>
               <TextField 
-                label="Recipe Name" 
-                name='name'
+                label="Measurement" 
+                name="measurement"
                 fullWidth
-                value={name}
-                onChange={this.handleChange} 
-                variant='outlined' />
+                value={ingredient.measurement}
+                onChange={(evt) => handleIngredientChange(evt, index)} 
+                variant="outlined" />
             </Grid>
-
-            <Grid style={{margin: '15px 0px'}}>
+            <Grid item xs={6}>
               <TextField 
-                label="Website" 
-                name='reference'
+                label="Ingredient" 
+                name="name"
                 fullWidth
-                value={reference}
-                onChange={this.handleChange} 
-                variant='outlined' />
+                value={ingredient.name}
+                onChange={(evt) => handleIngredientChange(evt, index)} 
+                variant="outlined" />
             </Grid>
-            
-            <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
-              <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
-                <Grid item xs={10}>
-                  <Typography variant="h4">
-                    Ingredients  
-                  </Typography>
-                </Grid>
-                <Grid item xs={2} style={{textAlign:'right'}}>
-                  <AddIcon onClick={this.addIngredient} />
-                </Grid>
-              </Grid>
-              {ingredients?.map((ingredient, index) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={5}>
-                    <TextField 
-                      label="Measurement" 
-                      name="measurement"
-                      fullWidth
-                      value={ingredient.measurement}
-                      onChange={(evt) => this.handleIngredientChange(evt, index)} 
-                      variant="outlined" />
-                  </Grid>
-                  <Grid item xs={6}>
-                    <TextField 
-                      label="Ingredient" 
-                      name="name"
-                      fullWidth
-                      value={ingredient.name}
-                      onChange={(evt) => this.handleIngredientChange(evt, index)} 
-                      variant="outlined" />
-                  </Grid>
-                  <Grid item xs={1} style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => this.removeIngredient(index)}/>
-                  </Grid>
-                </Grid>
-              ))}
-            </Paper>
-            
-            <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
-              <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
-                <Grid item xs={10}>
-                  <Typography variant="h4">
-                    Instructions
-                  </Typography>
-                </Grid>
-                <Grid item xs={2} style={{textAlign:'right'}}>
-                  <AddIcon onClick={this.addInstructions} />
-                </Grid>
-              </Grid>
-              {instructions?.map((instructions, index) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={11}>
-                    <TextField 
-                      label={`Step ${index + 1}`}
-                      name={index.toString()}
-                      fullWidth
-                      multiline
-                      value={instructions.toString()}
-                      onChange={(evt) => this.handleInstructionChange(evt, index)} 
-                      variant="outlined" />
-                  </Grid>
-                  
-                  <Grid item xs={1} style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => this.removeStep(index)}/>
-                  </Grid>
-                </Grid>
-              ))}  
-            </Paper>
-          </form>
-        )
-    }
-}
+            <Grid item xs={1} style={{textAlign:'right'}}>
+              <DeleteIcon onClick={() => removeIngredient(index)}/>
+            </Grid>
+          </Grid>
+        ))}
+      </Paper>
+      <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>
+        <Grid container style={{margin: '10px 0px 20px 0px', alignItems: 'center'}}>
+          <Grid item xs={10}>
+            <Typography variant="h4">
+              Instructions
+            </Typography>
+          </Grid>
+          <Grid item xs={2} style={{textAlign:'right'}}>
+            <AddIcon onClick={addInstructions} />
+          </Grid>
+        </Grid>
+        {instructions?.map((instructions, index) => (
+          <Grid container key={index} style={{margin:'15px 0px'}}>
+            <Grid item xs={11}>
+              <TextField 
+                label={`Step ${index + 1}`}
+                name={index.toString()}
+                fullWidth
+                multiline
+                value={instructions.toString()}
+                onChange={(evt) => handleInstructionChange(evt, index)} 
+                variant="outlined" />
+            </Grid>
+                              
+            <Grid item xs={1} style={{textAlign:'right'}}>
+              <DeleteIcon onClick={() => removeStep(index)}/>
+            </Grid>
+          </Grid>
+        ))}
+      </Paper>
+    </>
+  )
+});
 
-export default RecipeForm;
+export default React.memo(RecipeForm);
