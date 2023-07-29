@@ -22,7 +22,8 @@ const Login = () => {
         console.log(email, password)
         LoginService.Login({ email, password }).then((response) => {
             localStorage.setItem("admin_token", response.token);
-            setTimeout(() => navigate(`/recipes`), 1000);
+        }).finally(() => {
+            navigate(`/recipes`)
         });
     }
     

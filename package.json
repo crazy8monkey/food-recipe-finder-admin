@@ -1,8 +1,6 @@
 {
-  "name": "recipe-finder-client",
+  "name": "recipe-finder-admin",
   "version": "0.1.0",
-  "private": true,
-  "proxy": "http://api.foodrecipefinder.com",
   "dependencies": {
     "@emotion/react": "^11.11.0",
     "@emotion/styled": "^11.11.0",
@@ -13,6 +11,8 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.4.0",
+    "env-cmd": "^10.1.0",
+    "http-proxy-middleware": "^2.0.6",
     "lodash": "^4.17.21",
     "node-sass": "^7.0.3",
     "react": "^18.2.0",
