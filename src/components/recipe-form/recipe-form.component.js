@@ -12,6 +12,7 @@ import { Typography } from '@mui/material';
 const RecipeForm = forwardRef((props, ref) => {
   const [name, setName] = useState(props.name)
   const [reference, setReference] = useState(props.reference)
+  const [image, setImage] = useState(props.image)
   const [ingredients, setIngredients] = useState(props.ingredients)
   const [instructions, setInstructions] = useState(props.instructions)
 
@@ -62,6 +63,7 @@ const RecipeForm = forwardRef((props, ref) => {
       return { 
         name,
         reference,
+        image,
         ingredients,
         instructions
       }
@@ -86,6 +88,15 @@ const RecipeForm = forwardRef((props, ref) => {
           fullWidth
           value={reference}
           onChange={(evt) => setReference(evt.target.value)}
+          variant='outlined' />
+      </Grid>
+      <Grid style={{margin: '15px 0px'}}>
+        <TextField 
+          label="Recipe Image URL" 
+          name='image'
+          fullWidth
+          value={image}
+          onChange={(evt) => setImage(evt.target.value)}
           variant='outlined' />
       </Grid>
       <Paper style={{padding:'10px 20px', margin:'15px 0px'}}>

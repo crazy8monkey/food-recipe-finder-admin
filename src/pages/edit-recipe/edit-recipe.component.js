@@ -38,6 +38,7 @@ const EditRecipe = () => {
     const props = {
       name: viewRecipe.contents.name, 
       reference: viewRecipe.contents.reference, 
+      image: viewRecipe.contents.image.url,
       ingredients: viewRecipe.contents.ingredients, 
       instructions: viewRecipe.contents.instructions, 
       ref: childRef

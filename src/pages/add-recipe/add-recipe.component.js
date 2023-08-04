@@ -19,6 +19,7 @@ const AddRecipe = () => {
   const props = {
     name: '', 
     reference: '', 
+    image: '',
     ingredients: [], 
     instructions: [], 
     ref: childRef
