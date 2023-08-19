@@ -3,7 +3,7 @@ import React, { useRef } from 'react';
 
 import RecipeService from '../../services/recipe.service';
 import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
 import RecipeForm from '../../components/recipe-form/recipe-form.component';
 import { useNavigate } from 'react-router-dom';
@@ -34,9 +34,11 @@ const AddRecipe = () => {
   }
 
   return(
-    <Container maxWidth="sm">
-      <RecipeForm {...props} />
-      <Button variant="text" onClick={submitRecipe}>Save</Button>
+    <Container>
+      <Typography variant='h2'>Add Recipe</Typography>
+      <RecipeForm {...props} 
+        recipeDetailOnClick={submitRecipe} 
+        mode="Add" />
     </Container>
   )
 }

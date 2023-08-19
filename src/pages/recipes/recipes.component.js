@@ -15,6 +15,7 @@ import './recipes.component.styles.scss';
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 import { appMessageState } from '../../state/app'
 import { recipeListAtom } from '../../state/recipes'
+import { RecipeService } from '../../services/index';
 
 
 const Recipes = () => {
@@ -23,14 +24,14 @@ const Recipes = () => {
   const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
   
   const removeRecipe = id => {
-    //RecipeService.Remove(id).then((response) => {
+    RecipeService.Remove(id).then((response) => {
       const newRecipeResults = [...recipeList.contents];
       const recipeIndex = newRecipeResults.findIndex((recipe) => recipe.recipe_id === id);
       newRecipeResults.splice(recipeIndex, 1);
       
       setRecipeList(() => [...newRecipeResults]);
       setAppMessage((oldMessage) => "Recipe Removed");
-    //});
+    });
   }
 
   if (recipeList.state === "hasError") {

@@ -1,8 +1,10 @@
 import React, { useRef } from 'react';
 
 import RecipeService from '../../services/recipe.service';
+import IngredientsService from '../../services/ingredients.service';
+import InstructionsService from '../../services/instructions.service';
 import Container from '@mui/material/Container';
-import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 
 import RecipeForm from '../../components/recipe-form/recipe-form.component';
 import { useParams } from 'react-router-dom';
@@ -10,6 +12,7 @@ import { useRecoilValueLoadable } from 'recoil';
 import { viewRecipeAtom } from '../../state/recipes'
 import { useSetRecoilState } from 'recoil';
 import { appMessageState } from '../../state/app'
+import { Box } from '@mui/material';
 
 
 const EditRecipe = () => {
@@ -24,6 +27,20 @@ const EditRecipe = () => {
     RecipeService.Update(params.id, recipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
     });
+  }
+
+  const submitIngredients = e => {
+    const ingredients = childRef.current.getIngredients();
+    IngredientsService.Update(params.id, {'ingredients': ingredients}).then((response) => {
+      setAppMessage((oldMessage) => "Ingredients Updated");
+    });
+  }
+
+  const submitInstructions = e => {
+    const instructions = childRef.current.getInstructions();
+    InstructionsService.Update(params.id, {'instructions': instructions}).then((response) => {
+      setAppMessage((oldMessage) => "Instructions Updated");
+    })
   }
 
   if (viewRecipe.state === "hasError") {
@@ -45,9 +62,15 @@ const EditRecipe = () => {
     }
 
     return(
-      <Container maxWidth="sm">
-        <RecipeForm {...props} />
-        <Button variant="text" onClick={submitRecipe}>Save</Button>
+      <Container>
+        <Typography variant='h2'>Edit Recipe</Typography>
+        <Box style={{padding:'20px 0px 0px 0px'}}>
+          <RecipeForm {...props} 
+            mode="Edit"
+            ingredientsOnClick={submitIngredients} 
+            instructionsOnClick={submitInstructions} 
+            recipeDetailOnClick={submitRecipe} />
+        </Box>
       </Container>
     )
   }
