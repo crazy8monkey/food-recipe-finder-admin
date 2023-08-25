@@ -1,5 +1,5 @@
 import api from './api.service';
-const apiUrl = "/recipes";
+const apiUrl = "/admin/recipes";
 
 class RecipeService {
   List() {

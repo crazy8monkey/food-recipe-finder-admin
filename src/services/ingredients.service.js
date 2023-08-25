@@ -1,10 +1,10 @@
 import api from './api.service';
-const apiUrl = "/recipes";
+const apiUrl = "/admin/recipes";
 
 class IngredientsService {
-//   List() {
-//     return api.get(apiUrl).then((resp) => resp.data).then((resp) => resp.data);
-//   }
+  List(id) {
+    return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data).then((resp) => resp.data);
+  }
 //   Add(data) {
 //     return api.post(apiUrl, data).then((resp) => resp.data).then((resp) => resp.data);
 //   }

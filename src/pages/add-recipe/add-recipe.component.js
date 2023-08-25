@@ -4,8 +4,13 @@ import React, { useRef } from 'react';
 import RecipeService from '../../services/recipe.service';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
 
-import RecipeForm from '../../components/recipe-form/recipe-form.component';
+import { useState } from 'react';
+
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+
 import { useNavigate } from 'react-router-dom';
 import { useSetRecoilState } from 'recoil';
 import { appMessageState } from '../../state/app'
@@ -14,19 +19,12 @@ const AddRecipe = () => {
 
   const setAppMessage = useSetRecoilState(appMessageState);
   const navigate = useNavigate();
-  const childRef = useRef(null);
-
-  const props = {
-    name: '', 
-    reference: '', 
-    image: '',
-    ingredients: [], 
-    instructions: [], 
-    ref: childRef
-  }
+  const [name, setName] = useState('')
+  const [reference, setReference] = useState('')
+  const [image, setImage] = useState('')
+  
 
   const submitRecipe = () => {
-    const recipe = childRef.current.getRecipe();
     RecipeService.Add(recipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
       navigate(`/edit/${response.recipe}`);
@@ -36,9 +34,30 @@ const AddRecipe = () => {
   return(
     <Container>
       <Typography variant='h2'>Add Recipe</Typography>
-      <RecipeForm {...props} 
-        recipeDetailOnClick={submitRecipe} 
-        mode="Add" />
+      <Box>
+        <Button variant="text">Save</Button>
+      </Box>
+      <Box style={{margin: '15px 0px'}}>
+        <TextField 
+          label="Recipe Name" 
+          name='name'
+          fullWidth
+          variant='outlined' />
+      </Box>      
+      <Box style={{margin: '15px 0px'}}>
+        <TextField 
+          label="Website" 
+          name='reference'
+          fullWidth
+          variant='outlined' />
+      </Box>
+      <Box style={{margin: '15px 0px'}}>
+        <TextField 
+          label="Recipe Image URL" 
+          name='image'
+          fullWidth
+          variant='outlined' />
+      </Box>
     </Container>
   )
 }
