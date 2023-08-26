@@ -1,5 +1,5 @@
 
-import React, { useRef } from 'react';
+import React from 'react';
 
 import RecipeService from '../../services/recipe.service';
 import Container from '@mui/material/Container';
@@ -25,7 +25,7 @@ const AddRecipe = () => {
   
 
   const submitRecipe = () => {
-    RecipeService.Add(recipe).then((response) => {
+    RecipeService.Add({name, reference, image}).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
       navigate(`/edit/${response.recipe}`);
     });
@@ -35,13 +35,15 @@ const AddRecipe = () => {
     <Container>
       <Typography variant='h2'>Add Recipe</Typography>
       <Box>
-        <Button variant="text">Save</Button>
+        <Button variant="text" onClick={submitRecipe}>Save</Button>
       </Box>
       <Box style={{margin: '15px 0px'}}>
         <TextField 
           label="Recipe Name" 
           name='name'
           fullWidth
+          value={name}
+          onChange={(evt) => setName(evt.target.value)}
           variant='outlined' />
       </Box>      
       <Box style={{margin: '15px 0px'}}>
@@ -49,6 +51,8 @@ const AddRecipe = () => {
           label="Website" 
           name='reference'
           fullWidth
+          value={reference}
+          onChange={(evt) => setReference(evt.target.value)}
           variant='outlined' />
       </Box>
       <Box style={{margin: '15px 0px'}}>
@@ -56,6 +60,8 @@ const AddRecipe = () => {
           label="Recipe Image URL" 
           name='image'
           fullWidth
+          value={image}
+          onChange={(evt) => setImage(evt.target.value)}
           variant='outlined' />
       </Box>
     </Container>
