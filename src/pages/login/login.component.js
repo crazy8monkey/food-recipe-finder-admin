@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 import LoginService from '../../services/login.service';
 
 import './login.component.styles.scss';
@@ -29,6 +31,10 @@ const Login = () => {
     
     return (
         <Container maxWidth="sm">
+            <Box style={{margin: '15px 0px'}}>
+                <Typography variant='h2'>Login</Typography>
+            </Box>
+            
             <form onSubmit={handleSubmit}>
                 <div className="inputSection">
                     <TextField 

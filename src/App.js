@@ -1,6 +1,8 @@
 
 import './App.css';
+import { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import Header from './components/header/header.component';
 import GuardedRoutes  from './components/guarded-route/guarded-route.component';
@@ -25,7 +27,7 @@ function App() {
 
   return (
     <>
-      {localStorage.getItem("admin_token") !== null && 
+      {localStorage.getItem("admin_token") !== null &&  
         <Header />
       }
       <Routes>

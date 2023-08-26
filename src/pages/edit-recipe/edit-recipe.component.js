@@ -5,6 +5,7 @@ import './edit-recipe.component.styles.scss'
 import RecipeService from '../../services/recipe.service';
 import IngredientsService from '../../services/ingredients.service';
 import InstructionsService from '../../services/instructions.service';
+import AdditionsService from '../../services/additions.service';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -154,7 +155,9 @@ const EditRecipe = () => {
 
   const saveAdditionRecipes = () => {
     const currentAdditions = [...additionalRecipes.contents];
-    console.log("currentAdditions => ", currentAdditions);
+    AdditionsService.Update(params.id, {'additions': currentAdditions}).then((response) => {
+      setAppMessage((oldMessage) => "Additions Updated");
+    })
   }
 
 
