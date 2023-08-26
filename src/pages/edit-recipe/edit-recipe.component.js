@@ -302,15 +302,15 @@ const EditRecipe = () => {
         </CustomTabPanel>
         
         <CustomTabPanel value={tabIndex} index={3}>
-          {additionalRecipes.state === "hasError" && 
+          {additionalRecipes.state === "hasError" && recipeList.state === "hasError" && 
             <Box>There is some problem!</Box>
           }
 
-          {additionalRecipes.state === "loading" && 
+          {additionalRecipes.state === "loading" && recipeList.state === "loading" && 
               <Box>Loading...</Box>
           }
 
-          {additionalRecipes.state === "hasValue" && 
+          {additionalRecipes.state === "hasValue" && recipeList.state === "hasValue" && 
             <>
               <Box>
                 <Button variant="text" onClick={saveAdditionRecipes}>Save</Button>
@@ -319,7 +319,7 @@ const EditRecipe = () => {
                 <Grid container key={index} style={{margin:'15px 0px'}}>
                   <Grid item xs={11}>
                     <Autocomplete
-                      value={recipeList.contents.find((option) => option.recipe_id === recipe_id) || null}
+                      value={recipeList?.contents.find((option) => option.recipe_id === recipe_id) || null}
                       id="combo-box-demo"
                       options={recipeList.contents}
                       onChange={(evt, values) => changeAdditionRecipe(evt, values, index)}
