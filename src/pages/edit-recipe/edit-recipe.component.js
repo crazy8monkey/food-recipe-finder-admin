@@ -18,9 +18,8 @@ import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
 
 import { useParams } from 'react-router-dom';
-import { useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
 import { viewRecipeAtom } from '../../state/recipes'
-import { useSetRecoilState } from 'recoil';
 import { appMessageState } from '../../state/app'
 import { recipeListAtom } from '../../state/recipes'
 import { ingredientListAtom } from '../../state/ingredients'
@@ -186,7 +185,7 @@ const EditRecipe = () => {
           {recipe.state === "hasValue" && 
             <>
               <Box>
-                <Button variant="text">Save</Button>
+                <Button onClick={submitRecipe} variant="text">Save</Button>
               </Box>
               <Box style={{margin: '15px 0px'}}>
                 <TextField 

@@ -4,17 +4,15 @@ import { Link } from "react-router-dom";
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
 import Container from '@mui/material/Container';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 import './header.component.styles.scss';
 
 import { useNavigate } from 'react-router-dom';
+
 
 const Header = () => {
   const navigate = useNavigate();
@@ -43,6 +41,9 @@ const Header = () => {
                   </Link>
                 </Box>
                 <Box sx={{ flexGrow: 0 }}>
+                  <IconButton onClick={() => navigate(`/settings`)}>
+                      <SettingsIcon />
+                  </IconButton>
                   <Button color="inherit" onClick={logout}>LOGOUT</Button>
                 </Box>
                 
