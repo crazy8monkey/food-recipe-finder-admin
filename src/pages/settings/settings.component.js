@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
@@ -23,7 +23,7 @@ import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 const Settings = () => {
 
     const [tabIndex, setTabIndex] = React.useState(0);
-    const [categories, setCategories] = useRecoilStateLoadable(settingCategoriesListAtom());
+    const [categories, setCategories] = useRecoilStateLoadable(settingCategoriesListAtom);
     const setAppMessage = useSetRecoilState(appMessageState);
 
     const generateUUID = () => { // Public Domain/MIT
@@ -57,7 +57,7 @@ const Settings = () => {
 
     const handleCategoryChange = (evt, id) => {
         const currentCategories = [...categories.contents];
-        const categoryIndex = currentCategories.findIndex(category => category.category_id == id);
+        const categoryIndex = currentCategories.findIndex(category => category.category_id === id);
         const { value } = evt.target;
         const currentCategory = {...currentCategories[categoryIndex]};
         currentCategory.category = value;
@@ -90,19 +90,16 @@ const Settings = () => {
 
     const removeCategory = (categoryId) => {
         const currentCategories = [...categories.contents];
+        const categoryIndex = currentCategories.findIndex(category => category.category_id === categoryId);
         if(typeof categoryId !== 'string') {
             CategoriesService.Remove(categoryId).then((response) => {
-                const categoryIndex = currentCategories.findIndex(category => category.category_id == categoryId);
-                const currentCategory = {...currentCategories[categoryIndex]};
-                currentCategory.category_id = response.data.category_id;
                 currentCategories.splice(categoryIndex, 1);
                 setCategories(() => [...currentCategories]);
                 
                 setAppMessage((oldMessage) => "Category Removed");
             })
         } else {
-            const categoryIndex = currentCategories.findIndex(category => category.category_id == categoryId);
-            const currentCategory = {...currentCategories[categoryIndex]};
+            
             currentCategories.splice(categoryIndex, 1);
             setCategories(() => [...currentCategories]);
         }
