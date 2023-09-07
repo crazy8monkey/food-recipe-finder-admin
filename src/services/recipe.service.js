@@ -17,6 +17,24 @@ class RecipeService {
   Remove(id) {
     return api.delete(`${apiUrl}/${id}`)
   }
+  IngredientsList(id) {
+    return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data).then((resp) => resp.data);
+  }
+  UpdateIngredients(id, data) {
+    return api.put(`${apiUrl}/${id}/ingredients`, data).then((resp) => resp.data)
+  }
+  AdditionList(id) {
+    return api.get(`${apiUrl}/${id}/additions`).then((resp) => resp.data).then((resp) => resp.data);
+  }
+  UpdateAdditions(id, data) {
+    return api.put(`${apiUrl}/${id}/additions`, data).then((resp) => resp.data)
+  }
+  CategoriesList(id) {
+    return api.get(`${apiUrl}/${id}/categories`).then((resp) => resp.data).then((resp) => resp.data);
+  }
+  UpdateCategories(id, data) {
+    return api.put(`${apiUrl}/${id}/categories`, data).then((resp) => resp.data)
+  }
 }
 
 export default new RecipeService();

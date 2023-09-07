@@ -1,11 +1,8 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
 import './edit-recipe.component.styles.scss'
 
 import RecipeService from '../../services/recipe.service';
-import IngredientsService from '../../services/ingredients.service';
-import InstructionsService from '../../services/instructions.service';
-import AdditionsService from '../../services/additions.service';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Autocomplete from '@mui/material/Autocomplete';
@@ -19,49 +16,38 @@ import Button from '@mui/material/Button';
 
 import { useParams } from 'react-router-dom';
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
-import { viewRecipeAtom } from '../../state/recipes'
+import { recipeListAtom, viewRecipeAtom, ingredientListAtom, additionsListAtom, categoriesListAtom } from '../../state/recipes'
 import { appMessageState } from '../../state/app'
-import { recipeListAtom } from '../../state/recipes'
-import { ingredientListAtom } from '../../state/ingredients'
 import { instructionsListAtom } from '../../state/instructions'
-import { additionsListAtom } from '../../state/additions'
+import { settingCategoriesListAtom } from '../../state/settings'
 
-function CustomTabPanel(props) {
-  const { children, value, index, ...other } = props;
 
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
-        </Box>
-      )}
-    </div>
-  );
-}
+import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
+
 
 const EditRecipe = () => {
 
   const params = useParams()
-  const childRef = useRef(null);
   const [recipe, setRecipe] = useRecoilStateLoadable(viewRecipeAtom(params.id));
   const [ingredients, setIngredients] = useRecoilStateLoadable(ingredientListAtom(params.id));
   const [instructions, setInstructions] = useRecoilStateLoadable(instructionsListAtom(params.id));
   const [additionalRecipes, setAdditionalRecipes] = useRecoilStateLoadable(additionsListAtom(params.id))
+  const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(categoriesListAtom(params.id))
+
+  
 
   const setAppMessage = useSetRecoilState(appMessageState);
   const recipeList = useRecoilValueLoadable(recipeListAtom);
+  const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
+
   const [tabIndex, setTabIndex] = React.useState(0);
 
   const submitRecipe = e => {
-    const recipe = childRef.current.getRecipe();
-    RecipeService.Update(params.id, recipe).then((response) => {
+    const updateRecipe = {
+      "name": recipe.contents.name,
+      "reference": recipe.contents.reference
+    }
+    RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
     });
   }
@@ -98,7 +84,7 @@ const EditRecipe = () => {
 
   const saveIngredients = e => {
     const currentIngredients = [...ingredients.contents]
-    IngredientsService.Update(params.id, {'ingredients': currentIngredients}).then((response) => {
+    RecipeService.UpdateIngredients(params.id, {'ingredients': currentIngredients}).then((response) => {
       setAppMessage((oldMessage) => "Ingredients Updated");
     });
   }
@@ -127,7 +113,7 @@ const EditRecipe = () => {
 
   const saveInstructions = e => {
     const currentInstructions = [...instructions.contents];
-    InstructionsService.Update(params.id, {'instructions': currentInstructions}).then((response) => {
+    RecipeService.UpdateIngredients(params.id, {'instructions': currentInstructions}).then((response) => {
       setAppMessage((oldMessage) => "Instructions Updated");
     })
   }
@@ -154,10 +140,37 @@ const EditRecipe = () => {
 
   const saveAdditionRecipes = () => {
     const currentAdditions = [...additionalRecipes.contents];
-    AdditionsService.Update(params.id, {'additions': currentAdditions}).then((response) => {
+    RecipeService.UpdateAdditions(params.id, {'additions': currentAdditions}).then((response) => {
       setAppMessage((oldMessage) => "Additions Updated");
     })
   }
+
+  /* category */
+  const changeCategory = (evt, values, index) => {
+    const currentCategories = [...recipeCategories.contents];
+    currentCategories[index] = values.category_id;
+    setRecipeCategories(currentCategories);
+  }
+
+  const addCategory = () => {
+    const currentCategories = [...recipeCategories.contents];
+    currentCategories.push(0);
+    setRecipeCategories(currentCategories);
+  }
+
+  const removeCategory = (index) => {
+    const currentCategories = [...recipeCategories.contents];
+    currentCategories.splice(index, 1);
+    setRecipeCategories(currentCategories);
+  }
+
+  const saveCategories = () => {
+    const currentCategories = [...recipeCategories.contents];
+    RecipeService.UpdateCategories(params.id, {'categories': currentCategories}).then((response) => {
+      setAppMessage((oldMessage) => "Categories Updated");
+    })
+  }
+
 
 
   return(
@@ -170,6 +183,7 @@ const EditRecipe = () => {
             <Tab label="Ingredients"/>
             <Tab label="Instructions"/>
             <Tab label="Additions" />
+            <Tab label="Categories" />
           </Tabs>
         </Box>
 
@@ -261,8 +275,6 @@ const EditRecipe = () => {
           }
           <Box onClick={addIngredient} className="addItemBtn">ADD INGREDIENT</Box>
         </CustomTabPanel>
-        
-
         <CustomTabPanel value={tabIndex} index={2}>
           {instructions.state === "hasError" && 
             <Box>There is some problem!</Box>
@@ -298,8 +310,7 @@ const EditRecipe = () => {
             </>
           }
           <Box onClick={addInstructions} className="addItemBtn">ADD INSTRUCTION</Box>
-        </CustomTabPanel>
-        
+        </CustomTabPanel>       
         <CustomTabPanel value={tabIndex} index={3}>
           {additionalRecipes.state === "hasError" && recipeList.state === "hasError" && 
             <Box>There is some problem!</Box>
@@ -339,6 +350,45 @@ const EditRecipe = () => {
           }
           
           <Box onClick={addAddition} className="addItemBtn">ADD ADDITION</Box>
+        </CustomTabPanel>
+        <CustomTabPanel value={tabIndex} index={4}>
+          {recipeCategories.state === "hasError" && categoryList.state === "hasError" && 
+            <Box>There is some problem!</Box>
+          }
+
+          {recipeCategories.state === "loading" && categoryList.state === "loading" && 
+              <Box>Loading...</Box>
+          }
+
+          {recipeCategories.state === "hasValue" && categoryList.state === "hasValue" && 
+            <>
+              <Box>
+                <Button variant="text" onClick={saveCategories}>Save</Button>
+              </Box>
+              {recipeCategories.contents?.map((category_id, index) => (
+                <Grid container key={index} style={{margin:'15px 0px'}}>
+                  <Grid item xs={11}>
+                    <Autocomplete
+                      value={categoryList?.contents.find((option) => option.category_id === category_id) || null}
+                      id="combo-box-demo"
+                      options={categoryList.contents}
+                      onChange={(evt, values) => changeCategory(evt, values, index)}
+                      getOptionLabel={(option) => option.category || ""}
+                      sx={{ width: '100%' }}
+                      renderInput={(params) => <TextField fullWidth {...params} inputProps={{
+                        ...params.inputProps
+                      }} label="Category" />}
+                    />
+                  </Grid>
+                                      
+                  <Grid item xs={1} style={{textAlign:'right'}}>
+                    <DeleteIcon onClick={() => removeCategory(index)}/>
+                  </Grid>
+                </Grid>
+              ))}  
+            </>
+          }
+          <Box onClick={addCategory} className="addItemBtn">ADD CATEGORY</Box>
         </CustomTabPanel>
         
       </Box>

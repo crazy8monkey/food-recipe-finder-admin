@@ -18,26 +18,7 @@ import { settingCategoriesListAtom } from '../../state/settings';
 import { appMessageState } from '../../state/app'
 
 import CategoriesService from '../../services/categories.service';
-
-function CustomTabPanel(props) {
-    const { children, value, index, ...other } = props;
-  
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-      >
-        {value === index && (
-          <Box sx={{ p: 3 }}>
-            <Typography>{children}</Typography>
-          </Box>
-        )}
-      </div>
-    );
-  }
+import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
 const Settings = () => {
 
@@ -87,20 +68,18 @@ const Settings = () => {
 
     const saveCategory = (category) => {
         const currentCategories = [...categories.contents];
-        const currentCategory = { "category": category.category }
+        const categoryPersist = { "category": category.category }
+        const categoryIndex = currentCategories.findIndex(c => c.category_id === category.category_id);
+        const currentCategory = {...currentCategories[categoryIndex]};
         if(typeof category.category_id === 'string') {            
-            CategoriesService.Add(currentCategory).then((response) => {
-                const categoryIndex = currentCategories.findIndex(category => category.category_id == category.category_id);
-                const currentCategory = {...currentCategories[categoryIndex]};
+            CategoriesService.Add(categoryPersist).then((response) => {
                 currentCategory.category_id = response.data.category_id;
                 currentCategories.splice(categoryIndex, 1, currentCategory);
                 setCategories(() => [...currentCategories]);
                 setAppMessage((oldMessage) => response.message);
             })
         } else {
-            CategoriesService.Update(category.category_id, currentCategory).then((response) => {
-                const categoryIndex = currentCategories.findIndex(category => category.category_id == category.category_id);
-                const currentCategory = {...currentCategories[categoryIndex]};
+            CategoriesService.Update(category.category_id, categoryPersist).then((response) => {
                 currentCategory.category = category.category;
                 currentCategories.splice(categoryIndex, 1, currentCategory);
                 setCategories(() => [...currentCategories]);
