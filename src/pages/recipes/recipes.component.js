@@ -4,7 +4,6 @@ import React from 'react';
 import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from '@mui/material/IconButton';
 import Container from '@mui/material/Container';
-import { useTheme } from '@mui/material/styles';
 
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -13,13 +12,9 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
+import Checkbox from '@mui/material/Checkbox';
 import { Link } from "react-router-dom";
 
-import FirstPageIcon from '@mui/icons-material/FirstPage';
-import KeyboardArrowLeft from '@mui/icons-material/KeyboardArrowLeft';
-import KeyboardArrowRight from '@mui/icons-material/KeyboardArrowRight';
-import LastPageIcon from '@mui/icons-material/LastPage';
-import Box from '@mui/material/Box';
 import TableFooter from '@mui/material/TableFooter';
 import TablePagination from '@mui/material/TablePagination';
 
@@ -29,59 +24,7 @@ import { appMessageState } from '../../state/app'
 import { recipeListAtom } from '../../state/recipes'
 import { RecipeService } from '../../services/index';
 
-function TablePaginationActions(props) {
-  const theme = useTheme();
-  const { count, page, rowsPerPage, onPageChange } = props;
-
-  const handleFirstPageButtonClick = (event) => {
-    onPageChange(event, 0);
-  };
-
-  const handleBackButtonClick = (event) => {
-    onPageChange(event, page - 1);
-  };
-
-  const handleNextButtonClick = (event) => {
-    onPageChange(event, page + 1);
-  };
-
-  const handleLastPageButtonClick = (event) => {
-    onPageChange(event, Math.max(0, Math.ceil(count / rowsPerPage) - 1));
-  };
-
-  return (
-    <Box sx={{ flexShrink: 0, ml: 2.5 }}>
-      <IconButton
-        onClick={handleFirstPageButtonClick}
-        disabled={page === 0}
-        aria-label="first page"
-      >
-        {theme.direction === 'rtl' ? <LastPageIcon /> : <FirstPageIcon />}
-      </IconButton>
-      <IconButton
-        onClick={handleBackButtonClick}
-        disabled={page === 0}
-        aria-label="previous page"
-      >
-        {theme.direction === 'rtl' ? <KeyboardArrowRight /> : <KeyboardArrowLeft />}
-      </IconButton>
-      <IconButton
-        onClick={handleNextButtonClick}
-        disabled={page >= Math.ceil(count / rowsPerPage) - 1}
-        aria-label="next page"
-      >
-        {theme.direction === 'rtl' ? <KeyboardArrowLeft /> : <KeyboardArrowRight />}
-      </IconButton>
-      <IconButton
-        onClick={handleLastPageButtonClick}
-        disabled={page >= Math.ceil(count / rowsPerPage) - 1}
-        aria-label="last page"
-      >
-        {theme.direction === 'rtl' ? <FirstPageIcon /> : <LastPageIcon />}
-      </IconButton>
-    </Box>
-  );
-}
+import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
 
 const Recipes = () => {
@@ -103,7 +46,7 @@ const Recipes = () => {
   }
 
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - recipeList.contents.length) : 0;
+    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.contents.length) : 0;
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -132,17 +75,21 @@ const Recipes = () => {
                 <TableCell align="left">Recipe</TableCell>
                 <TableCell align="left">Additions</TableCell>
                 <TableCell align="left">Categories</TableCell>
+                <TableCell align="left">Visibility</TableCell>
                 <TableCell align="right"></TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {(rowsPerPage > 0
-                ? recipeList.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                : recipeList.contents
+                ? recipeList.contents?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                : recipeList?.contents
               ).map((recipe) =>  
-                <TableRow key={recipe.recipe_id} component={Link} to={`/edit/${recipe.recipe_id}`}>
+                <TableRow key={recipe.recipe_id}>
                   <TableCell align="left">
-                      {recipe.name}
+                    <Link to={`/edit/${recipe.recipe_id}`}>
+                      {recipe.name}  
+                    </Link>
+                      
                   </TableCell>
                   <TableCell align="left">
                     {recipe.additions.map((addition, index) => 
@@ -153,6 +100,14 @@ const Recipes = () => {
                     {recipe.categories.map((category, index) => 
                       <div key={index}>{category}</div>
                     )}
+                  </TableCell>
+                  <TableCell align="left">
+                    {recipe.visible === 1 && 
+                      <Checkbox disabled checked />
+                    }
+                    {recipe.visible === 0 && 
+                      <Checkbox disabled />
+                    }
                   </TableCell>
                   <TableCell align="right">
                     <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.recipe_id)}>
@@ -183,7 +138,7 @@ const Recipes = () => {
                   }}
                   onPageChange={handleChangePage}
                   onRowsPerPageChange={handleChangeRowsPerPage}
-                  ActionsComponent={TablePaginationActions}
+                  ActionsComponent={PaginationActions}
                 />
               </TableRow>
             </TableFooter>

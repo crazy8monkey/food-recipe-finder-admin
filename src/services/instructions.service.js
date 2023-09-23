@@ -3,7 +3,7 @@ const apiUrl = "/admin/recipes";
 
 class InstructionsService {
   List(id) {
-    return api.get(`${apiUrl}/${id}/instructions`).then((resp) => resp.data).then((resp) => resp.data);
+    return api.get(`/instructions/${id}`).then((resp) => resp.data).then((resp) => resp.data);
   }
 //   Add(data) {
 //     return api.post(apiUrl, data).then((resp) => resp.data).then((resp) => resp.data);

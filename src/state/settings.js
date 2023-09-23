@@ -1,4 +1,4 @@
-import { atom, selector } from "recoil";
+import { atom, selector, atomFamily } from "recoil";
 import { CategoriesService } from '../services/index';
 
 export const categoryListSelector = selector({
@@ -18,3 +18,19 @@ export const settingCategoriesListAtom = atom({
     key:'settingCategoriesListAtom',
     default: categoryListSelector
 });
+
+export const viewCategoryAtom = atomFamily({
+    key:'viewCategoryAtom',
+    default: (id) => CategoriesService.Get(id)
+});
+
+export const categoryIngredientsListAtom = atomFamily({
+    key:'categoryIngredientsListAtom',
+    default: (id) => CategoriesService.getIngredients(id)
+});
+
+export const categoryTasteListAtom = atomFamily({
+    key:'categoryTasteListAtom',
+    default: (id) => CategoriesService.getTasteList(id)
+});
+

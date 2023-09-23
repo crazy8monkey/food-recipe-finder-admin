@@ -21,11 +21,10 @@ const AddRecipe = () => {
   const navigate = useNavigate();
   const [name, setName] = useState('')
   const [reference, setReference] = useState('')
-  const [image, setImage] = useState('')
   
 
   const submitRecipe = () => {
-    RecipeService.Add({name, reference, image}).then((response) => {
+    RecipeService.Add({name, reference, visible: 0}).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
       navigate(`/edit/${response.recipe}`);
     });
@@ -55,7 +54,7 @@ const AddRecipe = () => {
           onChange={(evt) => setReference(evt.target.value)}
           variant='outlined' />
       </Box>
-      <Box style={{margin: '15px 0px'}}>
+      {/* <Box style={{margin: '15px 0px'}}>
         <TextField 
           label="Recipe Image URL" 
           name='image'
@@ -63,7 +62,7 @@ const AddRecipe = () => {
           value={image}
           onChange={(evt) => setImage(evt.target.value)}
           variant='outlined' />
-      </Box>
+      </Box> */}
     </Container>
   )
 }

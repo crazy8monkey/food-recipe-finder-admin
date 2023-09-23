@@ -21,4 +21,4 @@ const CustomTabPanel = (props) => {
     );
   }
 
-  export default CustomTabPanel;
+export default CustomTabPanel;

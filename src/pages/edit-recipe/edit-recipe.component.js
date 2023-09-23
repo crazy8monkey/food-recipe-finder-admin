@@ -13,12 +13,12 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import Checkbox from '@mui/material/Checkbox';
 
 import { useParams } from 'react-router-dom';
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
-import { recipeListAtom, viewRecipeAtom, ingredientListAtom, additionsListAtom, categoriesListAtom } from '../../state/recipes'
+import { recipeListAtom, viewRecipeAtom, ingredientListAtom, additionsListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
 import { appMessageState } from '../../state/app'
-import { instructionsListAtom } from '../../state/instructions'
 import { settingCategoriesListAtom } from '../../state/settings'
 
 
@@ -45,7 +45,8 @@ const EditRecipe = () => {
   const submitRecipe = e => {
     const updateRecipe = {
       "name": recipe.contents.name,
-      "reference": recipe.contents.reference
+      "reference": recipe.contents.reference,
+      "visible": recipe.contents.visible
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
@@ -54,6 +55,12 @@ const EditRecipe = () => {
 
   const handleTabChange = (event, newValue) => {
     setTabIndex(newValue);
+  };
+
+  const handleVisibility = (event) => {
+    const currentRecipe = {...recipe.contents}
+    currentRecipe.visible = event.target.checked ? 1 : 0
+    setRecipe(currentRecipe);
   };
 
   /* ingredient logic */
@@ -113,7 +120,7 @@ const EditRecipe = () => {
 
   const saveInstructions = e => {
     const currentInstructions = [...instructions.contents];
-    RecipeService.UpdateIngredients(params.id, {'instructions': currentInstructions}).then((response) => {
+    RecipeService.UpdateInstructions(params.id, {'instructions': currentInstructions}).then((response) => {
       setAppMessage((oldMessage) => "Instructions Updated");
     })
   }
@@ -229,6 +236,14 @@ const EditRecipe = () => {
                   onChange={(evt) => setRecipe(currentRecipe => ({ image: evt.target.value, currentRecipe }))}
                   variant='outlined' />
               </Box>
+              <Box style={{margin: '15px 0px'}}>
+              <Checkbox
+                checked={recipe.contents.visible}
+                onChange={handleVisibility}
+              /> Show Recipe
+              </Box>
+
+              
             </>            
           }
         </CustomTabPanel>

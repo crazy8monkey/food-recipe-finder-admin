@@ -1,9 +1,9 @@
 import api from './api.service';
-const apiUrl = "/admin/categories";
+const apiUrl = "/categories";
 
 class CategoriesService {
   List() {
-    return api.get(apiUrl).then((resp) => resp.data).then((resp) => resp.data);
+    return api.get(apiUrl).then((resp) => resp.data);
   }
   Add(data) {
     return api.post(apiUrl, data)
@@ -16,9 +16,27 @@ class CategoriesService {
   Remove(id) {
     return api.delete(`${apiUrl}/${id}`)
   }
-//   Get(id) {
-//     return api.get(`${apiUrl}/${id}`).then((resp) => resp.data).then((resp) => resp.data);
-//   }
+  Get(id) {
+    return api.get(`${apiUrl}/${id}`).then((resp) => resp.data);
+  }
+  getIngredients(id) {
+    return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data);
+  }
+  getTasteList(id) {
+    return api.get(`${apiUrl}/${id}/tastes`).then((resp) => resp.data);
+  }
+  addTaste(id, data) {
+    return api.post(`${apiUrl}/${id}/tastes`, data)
+      .then((resp) => resp.data);
+  }
+  addTasteIngredients(id, taste_id, data) {
+    return api.post(`${apiUrl}/${id}/tastes/${taste_id}`, data)
+      .then((resp) => resp.data);
+  }
+  removeTaste(id, taste_id) {
+    return api.delete(`${apiUrl}/${id}/tastes/${taste_id}`)
+      .then((resp) => resp.data);
+  }
 
 }
 
