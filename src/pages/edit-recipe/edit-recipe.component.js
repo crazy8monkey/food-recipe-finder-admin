@@ -262,8 +262,8 @@ const EditRecipe = () => {
                 <Button variant="text" onClick={saveIngredients}>Save</Button>
               </Box>
               {ingredients.contents?.map((ingredient, index) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={2}>
+                <Grid container={true} key={index} style={{margin:'15px 0px'}}>
+                  <Grid item>
                     <TextField 
                       label="Measurement" 
                       name="measurement"
@@ -272,7 +272,7 @@ const EditRecipe = () => {
                       onChange={(evt) => handleIngredientChange(evt, index)}
                       variant="outlined" />
                   </Grid>
-                  <Grid item xs={9}>
+                  <Grid item>
                     <TextField 
                       label="Ingredient" 
                       name="name"
@@ -281,7 +281,16 @@ const EditRecipe = () => {
                       onChange={(evt) => handleIngredientChange(evt, index)}
                       variant="outlined" />
                   </Grid>
-                  <Grid item xs={1} style={{textAlign:'right'}}>
+                  <Grid item>
+                    <TextField 
+                      label="Extra" 
+                      name="extra"
+                      fullWidth
+                      value={ingredient.extra}
+                      onChange={(evt) => handleIngredientChange(evt, index)}
+                      variant="outlined" />
+                  </Grid>
+                  <Grid item style={{textAlign:'right'}}>
                     <DeleteIcon onClick={() => removeIngredient(index)} />
                   </Grid>
                 </Grid>

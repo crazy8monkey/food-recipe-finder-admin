@@ -21,8 +21,7 @@ const SettingsCategories = () => {
     const params = useParams()
     const [currentCategory, setCategory] = useRecoilStateLoadable(viewCategoryAtom(params.category_id));
     const setAppMessage = useSetRecoilState(appMessageState);
-    //const [analyze, setAnalyze] = React.useState('yes');
-
+    
 
     const handleAnalyzeCategory = (event) => {
         const category={...currentCategory.contents};

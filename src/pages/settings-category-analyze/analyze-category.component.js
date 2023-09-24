@@ -99,15 +99,29 @@ const AnalyzeCategory = (props) => {
         setTasteList(currentTastes)
     }
 
+    const updateTaste = (evt, taste_id) => {
+        const currentTastes = [...tasteList.contents]
+        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
+        const currentTaste = {...currentTastes[tasteIndex]}
+        currentTaste.taste = evt.target.value;
+
+        currentTastes.splice(tasteIndex, 1, currentTaste);
+        setTasteList(currentTastes)
+
+    }
+
     const saveIngredients = (taste_id) => {
         const currentTastes = [...tasteList.contents]
         const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
         const currentTaste = {...currentTastes[tasteIndex]}
 
-        console.log(currentTaste);
+        const updateTaste = {
+            "taste": currentTaste.taste,
+            "ingredients": currentTaste.ingredients
+        }
 
-        CategoriesService.addTasteIngredients(props.category_id, taste_id, {"ingredients": currentTaste.ingredients}).then((response) => {
-            setAppMessage((oldMessage) => "Taste Added");
+        CategoriesService.addTasteIngredients(props.category_id, taste_id, updateTaste).then((response) => {
+            setAppMessage((oldMessage) => "Taste Updated");
         });
     }
 
@@ -150,32 +164,40 @@ const AnalyzeCategory = (props) => {
                 {tasteList.state === "hasValue" && 
                     <>
                         {tasteList.contents.map((taste, tasteIndex) => 
-                            <Card key={taste.taste_id} variant="outlined">
+                            <Card key={taste.taste_id} variant="outlined" style={{ margin: '0px 0px 10px 0px'}}>
                                 <CardContent>
-                                <Typography gutterBottom variant="p" component="div">
-                                    {taste.taste}
-                                </Typography>
-                                {taste.ingredients.map((ingredient, ingredientIndex) => 
-                                    <Box key={ingredientIndex} style={{margin: "0px 0px 5px 0px"}}>
+                                    <Box style={{ margin: '0px 0px 10px 0px'}}>
                                         <FormControl sx={{ width: '100%' }} variant="standard">
-                                            <InputLabel htmlFor="standard-adornment-password">Ingredient</InputLabel>
+                                            <InputLabel htmlFor="standard-adornment-password">Taste</InputLabel>
                                             <Input
                                                 type='text'
-                                                value={ingredient.ingredient}
-                                                onChange={(evt) => updateIngredient(evt, taste.taste_id, ingredientIndex)}
-                                                endAdornment={
-                                                    <InputAdornment position="end">
-                                                        <IconButton
-                                                            onClick={(e) => removeIngredient(taste.taste_id, ingredientIndex)}>
-                                                            <DeleteIcon />
-                                                        </IconButton>
-                                                    </InputAdornment>
-                                                }
+                                                onChange={(evt) => updateTaste(evt, taste.taste_id)}
+                                                value={taste.taste}
                                             />
                                         </FormControl>
                                     </Box>
-                                )}
-                                <AddButton text="ADD INGREDIENT" onClick={(e) => addIngredient(taste.taste_id)} />
+                                
+                                    {taste.ingredients.map((ingredient, ingredientIndex) => 
+                                        <Box key={ingredientIndex} style={{margin: "0px 0px 5px 20px"}}>
+                                            <FormControl sx={{ width: '100%' }} variant="standard">
+                                                <InputLabel htmlFor="standard-adornment-password">Ingredient</InputLabel>
+                                                <Input
+                                                    type='text'
+                                                    value={ingredient.ingredient}
+                                                    onChange={(evt) => updateIngredient(evt, taste.taste_id, ingredientIndex)}
+                                                    endAdornment={
+                                                        <InputAdornment position="end">
+                                                            <IconButton
+                                                                onClick={(e) => removeIngredient(taste.taste_id, ingredientIndex)}>
+                                                                <DeleteIcon />
+                                                            </IconButton>
+                                                        </InputAdornment>
+                                                    }
+                                                />
+                                            </FormControl>
+                                        </Box>
+                                    )}
+                                    <AddButton text="ADD INGREDIENT" onClick={(e) => addIngredient(taste.taste_id)} />
                                 </CardContent>
                                 <CardActions>
                                     <Button variant="text" onClick={(e) => saveIngredients(taste.taste_id)}>Save</Button>
