@@ -6,7 +6,6 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import Typography from '@mui/material/Typography';
 import InputAdornment from '@mui/material/InputAdornment';
 import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from '@mui/material/IconButton';
@@ -44,7 +43,7 @@ const AnalyzeCategory = (props) => {
         CategoriesService.addTaste(props.category_id, newTastePersist).then((response) => {
             const currentTastes = [...tasteList.contents]
             currentTastes.push({
-                taset_id: response.taset_id, 
+                taste_id: response.taste_id, 
                 taste: newTaste, 
                 category_id: props.category_id,
                 ingredients:[]
@@ -65,6 +64,7 @@ const AnalyzeCategory = (props) => {
             taste_id,
             ingredient: ""
         });
+        console.log("currentIngredients", currentIngredients);
         currentTaste.ingredients = currentIngredients
         currentTastes.splice(tasteIndex, 1, currentTaste);
         

@@ -1,16 +1,16 @@
 import api from './api.service';
 const apiUrl = "/recipes";
-const urlParam = "?type=admin"
+
 
 class RecipeService {
   List() {
-    return api.get(`${apiUrl}${urlParam}`).then((resp) => resp.data);
+    return api.get(`${apiUrl}`).then((resp) => resp.data);
   }
   Add(data) {
     return api.post(apiUrl, data).then((resp) => resp.data);
   }
   Get(id) {
-    return api.get(`${apiUrl}/${id}${urlParam}`).then((resp) => resp.data);
+    return api.get(`${apiUrl}/${id}`).then((resp) => resp.data);
   }
   Update(id, data) {
     return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
