@@ -15,7 +15,10 @@ import SettingsCategories from './pages/settings-category/settings-category.comp
 
 import Login from './pages/login/login.component'
 import SearchResults from './pages/search-results/search-results.component';
-import Settings from './pages/settings/settings.component';
+import Categories from './pages/categories/categories.component';
+import Nutrition from './pages/nutrition/nutrition.component'
+
+
 import Snackbar from '@mui/material/Snackbar';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { appMessageState } from './state/app'
@@ -41,8 +44,9 @@ function App() {
           <Route path="/add" element={<AddRecipe />} />
           <Route path="/search-results" element={<SearchResults />} />
           <Route path="/edit/:id" element={<EditRecipe />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/settings/:category_id/category" element={<SettingsCategories />} />
+          <Route path="/settings/category" element={<Categories />} />
+          <Route path="/settings/category/:category_id" element={<SettingsCategories />} />
+          <Route path="/settings/nutrition" element={<Nutrition />} />          
         </Route>        
       </Routes>
       <Snackbar

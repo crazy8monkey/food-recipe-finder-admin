@@ -1,0 +1,20 @@
+import { atom, selector, atomFamily } from "recoil";
+import { NutritionService } from '../services/index';
+
+
+export const nutritionListSelector = selector({
+    key: 'nutritionListSelector',
+    get: async ({ get }) => {
+        try {
+            const response = await NutritionService.List();
+            return response;
+        }catch(error) {
+            throw error;
+        }
+    },
+});
+
+export const nutritionListAtom = atom({
+    key:'nutritionListAtom',
+    default: nutritionListSelector
+});

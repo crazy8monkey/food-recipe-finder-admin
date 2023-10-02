@@ -73,7 +73,6 @@ const Recipes = () => {
             <TableHead>
               <TableRow>
                 <TableCell align="left">Recipe</TableCell>
-                <TableCell align="left">Additions</TableCell>
                 <TableCell align="left">Categories</TableCell>
                 <TableCell align="left">Visibility</TableCell>
                 <TableCell align="right"></TableCell>
@@ -90,11 +89,6 @@ const Recipes = () => {
                       {recipe.name}  
                     </Link>
                       
-                  </TableCell>
-                  <TableCell align="left">
-                    {recipe.additions.map((addition, index) => 
-                      <div key={index}>{addition}</div>
-                    )}
                   </TableCell>
                   <TableCell align="left">
                     {recipe.categories.map((category, index) => 

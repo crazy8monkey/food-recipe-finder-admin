@@ -24,12 +24,6 @@ class RecipeService {
   UpdateIngredients(id, data) {
     return api.put(`${apiUrl}/${id}/ingredients`, data).then((resp) => resp.data)
   }
-  AdditionList(id) {
-    return api.get(`${apiUrl}/${id}/additions`).then((resp) => resp.data);
-  }
-  UpdateAdditions(id, data) {
-    return api.put(`${apiUrl}/${id}/additions`, data).then((resp) => resp.data)
-  }
   CategoriesList(id) {
     return api.get(`${apiUrl}/${id}/categories`).then((resp) => resp.data);
   }

@@ -3,8 +3,6 @@ import React from 'react';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
 
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -27,12 +25,10 @@ import { settingCategoriesListAtom } from '../../state/settings';
 import { appMessageState } from '../../state/app'
 
 import CategoriesService from '../../services/categories.service';
-import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
-const Settings = () => {
+const Categories = () => {
 
-    const [tabIndex, setTabIndex] = React.useState(0);
     const [categories, setCategories] = useRecoilStateLoadable(settingCategoriesListAtom);
     const [page, setPage] = React.useState(0);
     const [newCategory, setNewCategory] = React.useState("");
@@ -52,9 +48,7 @@ const Settings = () => {
         setPage(0);
     };
 
-    const handleTabChange = (event, newValue) => {
-        setTabIndex(newValue);
-    };
+    
     
     const saveCategory = () => {
         const currentCategories = [...categories.contents];
@@ -71,8 +65,6 @@ const Settings = () => {
             setCategories(() => [...currentCategories]);
             setAppMessage((oldMessage) => "Category Added");
         })
-        
-        
     }
 
     const removeCategory = (categoryId) => {
@@ -95,22 +87,19 @@ const Settings = () => {
 
     return (
         <Container>
-            <Typography variant='h2'>Settings</Typography>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
-                    <Tab label="Categories"/>
-                </Tabs>
+            <Box style={{margin: '0px 0px 15px 0px'}}>
+                <Typography variant='h2'>Categories</Typography>
             </Box>
-            <CustomTabPanel value={tabIndex} index={0}>
-                {categories.state === "hasError" && 
-                    <Box>There is some problem!</Box>
-                }
+            
+            {categories.state === "hasError" && 
+                <Box>There is some problem!</Box>
+            }
 
-                {categories.state === "loading" && 
-                    <Box>Loading...</Box>
-                }
+            {categories.state === "loading" && 
+                <Box>Loading...</Box>
+            }
 
-                {categories.state === "hasValue" && 
+            {categories.state === "hasValue" && 
                     <>
                         <Box style={{margin: "0px 0px 15px 0px"}}>
                             <TextField 
@@ -140,7 +129,7 @@ const Settings = () => {
                                 ).map((category) => 
                                     <TableRow key={category.category_id}>
                                         <TableCell align="left">
-                                            <Link to={`/settings/${category.category_id}/category`}>
+                                            <Link to={`/settings/category/${category.category_id}`}>
                                                 {category.category}  
                                             </Link>
                                         </TableCell>
@@ -176,14 +165,13 @@ const Settings = () => {
                                         ActionsComponent={PaginationActions}
                                         />
                                     </TableRow>
-                                    </TableFooter>
+                                </TableFooter>
                             </Table>
                         </TableContainer>
                     </>
                 }
-            </CustomTabPanel>
         </Container>
     )
 }
 
-export default Settings;
+export default Categories;

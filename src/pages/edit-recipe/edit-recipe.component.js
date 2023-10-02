@@ -31,7 +31,6 @@ const EditRecipe = () => {
   const [recipe, setRecipe] = useRecoilStateLoadable(viewRecipeAtom(params.id));
   const [ingredients, setIngredients] = useRecoilStateLoadable(ingredientListAtom(params.id));
   const [instructions, setInstructions] = useRecoilStateLoadable(instructionsListAtom(params.id));
-  const [additionalRecipes, setAdditionalRecipes] = useRecoilStateLoadable(additionsListAtom(params.id))
   const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(categoriesListAtom(params.id))
 
   
@@ -69,7 +68,8 @@ const EditRecipe = () => {
     const currentIngredients = [...ingredients.contents];
     currentIngredients.push({
       measurement: '',
-      name: ''
+      name: '',
+      extra: ''
     }); 
     setIngredients(() => [...currentIngredients]);
   }
@@ -122,33 +122,6 @@ const EditRecipe = () => {
     const currentInstructions = [...instructions.contents];
     RecipeService.UpdateInstructions(params.id, {'instructions': currentInstructions}).then((response) => {
       setAppMessage((oldMessage) => "Instructions Updated");
-    })
-  }
-
-  /* recipe additions */
-
-  const addAddition = () => {
-    const currentAdditions = [...additionalRecipes.contents];
-    currentAdditions.push(0);
-    setAdditionalRecipes(currentAdditions);
-  }
-
-  const changeAdditionRecipe = (evt, values, index) => {
-    const currentAdditions = [...additionalRecipes.contents];
-    currentAdditions[index] = values.recipe_id;
-    setAdditionalRecipes(currentAdditions);
-  }
-
-  const removeAddition = (index) => {
-    const currentAdditions = [...additionalRecipes.contents];
-    currentAdditions.splice(index, 1);
-    setAdditionalRecipes(currentAdditions);
-  }
-
-  const saveAdditionRecipes = () => {
-    const currentAdditions = [...additionalRecipes.contents];
-    RecipeService.UpdateAdditions(params.id, {'additions': currentAdditions}).then((response) => {
-      setAppMessage((oldMessage) => "Additions Updated");
     })
   }
 
@@ -283,7 +256,7 @@ const EditRecipe = () => {
                   </Grid>
                   <Grid item>
                     <TextField 
-                      label="Extra" 
+                      label="Option" 
                       name="extra"
                       fullWidth
                       value={ingredient.extra}
@@ -335,46 +308,6 @@ const EditRecipe = () => {
           }
           <Box onClick={addInstructions} className="addItemBtn">ADD INSTRUCTION</Box>
         </CustomTabPanel>       
-        <CustomTabPanel value={tabIndex} index={3}>
-          {additionalRecipes.state === "hasError" && recipeList.state === "hasError" && 
-            <Box>There is some problem!</Box>
-          }
-
-          {additionalRecipes.state === "loading" && recipeList.state === "loading" && 
-              <Box>Loading...</Box>
-          }
-
-          {additionalRecipes.state === "hasValue" && recipeList.state === "hasValue" && 
-            <>
-              <Box>
-                <Button variant="text" onClick={saveAdditionRecipes}>Save</Button>
-              </Box>
-              {additionalRecipes.contents?.map((recipe_id, index) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={11}>
-                    <Autocomplete
-                      value={recipeList?.contents.find((option) => option.recipe_id === recipe_id) || null}
-                      id="combo-box-demo"
-                      options={recipeList.contents}
-                      onChange={(evt, values) => changeAdditionRecipe(evt, values, index)}
-                      getOptionLabel={(option) => option.name || ""}
-                      sx={{ width: '100%' }}
-                      renderInput={(params) => <TextField fullWidth {...params} inputProps={{
-                        ...params.inputProps
-                      }} label="Recipe" />}
-                    />
-                  </Grid>
-                                      
-                  <Grid item xs={1} style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => removeAddition(index)}/>
-                  </Grid>
-                </Grid>
-              ))}  
-            </>
-          }
-          
-          <Box onClick={addAddition} className="addItemBtn">ADD ADDITION</Box>
-        </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={4}>
           {recipeCategories.state === "hasError" && categoryList.state === "hasError" && 
             <Box>There is some problem!</Box>
