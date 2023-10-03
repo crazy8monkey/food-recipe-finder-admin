@@ -17,10 +17,12 @@ import Checkbox from '@mui/material/Checkbox';
 
 import { useParams } from 'react-router-dom';
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
-import { recipeListAtom, viewRecipeAtom, ingredientListAtom, additionsListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
+import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
 import { appMessageState } from '../../state/app'
 import { settingCategoriesListAtom } from '../../state/settings'
 
+
+import { nutritionListAtom } from '../../state/nutrition';
 
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
@@ -32,11 +34,11 @@ const EditRecipe = () => {
   const [ingredients, setIngredients] = useRecoilStateLoadable(ingredientListAtom(params.id));
   const [instructions, setInstructions] = useRecoilStateLoadable(instructionsListAtom(params.id));
   const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(categoriesListAtom(params.id))
+  const nutritionList = useRecoilValueLoadable(nutritionListAtom);
 
   
 
   const setAppMessage = useSetRecoilState(appMessageState);
-  const recipeList = useRecoilValueLoadable(recipeListAtom);
   const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
 
   const [tabIndex, setTabIndex] = React.useState(0);
@@ -69,7 +71,8 @@ const EditRecipe = () => {
     currentIngredients.push({
       measurement: '',
       name: '',
-      extra: ''
+      extra: '',
+      ingredient_id: 0
     }); 
     setIngredients(() => [...currentIngredients]);
   }
@@ -80,6 +83,14 @@ const EditRecipe = () => {
     const ingredientIndex = {...currentIngredients[index]} 
     ingredientIndex[name] = value;
     currentIngredients.splice(index, 1, ingredientIndex);
+    setIngredients(() => [...currentIngredients]);
+  }
+
+  const changeIngredient = (evt, values, index) => {
+    const currentIngredients = [...ingredients.contents];
+    const editingIngredient = {...currentIngredients[index]}
+    editingIngredient.ingredient_id = values.ingredient_id;
+    currentIngredients.splice(index, 1, editingIngredient);
     setIngredients(() => [...currentIngredients]);
   }
 
@@ -151,8 +162,6 @@ const EditRecipe = () => {
     })
   }
 
-
-
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
@@ -162,7 +171,6 @@ const EditRecipe = () => {
             <Tab label="Detail"/>
             <Tab label="Ingredients"/>
             <Tab label="Instructions"/>
-            <Tab label="Additions" />
             <Tab label="Categories" />
           </Tabs>
         </Box>
@@ -229,44 +237,61 @@ const EditRecipe = () => {
               <Box>Loading...</Box>
           }
 
-          {ingredients.state === "hasValue" && 
+          {ingredients.state === "hasValue" && nutritionList.state === "hasValue" &&
             <>
               <Box>
                 <Button variant="text" onClick={saveIngredients}>Save</Button>
               </Box>
               {ingredients.contents?.map((ingredient, index) => (
-                <Grid container={true} key={index} style={{margin:'15px 0px'}}>
-                  <Grid item>
-                    <TextField 
-                      label="Measurement" 
-                      name="measurement"
-                      fullWidth
-                      value={ingredient.measurement} 
-                      onChange={(evt) => handleIngredientChange(evt, index)}
-                      variant="outlined" />
-                  </Grid>
-                  <Grid item>
-                    <TextField 
-                      label="Ingredient" 
-                      name="name"
-                      fullWidth
-                      value={ingredient.name}
-                      onChange={(evt) => handleIngredientChange(evt, index)}
-                      variant="outlined" />
-                  </Grid>
-                  <Grid item>
-                    <TextField 
-                      label="Option" 
-                      name="extra"
-                      fullWidth
-                      value={ingredient.extra}
-                      onChange={(evt) => handleIngredientChange(evt, index)}
-                      variant="outlined" />
-                  </Grid>
-                  <Grid item style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => removeIngredient(index)} />
-                  </Grid>
-                </Grid>
+                <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
+                  <Box className="ingredientLine">
+                    <Box>
+                      <TextField 
+                        label="Measurement" 
+                        name="measurement"
+                        fullWidth
+                        value={ingredient.measurement} 
+                        onChange={(evt) => handleIngredientChange(evt, index)}
+                        variant="standard"
+                      />
+                    </Box>
+                    <Box sx={{ width: '200px', margin: '0px 10px'}}>
+                      <Autocomplete
+                          id="size-small-standard"
+                          size="small"
+                          options={nutritionList.contents}
+                          value={nutritionList?.contents.find((option) => option.ingredient_id === ingredient.ingredient_id) || null}
+                          getOptionLabel={(option) => option.ingredient}  
+                          onChange={(evt, values) => changeIngredient(evt, values, index)}    
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              variant="standard"
+                              label="Ingredient"
+                              placeholder="Favorites"
+                            />
+                          )}
+                        />
+                      </Box>
+                      <Box sx={{ width: '300px'}}>
+                        <TextField 
+                          label="Option" 
+                          name="extra"
+                          fullWidth
+                          value={ingredient.extra}
+                          onChange={(evt) => handleIngredientChange(evt, index)}
+                          variant="standard" />
+                      </Box>
+                      <Box>
+                        <DeleteIcon onClick={() => removeIngredient(index)} />
+                      </Box>
+
+                      
+                  </Box>
+                </div>
+                
+                
+                
               ))}
             </>
           }
@@ -308,7 +333,7 @@ const EditRecipe = () => {
           }
           <Box onClick={addInstructions} className="addItemBtn">ADD INSTRUCTION</Box>
         </CustomTabPanel>       
-        <CustomTabPanel value={tabIndex} index={4}>
+        <CustomTabPanel value={tabIndex} index={3}>
           {recipeCategories.state === "hasError" && categoryList.state === "hasError" && 
             <Box>There is some problem!</Box>
           }
