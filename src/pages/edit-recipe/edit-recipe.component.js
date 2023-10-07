@@ -268,7 +268,7 @@ const EditRecipe = () => {
                               {...params}
                               variant="standard"
                               label="Ingredient"
-                              placeholder="Favorites"
+                              placeholder="Ingredient"
                             />
                           )}
                         />

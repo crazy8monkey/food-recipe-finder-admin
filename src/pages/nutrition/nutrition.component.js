@@ -68,6 +68,17 @@ const Nutrition = () => {
     }
 
 
+    const removeNutrition = (nutrition_id) => {
+        const currentIngredients = [...nutritionList.contents];
+        NutritionService.Remove(nutrition_id).then((response) => {
+            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.nutrition_id == nutrition_id);
+            currentIngredients.splice(ingredientIndex, 1);
+            setNutritionList(() => [...currentIngredients]);
+            setAppMessage((oldMessage) => "Ingredient Removed");
+        })
+      }
+
+
     return (
         <Container>
             <Box style={{margin: '0px 0px 15px 0px'}}>
@@ -117,7 +128,7 @@ const Nutrition = () => {
                                         </TableCell>
                                         <TableCell align="right">
                                             <IconButton edge="end" aria-label="delete">
-                                                <DeleteIcon />
+                                                <DeleteIcon onClick={() => removeNutrition(ingredient.ingredient_id)} />
                                             </IconButton>
                                         </TableCell>
                                     </TableRow>

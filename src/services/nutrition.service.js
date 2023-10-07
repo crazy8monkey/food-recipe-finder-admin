@@ -15,9 +15,9 @@ class NutritionService {
 //   Update(id, data) {
 //     return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
 //   }
-//   Remove(id) {
-//     return api.delete(`${apiUrl}/${id}`)
-//   }
+  Remove(id) {
+    return api.delete(`${apiUrl}/${id}`)
+  }
 }
 
 export default new NutritionService();

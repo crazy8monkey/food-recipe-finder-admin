@@ -220,7 +220,7 @@ const AnalyzeCategory = (props) => {
                     {ingredientsList.state === "hasValue" && 
                         <>
                             {ingredientsList.contents.map((ingredient, index) => 
-                                <Box key={index}>{ingredient.name}</Box>
+                                <Box key={index}>{ingredient.ingredient}</Box>
                             )}
                         </>
                     }
