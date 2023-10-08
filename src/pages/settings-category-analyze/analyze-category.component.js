@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState, useEffect } from 'react'
 import Grid from '@mui/material/Unstable_Grid2';
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
@@ -13,6 +13,7 @@ import FormControl from '@mui/material/FormControl';
 import Input from '@mui/material/Input';
 import InputLabel from '@mui/material/InputLabel';
 import Divider from '@mui/material/Divider';
+import Autocomplete from '@mui/material/Autocomplete';
 
 
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
@@ -21,15 +22,23 @@ import { appMessageState } from '../../state/app'
 
 import CategoriesService from '../../services/categories.service';
 
-import AddButton from '../../components/add-button/add-button.component';
-
 
 const AnalyzeCategory = (props) => {
-    const [newTaste, setNewTaste] = React.useState("");
+    const [newTaste, setNewTaste] = useState("");
 
     const setAppMessage = useSetRecoilState(appMessageState);
     const ingredientsList = useRecoilValueLoadable(categoryIngredientsListAtom(props.category_id));
     const [tasteList, setTasteList] = useRecoilStateLoadable(categoryTasteListAtom(props.category_id));
+    const [selectableIngredients, setSelectableIngredients] = useState([]);
+
+
+    useEffect(() => {
+        if(ingredientsList.state == "hasValue") {
+            setSelectableIngredients(ingredientsList.contents);
+            //setUnSelectedIngredients(ingredientsList.contents)
+        }
+        
+    }, [ingredientsList.state]);
 
     const updateTasteName = (evt) => {
         setNewTaste(evt.target.value);
@@ -62,9 +71,9 @@ const AnalyzeCategory = (props) => {
 
         currentIngredients.push({
             taste_id,
-            ingredient: ""
+            ingredient: "",
+            ingredient_id: 0
         });
-        console.log("currentIngredients", currentIngredients);
         currentTaste.ingredients = currentIngredients
         currentTastes.splice(tasteIndex, 1, currentTaste);
         
@@ -135,6 +144,34 @@ const AnalyzeCategory = (props) => {
         });
     }
 
+    const changeIngredientTaste = (evt, values, index) => {
+        const currentTastes = [...tasteList.contents]
+        const currentTaste = {...currentTastes[index]}
+        
+        const newIngredients = values.map((ingredient) => {
+            return {
+                taste_id: currentTaste.taste_id,
+                ingredient_id: ingredient.ingredient_id
+            }
+        });
+
+
+        currentTaste.ingredients = newIngredients
+        currentTastes.splice(index, 1, currentTaste);
+        setTasteList(currentTastes)
+
+    }
+
+    const getUnselectedIngredients = () => {
+        let currentIngredients = [];
+        
+        // tasteList.forEach(taste => currentIngredients.push(...taste.ingredients));
+
+        // console.log(currentIngredients);
+
+        return selectableIngredients;   
+    }
+
     
     return (
         <Grid container spacing={3}>
@@ -176,28 +213,26 @@ const AnalyzeCategory = (props) => {
                                             />
                                         </FormControl>
                                     </Box>
-                                
-                                    {taste.ingredients.map((ingredient, ingredientIndex) => 
-                                        <Box key={ingredientIndex} style={{margin: "0px 0px 5px 20px"}}>
-                                            <FormControl sx={{ width: '100%' }} variant="standard">
-                                                <InputLabel htmlFor="standard-adornment-password">Ingredient</InputLabel>
-                                                <Input
-                                                    type='text'
-                                                    value={ingredient.ingredient}
-                                                    onChange={(evt) => updateIngredient(evt, taste.taste_id, ingredientIndex)}
-                                                    endAdornment={
-                                                        <InputAdornment position="end">
-                                                            <IconButton
-                                                                onClick={(e) => removeIngredient(taste.taste_id, ingredientIndex)}>
-                                                                <DeleteIcon />
-                                                            </IconButton>
-                                                        </InputAdornment>
-                                                    }
-                                                />
-                                            </FormControl>
-                                        </Box>
-                                    )}
-                                    <AddButton text="ADD INGREDIENT" onClick={(e) => addIngredient(taste.taste_id)} />
+                                    <Box style={{margin: "0px 0px 5px 20px"}}>
+                                        <Autocomplete
+                                            multiple
+                                            id="tags-outlined"
+                                            options={selectableIngredients}
+                                            getOptionLabel={(option) => option.ingredient}
+                                            defaultValue={taste.ingredients}
+                                            isOptionEqualToValue={(option, value) => option === value}
+                                            onChange={(evt, values) => changeIngredientTaste(evt, values, tasteIndex)}
+                                            filterSelectedOptions
+                                            renderInput={(params) => (
+                                            <TextField
+                                                {...params}
+                                                variant="standard"
+                                                label="Ingredients"
+                                                placeholder="Ingredient"
+                                            />
+                                            )}
+                                        />
+                                    </Box>
                                 </CardContent>
                                 <CardActions>
                                     <Button variant="text" onClick={(e) => saveIngredients(taste.taste_id)}>Save</Button>
@@ -210,20 +245,9 @@ const AnalyzeCategory = (props) => {
             </Grid>
             <Grid xs>
                 <Box>
-                    {ingredientsList.state === "hasError" && 
-                        <Box>There is some problem!</Box>
-                    }
-
-                    {ingredientsList.state === "loading" && 
-                        <Box>Loading...</Box>
-                    }
-                    {ingredientsList.state === "hasValue" && 
-                        <>
-                            {ingredientsList.contents.map((ingredient, index) => 
-                                <Box key={index}>{ingredient.ingredient}</Box>
-                            )}
-                        </>
-                    }
+                    {getUnselectedIngredients().map((ingredient, index) => 
+                        <Box key={index}>{ingredient.ingredient}</Box>
+                    )}
                 </Box>
             </Grid>
         </Grid>

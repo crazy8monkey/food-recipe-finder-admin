@@ -17,6 +17,8 @@ import Login from './pages/login/login.component'
 import SearchResults from './pages/search-results/search-results.component';
 import Categories from './pages/categories/categories.component';
 import Nutrition from './pages/nutrition/nutrition.component'
+import NutritionView from './pages/nutrition-view/nutrition-view.component'
+
 
 
 import Snackbar from '@mui/material/Snackbar';
@@ -46,7 +48,8 @@ function App() {
           <Route path="/edit/:id" element={<EditRecipe />} />
           <Route path="/settings/category" element={<Categories />} />
           <Route path="/settings/category/:category_id" element={<SettingsCategories />} />
-          <Route path="/settings/nutrition" element={<Nutrition />} />          
+          <Route path="/settings/nutrition" element={<Nutrition />} />
+          <Route path="/settings/nutrition/:nutrition_id" element={<NutritionView />} />          
         </Route>        
       </Routes>
       <Snackbar

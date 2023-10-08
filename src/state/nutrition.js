@@ -18,3 +18,8 @@ export const nutritionListAtom = atom({
     key:'nutritionListAtom',
     default: nutritionListSelector
 });
+
+export const viewNutritionAtom = atomFamily({
+    key:'viewNutritionAtom',
+    default: (id) => NutritionService.Get(id)
+});

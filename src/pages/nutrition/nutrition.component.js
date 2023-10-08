@@ -122,7 +122,7 @@ const Nutrition = () => {
                                 ).map((ingredient) => 
                                     <TableRow key={ingredient.ingredient_id}>
                                         <TableCell align="left">
-                                            <Link to={`/settings/ingredient/${ingredient.ingredient_id}`}>
+                                            <Link to={`/settings/nutrition/${ingredient.ingredient_id}`}>
                                                 {ingredient.ingredient}  
                                             </Link>
                                         </TableCell>
