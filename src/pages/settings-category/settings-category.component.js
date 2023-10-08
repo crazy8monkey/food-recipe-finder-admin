@@ -44,7 +44,7 @@ const SettingsCategories = () => {
     return (
         <Container>
             <Box style={{margin: '15px 0px'}}>
-                <Link to='/settings'>Settings</Link> &gt; Viewing Category
+                <Link to='/settings/category'>Settings</Link> &gt; Categories
             </Box>
             <Box style={{margin: '15px 0px'}}>
                 {currentCategory.state === "hasError" && 
