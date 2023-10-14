@@ -6,9 +6,6 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import InputAdornment from '@mui/material/InputAdornment';
-import DeleteIcon from '@mui/icons-material/Delete';
-import IconButton from '@mui/material/IconButton';
 import FormControl from '@mui/material/FormControl';
 import Input from '@mui/material/Input';
 import InputLabel from '@mui/material/InputLabel';
@@ -35,7 +32,6 @@ const AnalyzeCategory = (props) => {
     useEffect(() => {
         if(ingredientsList.state == "hasValue") {
             setSelectableIngredients(ingredientsList.contents);
-            //setUnSelectedIngredients(ingredientsList.contents)
         }
         
     }, [ingredientsList.state]);
@@ -145,6 +141,7 @@ const AnalyzeCategory = (props) => {
     }
 
     const changeIngredientTaste = (evt, values, index) => {
+        console.log(values);
         const currentTastes = [...tasteList.contents]
         const currentTaste = {...currentTastes[index]}
         
@@ -155,23 +152,10 @@ const AnalyzeCategory = (props) => {
             }
         });
 
-
         currentTaste.ingredients = newIngredients
         currentTastes.splice(index, 1, currentTaste);
         setTasteList(currentTastes)
-
     }
-
-    const getUnselectedIngredients = () => {
-        let currentIngredients = [];
-        
-        // tasteList.forEach(taste => currentIngredients.push(...taste.ingredients));
-
-        // console.log(currentIngredients);
-
-        return selectableIngredients;   
-    }
-
     
     return (
         <Grid container spacing={3}>
@@ -219,7 +203,7 @@ const AnalyzeCategory = (props) => {
                                             id="tags-outlined"
                                             options={selectableIngredients}
                                             getOptionLabel={(option) => option.ingredient}
-                                            defaultValue={taste.ingredients}
+                                            defaultValue={[...taste.ingredients]}
                                             isOptionEqualToValue={(option, value) => option === value}
                                             onChange={(evt, values) => changeIngredientTaste(evt, values, tasteIndex)}
                                             filterSelectedOptions
@@ -245,9 +229,20 @@ const AnalyzeCategory = (props) => {
             </Grid>
             <Grid xs>
                 <Box>
-                    {getUnselectedIngredients().map((ingredient, index) => 
-                        <Box key={index}>{ingredient.ingredient}</Box>
-                    )}
+                    {ingredientsList.state === "hasError" && 
+                        <Box>There is some problem!</Box>
+                    }
+
+                    {ingredientsList.state === "loading" && 
+                        <Box>Loading...</Box>
+                    }
+                    {ingredientsList.state === "hasValue" && 
+                        <>
+                            {ingredientsList.contents.map((ingredient, index) => 
+                                <Box key={index}>{ingredient.ingredient}</Box>
+                            )}
+                        </>
+                    }
                 </Box>
             </Grid>
         </Grid>

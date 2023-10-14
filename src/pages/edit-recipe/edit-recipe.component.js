@@ -26,6 +26,10 @@ import { nutritionListAtom } from '../../state/nutrition';
 
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
+import AddButton from '../../components/add-button/add-button.component';
+
+
+
 
 const EditRecipe = () => {
 
@@ -295,7 +299,7 @@ const EditRecipe = () => {
               ))}
             </>
           }
-          <Box onClick={addIngredient} className="addItemBtn">ADD INGREDIENT</Box>
+          <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={2}>
           {instructions.state === "hasError" && 
@@ -370,7 +374,7 @@ const EditRecipe = () => {
               ))}  
             </>
           }
-          <Box onClick={addCategory} className="addItemBtn">ADD CATEGORY</Box>
+          <AddButton onClick={() => addCategory()} text="ADD CATEGORY" />
         </CustomTabPanel>
         
       </Box>

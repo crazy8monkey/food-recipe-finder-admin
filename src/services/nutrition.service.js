@@ -12,9 +12,9 @@ class NutritionService {
   Get(id) {
     return api.get(`${apiUrl}/${id}`).then((resp) => resp.data);
   }
-//   Update(id, data) {
-//     return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
-//   }
+  Update(id, data) {
+    return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
+  }
   Remove(id) {
     return api.delete(`${apiUrl}/${id}`)
   }
