@@ -26,9 +26,11 @@ const NutritionView = () => {
 
     useEffect(() => {
         if(ingredientInfo.state == "hasValue") {
-            const parsedNutritionInfo = JSON.parse(ingredientInfo.contents.nutrition)
-            const updateNutritionFacts = { ...nutritionFacts, ...parsedNutritionInfo };
-            setNutritionFacts(updateNutritionFacts);
+            if(ingredientInfo.contents.nutrition != "") {
+                const parsedNutritionInfo = JSON.parse(ingredientInfo.contents.nutrition)
+                const updateNutritionFacts = { ...nutritionFacts, ...parsedNutritionInfo };
+                setNutritionFacts(updateNutritionFacts);
+            }
         }
         
     }, [ingredientInfo.state]);
@@ -60,6 +62,9 @@ const NutritionView = () => {
 
     return (
         <Container>
+            <Box style={{margin: '15px 0px'}}>
+                <Link to='/settings/nutrition'>Nutrition</Link> &gt; Viewing Nutrition
+            </Box>
             {ingredientInfo.state === "hasError" && 
                 <Box>There is some problem!</Box>
             }

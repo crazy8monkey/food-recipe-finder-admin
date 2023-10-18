@@ -1,6 +1,7 @@
 import React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Redirect } from 'react-router'
 
 import Container from '@mui/material/Container';
 import TextField from '@mui/material/TextField';
@@ -28,6 +29,10 @@ const Login = () => {
         });
     }
     
+    // {localStorage.getItem("admin_token") !== null &&  
+    //     return <Redirect to="/recipes" />
+    // }
+
     return (
         <Container maxWidth="sm">
             <Box style={{margin: '15px 0px'}}>
