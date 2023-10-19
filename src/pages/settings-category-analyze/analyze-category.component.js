@@ -76,34 +76,7 @@ const AnalyzeCategory = (props) => {
         setTasteList(currentTastes)
     }
 
-    const removeIngredient = (taste_id, index) => {
-        const currentTastes = [...tasteList.contents]
-        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
-        const currentTaste = {...currentTastes[tasteIndex]}
-        const currentIngredients = [...currentTaste.ingredients]
-        currentIngredients.splice(index, 1);
-
-        currentTaste.ingredients = currentIngredients;
-        currentTastes.splice(tasteIndex, 1, currentTaste);
-        
-        setTasteList(currentTastes)
-    }
-
-    const updateIngredient = (evt, taste_id, ingredientIndex) => {
-        const currentTastes = [...tasteList.contents]
-        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
-        const currentTaste = {...currentTastes[tasteIndex]}
-        const currentIngredients = [...currentTaste.ingredients]
-        const currentIngredient = {...currentIngredients[ingredientIndex]}
-        currentIngredient.ingredient = evt.target.value
-
-        currentIngredients.splice(ingredientIndex, 1, currentIngredient);
-        currentTaste.ingredients = currentIngredients
-
-        currentTastes.splice(tasteIndex, 1, currentTaste);
-        setTasteList(currentTastes)
-    }
-
+    
     const updateTaste = (evt, taste_id) => {
         const currentTastes = [...tasteList.contents]
         const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)

@@ -22,8 +22,18 @@ const NutritionView = () => {
     
     const [nutritionFacts, setNutritionFacts] = useState({
         "Calories": "0",
+        "Total Fat": "0",
+        "Saturated Fat": "0",
+        "Trans Fat": "0",
+        "Cholesterol": "0",
+        "Sodium": "0",
+        "Total Carbohydrate": "0",
+        "Dietary Fiber": "0",
+        "Sugars": "0",
         "Protien": "0"
     });
+
+
 
     useEffect(() => {
         if(ingredientInfo.state == "hasValue") {
@@ -61,6 +71,12 @@ const NutritionView = () => {
         });
     }
 
+    const updateIngredientName = (evt) => {
+        const currentIngredient = {...ingredientInfo.contents}
+        currentIngredient.ingredient = evt.target.value;
+        setIngredientInfo(currentIngredient)
+    }
+
     return (
         <Container>
             <Box style={{margin: '15px 0px'}}>
@@ -81,6 +97,7 @@ const NutritionView = () => {
                             label="Ingredient" 
                             name="ingredient"
                             value={ingredientInfo.contents.ingredient}
+                            onChange={(evt) => updateIngredientName(evt)}
                             fullWidth
                             variant='outlined' />
                     </Box>
