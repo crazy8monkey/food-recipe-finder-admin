@@ -93,9 +93,12 @@ const EditRecipe = () => {
   const changeIngredient = (evt, values, index) => {
     const currentIngredients = [...ingredients.contents];
     const editingIngredient = {...currentIngredients[index]}
-    editingIngredient.ingredient_id = values.ingredient_id;
-    currentIngredients.splice(index, 1, editingIngredient);
-    setIngredients(() => [...currentIngredients]);
+    if(values != null) {
+      editingIngredient.ingredient_id = values.ingredient_id;
+      currentIngredients.splice(index, 1, editingIngredient);
+      setIngredients(() => [...currentIngredients]);
+    }
+    
   }
 
   const removeIngredient = (index) => {
