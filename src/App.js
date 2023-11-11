@@ -19,6 +19,9 @@ import Categories from './pages/categories/categories.component';
 import Nutrition from './pages/nutrition/nutrition.component'
 import NutritionView from './pages/nutrition-view/nutrition-view.component'
 
+import AddRecipePage from './pages/add-recipe-page/add-recipe-page.component';
+import EditRecipePage from './pages/edit-recipe-page/edit-recipe-page.component';
+
 
 
 import Snackbar from '@mui/material/Snackbar';
@@ -44,6 +47,8 @@ function App() {
         <Route element={ <GuardedRoutes /> }>
           <Route path="/recipes" element={<Recipes />} />
           <Route path="/add" element={<AddRecipe />} />
+          <Route path="/page/add" element={<AddRecipePage />} />
+          <Route path="/page/edit/:id" element={<EditRecipePage />} />
           <Route path="/search-results" element={<SearchResults />} />
           <Route path="/edit/:id" element={<EditRecipe />} />
           <Route path="/settings/category" element={<Categories />} />

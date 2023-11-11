@@ -66,6 +66,9 @@ const Header = () => {
                   <Link to="add" style={{color: 'white'}}>
                     <Button variant="inherit">ADD RECIPE</Button>
                   </Link>
+                  <Link to="page/add" style={{color: 'white'}}>
+                    <Button variant="inherit">ADD RECIPE PAGE</Button>
+                  </Link>
                   <Link to="search-results" style={{color: 'white'}}>
                     <Button variant="inherit">SEARCH RESULTS</Button>
                   </Link>

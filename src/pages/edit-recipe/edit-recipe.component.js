@@ -30,7 +30,6 @@ import AddButton from '../../components/add-button/add-button.component';
 
 
 
-
 const EditRecipe = () => {
 
   const params = useParams()
@@ -169,6 +168,7 @@ const EditRecipe = () => {
     })
   }
 
+
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
@@ -225,10 +225,10 @@ const EditRecipe = () => {
                   variant='outlined' />
               </Box>
               <Box style={{margin: '15px 0px'}}>
-              <Checkbox
-                checked={recipe.contents.visible}
-                onChange={handleVisibility}
-              /> Show Recipe
+                <Checkbox
+                  checked={recipe.contents.visible}
+                  onChange={handleVisibility}
+                /> Show Recipe
               </Box>
 
               

@@ -114,7 +114,6 @@ const AnalyzeCategory = (props) => {
     }
 
     const changeIngredientTaste = (evt, values, index) => {
-        console.log(values);
         const currentTastes = [...tasteList.contents]
         const currentTaste = {...currentTastes[index]}
         

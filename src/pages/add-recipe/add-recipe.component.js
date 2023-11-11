@@ -24,7 +24,7 @@ const AddRecipe = () => {
   
 
   const submitRecipe = () => {
-    RecipeService.Add({name, reference, visible: 0}).then((response) => {
+    RecipeService.Add({name, reference, visible: 0, page_id: 0}).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
       navigate(`/edit/${response.recipe}`);
     });
