@@ -27,6 +27,7 @@ import { nutritionListAtom } from '../../state/nutrition';
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
 import AddButton from '../../components/add-button/add-button.component';
+import { update } from 'lodash';
 
 
 
@@ -55,6 +56,12 @@ const EditRecipe = () => {
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
     });
+  }
+
+  const handleRecipeChange = (value, type) => {
+    const currentRecipe = {...recipe.contents};
+    currentRecipe[type] = value;
+    setRecipe(currentRecipe)
   }
 
   const handleTabChange = (event, newValue) => {
@@ -202,7 +209,7 @@ const EditRecipe = () => {
                   name='name'
                   fullWidth
                   value={recipe.contents.name}
-                  onChange={(evt) => setRecipe(currentRecipe => ({ name: evt.target.value, currentRecipe }))}
+                  onChange={(evt) => handleRecipeChange(evt.target.value, 'name')}
                   variant='outlined' />
               </Box>
             
@@ -212,7 +219,7 @@ const EditRecipe = () => {
                   name='reference'
                   fullWidth
                   value={recipe.contents.reference}
-                  onChange={(evt) => setRecipe(currentRecipe => ({ reference: evt.target.value, currentRecipe }))}
+                  onChange={(evt) => handleRecipeChange(evt.target.value, 'reference')}
                   variant='outlined' />
               </Box>
               <Box style={{margin: '15px 0px'}}>
@@ -221,7 +228,7 @@ const EditRecipe = () => {
                   name='image'
                   fullWidth
                   value={recipe.contents.image}
-                  onChange={(evt) => setRecipe(currentRecipe => ({ image: evt.target.value, currentRecipe }))}
+                  onChange={(evt) => handleRecipeChange(evt.target.value, 'image')}
                   variant='outlined' />
               </Box>
               <Box style={{margin: '15px 0px'}}>
