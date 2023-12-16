@@ -40,8 +40,6 @@ const EditRecipe = () => {
   const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(categoriesListAtom(params.id))
   const nutritionList = useRecoilValueLoadable(nutritionListAtom);
 
-  
-
   const setAppMessage = useSetRecoilState(appMessageState);
   const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
 

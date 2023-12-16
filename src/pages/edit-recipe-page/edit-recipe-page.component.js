@@ -13,6 +13,7 @@ import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } fro
 import { viewPageAtom } from '../../state/pages'
 import { recipeListAtom } from '../../state/recipes';
 import { appMessageState } from '../../state/app'
+import { settingCategoriesListAtom } from '../../state/settings'
 
 
 import PagesService from '../../services/pages.service';
@@ -22,6 +23,7 @@ const EditRecipePage = () => {
     const params = useParams()
     const [page, setPage] = useRecoilStateLoadable(viewPageAtom(params.id));
     const recipeList = useRecoilValueLoadable(recipeListAtom);
+    const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
@@ -30,7 +32,8 @@ const EditRecipePage = () => {
             page_name: page.contents.page_name,
             description: page.contents.description,
             page_visible: page.contents.page_visible,
-            recipes: page.contents.recipes.map((recipe) => recipe.recipe_id)
+            recipes: page.contents.recipes.map((recipe) => recipe.recipe_id),
+            categories: page.contents.categories.map((category) => category.category_id)
         }
 
         PagesService.Update(params.id, updatedPage).then((response) => {
@@ -41,7 +44,12 @@ const EditRecipePage = () => {
     const changePages = (evt, values) => {
         const currentPage = {...page.contents}
         currentPage.recipes = values
+        setPage(currentPage);
+    }
 
+    const changeCategory = (evt, values) => {
+        const currentPage = {...page.contents}
+        currentPage.categories = values
         setPage(currentPage);
     }
 
@@ -103,6 +111,36 @@ const EditRecipePage = () => {
                                 )}
                             />
                         }
+                    </Box>
+                    <Box style={{margin: '15px 0px'}}>
+                        {categoryList.state === "hasError" && 
+                            <Box>There is some problem!</Box>
+                        }
+
+                        {categoryList.state === "loading" && 
+                            <Box>Loading...</Box>
+                        }
+                        {categoryList.state === "hasValue" && 
+                            <Autocomplete
+                                multiple
+                                id="tags-outlined"
+                                options={categoryList.contents}
+                                defaultValue={[...page.contents.categories]}
+                                isOptionEqualToValue={(option, value) => option === value}
+                                getOptionLabel={(option) => `${option.category}`}
+                                onChange={(evt, values) => changeCategory(evt, values)}
+                                filterSelectedOptions
+                                renderInput={(params) => (
+                                    <TextField
+                                        {...params}
+                                        variant="standard"
+                                        label="Categories"
+                                        placeholder="Categories"
+                                    />
+                                )}
+                            />
+                        }
+
                     </Box>
                     <Box style={{margin: '15px 0px'}}>
                         <Checkbox
