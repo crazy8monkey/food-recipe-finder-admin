@@ -309,9 +309,6 @@ const EditRecipe = () => {
 
           {instructions.state === "hasValue" && 
             <>
-              <Box>
-                <Button variant="text" onClick={saveInstructions}>Save</Button>
-              </Box>
               {instructions.contents?.map((instructions, index) => (
                 <Grid container key={index} style={{margin:'15px 0px'}}>
                   <Grid item xs={11}>
@@ -330,6 +327,9 @@ const EditRecipe = () => {
                   </Grid>
                 </Grid>
               ))}
+              <Box>
+                <Button variant="text" onClick={saveInstructions}>Save</Button>
+              </Box>
             </>
           }
           <Box onClick={addInstructions} className="addItemBtn">ADD INSTRUCTION</Box>
