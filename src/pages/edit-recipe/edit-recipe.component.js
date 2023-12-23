@@ -147,28 +147,17 @@ const EditRecipe = () => {
     })
   }
 
-  /* category */
-  const changeCategory = (evt, values, index) => {
-    const currentCategories = [...recipeCategories.contents];
-    currentCategories[index] = values.category_id;
-    setRecipeCategories(currentCategories);
-  }
 
-  const addCategory = () => {
-    const currentCategories = [...recipeCategories.contents];
-    currentCategories.push(0);
-    setRecipeCategories(currentCategories);
-  }
+  const changeCategories = (evt, values) => {
+    console.log("change categories => ", values);
+    setRecipeCategories(values)
+}
 
-  const removeCategory = (index) => {
-    const currentCategories = [...recipeCategories.contents];
-    currentCategories.splice(index, 1);
-    setRecipeCategories(currentCategories);
-  }
 
   const saveCategories = () => {
     const currentCategories = [...recipeCategories.contents];
-    RecipeService.UpdateCategories(params.id, {'categories': currentCategories}).then((response) => {
+    const categoryIds = currentCategories.map((category) => category.category_id)
+    RecipeService.UpdateCategories(params.id, {'categories': categoryIds}).then((response) => {
       setAppMessage((oldMessage) => "Categories Updated");
     })
   }
@@ -356,33 +345,30 @@ const EditRecipe = () => {
 
           {recipeCategories.state === "hasValue" && categoryList.state === "hasValue" && 
             <>
+              <Box style={{margin:'15px 0px'}}>
+                <Autocomplete
+                  multiple
+                  id="tags-outlined"
+                  options={categoryList.contents}
+                  defaultValue={[...recipeCategories.contents]}
+                  getOptionLabel={(option) => `${option.category}`}
+                  onChange={(evt, values) => changeCategories(evt, values)}
+                  filterSelectedOptions
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      variant="standard"
+                      label="Categories"
+                      placeholder="Categories"
+                    />
+                  )}
+                />
+              </Box>
               <Box>
                 <Button variant="text" onClick={saveCategories}>Save</Button>
               </Box>
-              {recipeCategories.contents?.map((category_id, index) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={11}>
-                    <Autocomplete
-                      value={categoryList?.contents.find((option) => option.category_id === category_id) || null}
-                      id="combo-box-demo"
-                      options={categoryList.contents}
-                      onChange={(evt, values) => changeCategory(evt, values, index)}
-                      getOptionLabel={(option) => option.category || ""}
-                      sx={{ width: '100%' }}
-                      renderInput={(params) => <TextField fullWidth {...params} inputProps={{
-                        ...params.inputProps
-                      }} label="Category" />}
-                    />
-                  </Grid>
-                                      
-                  <Grid item xs={1} style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => removeCategory(index)}/>
-                  </Grid>
-                </Grid>
-              ))}  
             </>
           }
-          <AddButton onClick={() => addCategory()} text="ADD CATEGORY" />
         </CustomTabPanel>
         
       </Box>

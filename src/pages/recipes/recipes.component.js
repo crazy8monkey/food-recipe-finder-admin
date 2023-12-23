@@ -28,6 +28,8 @@ import { recipeListAtom } from '../../state/recipes'
 import { pageListAtom } from '../../state/pages'
 
 import { RecipeService } from '../../services/index';
+import { PageService } from '../../services/index';
+
 
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
@@ -55,6 +57,17 @@ const Recipes = () => {
       setRecipeList(() => [...newRecipeResults]);
       setAppMessage((oldMessage) => "Recipe Removed");
     });
+  }
+
+  const removePage = id => {
+    PageService.Remove(id).then((response) => {
+      const newPageResults = [...pageList.contents];
+      const pageIndex = newPageResults.findIndex((page) => page.page_od === id);
+      newPageResults.splice(pageIndex, 1);
+      
+      setPageList(() => [...newPageResults]);
+      setAppMessage((oldMessage) => "Recipe Removed");
+    })
   }
 
   const emptyRows =
@@ -193,17 +206,14 @@ const Recipes = () => {
                         <Link to={`/page/edit/${page.page_id}`}>
                           {page.page_name}  
                         </Link>
-                              
                       </TableCell>
-                          
                       <TableCell align="right">
-                        <IconButton edge="end" aria-label="delete">
+                        <IconButton edge="end" aria-label="delete" onClick={() => removePage(page.page_id)}>
                           <DeleteIcon />
                         </IconButton>
                       </TableCell>
                     </TableRow>
                   )}
-                  
                 </TableBody>
               </Table>
           </TableContainer>

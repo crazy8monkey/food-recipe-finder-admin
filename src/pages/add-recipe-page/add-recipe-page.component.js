@@ -23,7 +23,8 @@ const AddRecipePage = () => {
             page_name: name,
             description,
             page_visible: 0,
-            recipes: []
+            recipes: [],
+            categories: []
         }
         PagesService.Add(newPage).then((response) => {
           setAppMessage((oldMessage) => "Recipe Page Added");
