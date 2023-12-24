@@ -240,9 +240,6 @@ const EditRecipe = () => {
 
           {ingredients.state === "hasValue" && nutritionList.state === "hasValue" &&
             <>
-              <Box>
-                <Button variant="text" onClick={saveIngredients}>Save</Button>
-              </Box>
               {ingredients.contents?.map((ingredient, index) => (
                 <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
                   <Box className="ingredientLine">
@@ -286,8 +283,6 @@ const EditRecipe = () => {
                       <Box>
                         <DeleteIcon onClick={() => removeIngredient(index)} />
                       </Box>
-
-                      
                   </Box>
                 </div>
                 
@@ -297,6 +292,9 @@ const EditRecipe = () => {
             </>
           }
           <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
+          <Box>
+            <Button variant="text" onClick={saveIngredients}>Save</Button>
+          </Box>
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={2}>
           {instructions.state === "hasError" && 
@@ -327,12 +325,12 @@ const EditRecipe = () => {
                   </Grid>
                 </Grid>
               ))}
-              <Box>
-                <Button variant="text" onClick={saveInstructions}>Save</Button>
-              </Box>
             </>
           }
           <Box onClick={addInstructions} className="addItemBtn">ADD INSTRUCTION</Box>
+          <Box>
+            <Button variant="text" onClick={saveInstructions}>Save</Button>
+          </Box>
         </CustomTabPanel>       
         <CustomTabPanel value={tabIndex} index={3}>
           {recipeCategories.state === "hasError" && categoryList.state === "hasError" && 
