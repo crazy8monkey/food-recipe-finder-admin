@@ -187,9 +187,6 @@ const EditRecipe = () => {
 
           {recipe.state === "hasValue" && 
             <>
-              <Box>
-                <Button onClick={submitRecipe} variant="text">Save</Button>
-              </Box>
               <Box style={{margin: '15px 0px'}}>
                 <TextField 
                   label="Recipe Name" 
@@ -224,8 +221,9 @@ const EditRecipe = () => {
                   onChange={handleVisibility}
                 /> Show Recipe
               </Box>
-
-              
+              <Box>
+                <Button onClick={submitRecipe} variant="text">Save</Button>
+              </Box>              
             </>            
           }
         </CustomTabPanel>

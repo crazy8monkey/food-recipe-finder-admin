@@ -67,17 +67,11 @@ const NutritionView = () => {
         setNutritionFacts(currentFacts);
     }
 
-    const handleVisibility = (event) => {
-        const currentNutritionInfo = {...ingredientInfo.contents}
-        currentNutritionInfo.page_visible = event.target.checked ? 1 : 0
-        setIngredientInfo(currentNutritionInfo);
-    };
-
     const saveNutritionInfo = () => {
         const updateIngredientInfo = {
             ingredient: ingredientInfo.contents.ingredient,
             nutrition: JSON.stringify(nutritionFacts),
-            page_visible: ingredientInfo.contents.page_visible
+            amazon_link: ingredientInfo.contents.amazon_link
         }
 
         NutritionService.Update(params.nutrition_id, updateIngredientInfo).then((response) => {
@@ -85,11 +79,11 @@ const NutritionView = () => {
         });
     }
 
-    const updateIngredientName = (evt) => {
-        const currentIngredient = {...ingredientInfo.contents}
-        currentIngredient.ingredient = evt.target.value;
+    const handleIngredientChange = (value, type) => {
+        const currentIngredient = {...ingredientInfo.contents};
+        currentIngredient[type] = value;
         setIngredientInfo(currentIngredient)
-    }
+      }
 
     const handleTabChange = (event, newValue) => {
         setTabIndex(newValue);
@@ -100,7 +94,7 @@ const NutritionView = () => {
             <Box style={{margin: '15px 0px'}}>
                 <Link to='/settings/nutrition'>Nutrition</Link> &gt; Viewing Nutrition
             </Box>
-            <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
+            
             {ingredientInfo.state === "hasError" && 
                 <Box>There is some problem!</Box>
             }
@@ -118,19 +112,25 @@ const NutritionView = () => {
                         </Tabs>
                     </Box>
                     <CustomTabPanel value={tabIndex} index={0}>
+                        <Box style={{margin: '15px 0px'}}>
+                            <TextField 
+                                label="Ingredient" 
+                                name="ingredient"
+                                value={ingredientInfo.contents.ingredient}
+                                onChange={(evt) => handleIngredientChange(evt.target.value, 'ingredient')}
+                                fullWidth
+                                variant='outlined' 
+                            />
+                        </Box>
+                        
                         <TextField 
-                            label="Ingredient" 
-                            name="ingredient"
-                            value={ingredientInfo.contents.ingredient}
-                            onChange={(evt) => updateIngredientName(evt)}
+                            label="Amazon Affiliate Link" 
+                            name="amazon_link"
+                            value={ingredientInfo.contents.amazon_link}
+                            onChange={(evt) => handleIngredientChange(evt.target.value, 'amazon_link')}
                             fullWidth
                             variant='outlined' />
-                            <Box style={{margin: '15px 0px'}}>
-                        <Checkbox
-                            checked={ingredientInfo.contents.page_visible}
-                            onChange={handleVisibility}
-                        /> Show Page
-                    </Box>
+                        
                     </CustomTabPanel>
                     <CustomTabPanel value={tabIndex} index={1}>
                         {nutritionFacts.map((data, index) =>                 
@@ -149,7 +149,7 @@ const NutritionView = () => {
                             </div>
                         )}
                     </CustomTabPanel>
-                    
+                    <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
                     
                     
                     
