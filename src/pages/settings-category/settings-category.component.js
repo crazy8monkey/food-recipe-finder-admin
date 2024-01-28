@@ -22,22 +22,25 @@ const SettingsCategories = () => {
     const [currentCategory, setCategory] = useRecoilStateLoadable(viewCategoryAtom(params.category_id));
     const setAppMessage = useSetRecoilState(appMessageState);
     
-
-    const handleAnalyzeCategory = (event) => {
+    const handleCategoryChange = (value, type) => {
         const category={...currentCategory.contents};
-        const updateCategoryValue = event.target.value === "yes" ? 1 : 0
-        category.analyze_category = updateCategoryValue;
-        setCategory(category);
-    };
+        if(type == "analyze_category") {
+            category[type] = JSON.parse(value.toLowerCase());;
+        } else {
+            category[type] = value;
+        }
+        
+        setCategory(category)
+      }
 
     const saveCategory = e => {
         const updateCategory = {
-            category: currentCategory.contents.category,
+            name: currentCategory.contents.name,
             analyze_category: currentCategory.contents.analyze_category
         }
         
         CategoriesService.Update(params.category_id, updateCategory).then((response) => {
-            setAppMessage((oldMessage) => response.message);
+            setAppMessage((oldMessage) => "Category Updated");
         })
     }
 
@@ -62,20 +65,20 @@ const SettingsCategories = () => {
                                     label="Category Name" 
                                     name='category'
                                     fullWidth
-                                    value={currentCategory.contents.category || ""}
-                                    onChange={(evt) => setCategory(currentCategoryStatus => ({ category: evt.target.value, currentCategoryStatus }))}
+                                    value={currentCategory.contents.name || ""}
+                                    onChange={(evt) => handleCategoryChange(evt.target.value, 'name')}
                                     variant='outlined' />
                                     <Box>
                                         Analyze Recipes from this Category?
                                         <Radio
-                                            checked={currentCategory.contents.analyze_category === 1}
-                                            onChange={handleAnalyzeCategory}
-                                            value="yes"
+                                            checked={currentCategory.contents.analyze_category == true}
+                                            onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
+                                            value={true}
                                         /> Yes
                                         <Radio
-                                            checked={currentCategory.contents.analyze_category === 0}
-                                            onChange={handleAnalyzeCategory}
-                                            value="no"
+                                            checked={currentCategory.contents.analyze_category == false}
+                                            onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
+                                            value={false}
                                         /> No
                                     </Box>
                             </CardContent>
@@ -84,11 +87,10 @@ const SettingsCategories = () => {
                             </CardActions>
                         </Card>
                         
-                        {currentCategory.contents.analyze_category === 1 &&
+                        {currentCategory.contents.analyze_category === true &&
                             <Box style={{margin: '15px 0px 0px 0px'}}>
-                                <AnalyzeCategory category_id={currentCategory.contents.category_id} />
-                            </Box>
-                            
+                                <AnalyzeCategory category_id={currentCategory.contents.id} />
+                            </Box>  
                         }
                     </>               
                 }

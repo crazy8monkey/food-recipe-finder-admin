@@ -23,18 +23,18 @@ class CategoriesService {
     return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data);
   }
   getTasteList(id) {
-    return api.get(`${apiUrl}/${id}/tastes`).then((resp) => resp.data);
+    return api.get(`${apiUrl}/${id}/taste`).then((resp) => resp.data);
   }
   addTaste(id, data) {
-    return api.post(`${apiUrl}/${id}/tastes`, data)
+    return api.post(`${apiUrl}/${id}/taste`, data)
       .then((resp) => resp.data);
   }
   addTasteIngredients(id, taste_id, data) {
-    return api.post(`${apiUrl}/${id}/tastes/${taste_id}`, data)
+    return api.put(`${apiUrl}/${id}/taste/${taste_id}`, data)
       .then((resp) => resp.data);
   }
   removeTaste(id, taste_id) {
-    return api.delete(`${apiUrl}/${id}/tastes/${taste_id}`)
+    return api.delete(`${apiUrl}/${id}/taste/${taste_id}`)
       .then((resp) => resp.data);
   }
 

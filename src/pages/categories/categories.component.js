@@ -52,13 +52,13 @@ const Categories = () => {
     
     const saveCategory = () => {
         const currentCategories = [...categories.contents];
-        const categoryPersist = { "category": newCategory, analyze_category: 0 }
+        const categoryPersist = { "name": newCategory, analyze_category: 0 }
         CategoriesService.Add(categoryPersist).then((response) => {
             
             currentCategories.push({
-                category_id: response.category_id,
-                category: newCategory,
-                analyze_category: 0
+                id: response.id,
+                name: newCategory,
+                analyze_category: false
             });
 
             setNewCategory("");
@@ -100,41 +100,40 @@ const Categories = () => {
             }
 
             {categories.state === "hasValue" && 
-                    <>
-                        <Box style={{margin: "0px 0px 15px 0px"}}>
-                            <TextField 
-                                id="outlined-basic" 
-                                label="New Category" 
-                                variant="outlined" 
-                                fullWidth
-                                value={newCategory}
-                                onChange={(evt) => setNewCategory(evt.target.value)}
-                            />
-                            <Button variant="text" onClick={() => saveCategory()}>Save</Button>
-                        </Box>
-                        
-                    
-                        <TableContainer component={Paper}>
-                            <Table aria-label="simple table">
-                                <TableHead>
-                                    <TableRow>
-                                        <TableCell align="left">Category</TableCell>
-                                        <TableCell align="right"></TableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
+                <>
+                    <Box style={{margin: "0px 0px 15px 0px"}}>
+                        <TextField 
+                            id="outlined-basic" 
+                            label="New Category" 
+                            variant="outlined" 
+                            fullWidth
+                            value={newCategory}
+                            onChange={(evt) => setNewCategory(evt.target.value)}
+                        />
+                        <Button variant="text" onClick={() => saveCategory()}>Save</Button>
+                    </Box>
+                         
+                    <TableContainer component={Paper}>
+                        <Table aria-label="simple table">
+                            <TableHead>
+                                <TableRow>
+                                    <TableCell align="left">Category</TableCell>
+                                    <TableCell align="right"></TableCell>
+                                </TableRow>
+                            </TableHead>
+                            <TableBody>
                                 {(rowsPerPage > 0
                                     ? categories.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                     : categories.contents
                                 ).map((category) => 
-                                    <TableRow key={category.category_id}>
+                                    <TableRow key={category.id}>
                                         <TableCell align="left">
-                                            <Link to={`/settings/category/${category.category_id}`}>
-                                                {category.category}  
+                                            <Link to={`/settings/category/${category.id}`}>
+                                                {category.name}  
                                             </Link>
                                         </TableCell>
                                         <TableCell align="right">
-                                            <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.category_id)}>
+                                            <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.id)}>
                                                 <DeleteIcon />
                                             </IconButton>
                                         </TableCell>
@@ -145,10 +144,10 @@ const Categories = () => {
                                         <TableCell colSpan={6} />
                                     </TableRow>
                                 )}
-                                </TableBody>
-                                <TableFooter>
-                                    <TableRow>
-                                        <TablePagination
+                            </TableBody>
+                            <TableFooter>
+                                <TableRow>
+                                    <TablePagination
                                         rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
                                         colSpan={3}
                                         count={categories.contents.length}
@@ -163,13 +162,13 @@ const Categories = () => {
                                         onPageChange={handleChangePage}
                                         onRowsPerPageChange={handleChangeRowsPerPage}
                                         ActionsComponent={PaginationActions}
-                                        />
-                                    </TableRow>
-                                </TableFooter>
-                            </Table>
-                        </TableContainer>
-                    </>
-                }
+                                    />
+                                </TableRow>
+                            </TableFooter>
+                        </Table>
+                    </TableContainer>
+                </>
+            }
         </Container>
     )
 }

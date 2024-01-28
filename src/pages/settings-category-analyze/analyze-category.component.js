@@ -42,15 +42,16 @@ const AnalyzeCategory = (props) => {
 
     const saveNewTaste = e => {
         const newTastePersist = {
-            taste: newTaste
+            name: newTaste,
+            ingredient: []
         }
         
+
         CategoriesService.addTaste(props.category_id, newTastePersist).then((response) => {
             const currentTastes = [...tasteList.contents]
             currentTastes.push({
-                taste_id: response.taste_id, 
-                taste: newTaste, 
-                category_id: props.category_id,
+                id: response.id, 
+                name: newTaste, 
                 ingredients:[]
             });
             setTasteList(currentTastes)
@@ -59,27 +60,10 @@ const AnalyzeCategory = (props) => {
         })
     }
 
-    const addIngredient = (taste_id) => {
-        const currentTastes = [...tasteList.contents]
-        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
-        const currentTaste = {...currentTastes[tasteIndex]}
-        const currentIngredients = [...currentTaste.ingredients]
-
-        currentIngredients.push({
-            taste_id,
-            ingredient: "",
-            ingredient_id: 0
-        });
-        currentTaste.ingredients = currentIngredients
-        currentTastes.splice(tasteIndex, 1, currentTaste);
-        
-        setTasteList(currentTastes)
-    }
-
     
     const updateTaste = (evt, taste_id) => {
         const currentTastes = [...tasteList.contents]
-        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
+        const tasteIndex = currentTastes.findIndex(taste => taste.id === taste_id)
         const currentTaste = {...currentTastes[tasteIndex]}
         currentTaste.taste = evt.target.value;
 
@@ -90,13 +74,15 @@ const AnalyzeCategory = (props) => {
 
     const saveIngredients = (taste_id) => {
         const currentTastes = [...tasteList.contents]
-        const tasteIndex = currentTastes.findIndex(taste => taste.taste_id === taste_id)
+        const tasteIndex = currentTastes.findIndex(taste => taste.id === taste_id)
         const currentTaste = {...currentTastes[tasteIndex]}
 
         const updateTaste = {
-            "taste": currentTaste.taste,
-            "ingredients": currentTaste.ingredients
+            "name": currentTaste.name,
+            "ingredients": currentTaste.ingredients.map((ingredient) => ingredient.id)
         }
+
+        console.log(updateTaste)
 
         CategoriesService.addTasteIngredients(props.category_id, taste_id, updateTaste).then((response) => {
             setAppMessage((oldMessage) => "Taste Updated");
@@ -157,15 +143,15 @@ const AnalyzeCategory = (props) => {
                 {tasteList.state === "hasValue" && 
                     <>
                         {tasteList.contents.map((taste, tasteIndex) => 
-                            <Card key={taste.taste_id} variant="outlined" style={{ margin: '0px 0px 10px 0px'}}>
+                            <Card key={taste.id} variant="outlined" style={{ margin: '0px 0px 10px 0px'}}>
                                 <CardContent>
                                     <Box style={{ margin: '0px 0px 10px 0px'}}>
                                         <FormControl sx={{ width: '100%' }} variant="standard">
                                             <InputLabel htmlFor="standard-adornment-password">Taste</InputLabel>
                                             <Input
                                                 type='text'
-                                                onChange={(evt) => updateTaste(evt, taste.taste_id)}
-                                                value={taste.taste}
+                                                onChange={(evt) => updateTaste(evt, taste.id)}
+                                                value={taste.name}
                                             />
                                         </FormControl>
                                     </Box>
@@ -174,7 +160,7 @@ const AnalyzeCategory = (props) => {
                                             multiple
                                             id="tags-outlined"
                                             options={selectableIngredients}
-                                            getOptionLabel={(option) => option.ingredient}
+                                            getOptionLabel={(ingredient) => ingredient.name}
                                             defaultValue={[...taste.ingredients]}
                                             isOptionEqualToValue={(option, value) => option === value}
                                             onChange={(evt, values) => changeIngredientTaste(evt, values, tasteIndex)}
@@ -191,8 +177,8 @@ const AnalyzeCategory = (props) => {
                                     </Box>
                                 </CardContent>
                                 <CardActions>
-                                    <Button variant="text" onClick={(e) => saveIngredients(taste.taste_id)}>Save</Button>
-                                    <Button variant="text" onClick={(e) => removeTaste(taste.taste_id)} color="error">Remove</Button>
+                                    <Button variant="text" onClick={(e) => saveIngredients(taste.id)}>Save</Button>
+                                    <Button variant="text" onClick={(e) => removeTaste(taste.id)} color="error">Remove</Button>
                                 </CardActions>
                             </Card>
                         )}
@@ -211,7 +197,7 @@ const AnalyzeCategory = (props) => {
                     {ingredientsList.state === "hasValue" && 
                         <>
                             {ingredientsList.contents.map((ingredient, index) => 
-                                <Box key={index}>{ingredient.ingredient}</Box>
+                                <Box key={index}>{ingredient}</Box>
                             )}
                         </>
                     }
