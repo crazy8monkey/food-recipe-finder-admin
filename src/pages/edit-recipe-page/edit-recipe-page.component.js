@@ -29,11 +29,11 @@ const EditRecipePage = () => {
 
     const submitPage = () => {
         const updatedPage = {
-            page_name: page.contents.page_name,
+            name: page.contents.name,
             description: page.contents.description,
             page_visible: page.contents.page_visible,
-            recipes: page.contents.recipes.map((recipe) => recipe.recipe_id),
-            categories: page.contents.categories.map((category) => category.category_id)
+            recipes: page.contents.recipes.map((recipe) => recipe.id),
+            categories: page.contents.categories.map((category) => category.id)
         }
 
         PagesService.Update(params.id, updatedPage).then((response) => {
@@ -78,7 +78,7 @@ const EditRecipePage = () => {
                             label="Recipe Page Name" 
                             name='name'
                             fullWidth
-                            value={page.contents.page_name}
+                            value={page.contents.name}
                             onChange={(evt) => setPage(currentPage => ({ page_name: evt.target.value, currentPage }))}
                             variant='outlined' />
                     </Box>   
@@ -98,7 +98,7 @@ const EditRecipePage = () => {
                                 options={recipeList.contents}
                                 defaultValue={[...page.contents.recipes]}
                                 isOptionEqualToValue={(option, value) => option === value}
-                                getOptionLabel={(option) => `${option.name} (${option.recipe_id})`}
+                                getOptionLabel={(recipe) => `${recipe.name} (${recipe.id})`}
                                 onChange={(evt, values) => changePages(evt, values)}
                                 filterSelectedOptions
                                 renderInput={(params) => (
@@ -127,7 +127,7 @@ const EditRecipePage = () => {
                                 options={categoryList.contents}
                                 defaultValue={[...page.contents.categories]}
                                 isOptionEqualToValue={(option, value) => option === value}
-                                getOptionLabel={(option) => `${option.category}`}
+                                getOptionLabel={(category) => `${category.name}`}
                                 onChange={(evt, values) => changeCategory(evt, values)}
                                 filterSelectedOptions
                                 renderInput={(params) => (

@@ -6,6 +6,8 @@ import RecipeService from '../../services/recipe.service';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Autocomplete from '@mui/material/Autocomplete';
+import IconButton from '@mui/material/IconButton';
+import InputAdornment from '@mui/material/InputAdornment';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Box from '@mui/material/Box';
@@ -27,8 +29,6 @@ import { nutritionListAtom } from '../../state/nutrition';
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
 import AddButton from '../../components/add-button/add-button.component';
-import { update } from 'lodash';
-
 
 
 const EditRecipe = () => {
@@ -48,7 +48,7 @@ const EditRecipe = () => {
   const submitRecipe = e => {
     const updateRecipe = {
       "name": recipe.contents.name,
-      "reference": recipe.contents.reference,
+      "url": recipe.contents.url,
       "visible": recipe.contents.visible
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
@@ -113,7 +113,7 @@ const EditRecipe = () => {
 
   const saveIngredients = e => {
     const currentIngredients = [...ingredients.contents]
-    RecipeService.UpdateIngredients(params.id, {'ingredients': currentIngredients}).then((response) => {
+    RecipeService.UpdateIngredients(params.id, currentIngredients).then((response) => {
       setAppMessage((oldMessage) => "Ingredients Updated");
     });
   }
@@ -142,22 +142,21 @@ const EditRecipe = () => {
 
   const saveInstructions = e => {
     const currentInstructions = [...instructions.contents];
-    RecipeService.UpdateInstructions(params.id, {'instructions': currentInstructions}).then((response) => {
+    RecipeService.UpdateInstructions(params.id, currentInstructions).then((response) => {
       setAppMessage((oldMessage) => "Instructions Updated");
     })
   }
 
 
   const changeCategories = (evt, values) => {
-    console.log("change categories => ", values);
     setRecipeCategories(values)
 }
 
 
   const saveCategories = () => {
     const currentCategories = [...recipeCategories.contents];
-    const categoryIds = currentCategories.map((category) => category.category_id)
-    RecipeService.UpdateCategories(params.id, {'categories': categoryIds}).then((response) => {
+    const categoryIds = currentCategories.map((category) => category.id)
+    RecipeService.UpdateCategories(params.id, categoryIds).then((response) => {
       setAppMessage((oldMessage) => "Categories Updated");
     })
   }
@@ -200,10 +199,10 @@ const EditRecipe = () => {
               <Box style={{margin: '15px 0px'}}>
                 <TextField 
                   label="Website" 
-                  name='reference'
+                  name='url'
                   fullWidth
-                  value={recipe.contents.reference}
-                  onChange={(evt) => handleRecipeChange(evt.target.value, 'reference')}
+                  value={recipe.contents.url}
+                  onChange={(evt) => handleRecipeChange(evt.target.value, 'url')}
                   variant='outlined' />
               </Box>
               <Box style={{margin: '15px 0px'}}>
@@ -256,8 +255,8 @@ const EditRecipe = () => {
                           id="size-small-standard"
                           size="small"
                           options={nutritionList.contents}
-                          value={nutritionList?.contents.find((option) => option.ingredient_id === ingredient.ingredient_id) || null}
-                          getOptionLabel={(option) => option.ingredient}  
+                          value={nutritionList?.contents.find((option) => option.id === ingredient.ingredient_id) || null}
+                          getOptionLabel={(option) => option.name}  
                           onChange={(evt, values) => changeIngredient(evt, values, index)}    
                           renderInput={(params) => (
                             <TextField
@@ -272,9 +271,9 @@ const EditRecipe = () => {
                       <Box sx={{ width: '300px'}}>
                         <TextField 
                           label="Option" 
-                          name="extra"
+                          name="notes"
                           fullWidth
-                          value={ingredient.extra}
+                          value={ingredient.notes}
                           onChange={(evt) => handleIngredientChange(evt, index)}
                           variant="standard" />
                       </Box>
@@ -307,20 +306,27 @@ const EditRecipe = () => {
             <>
               {instructions.contents?.map((instructions, index) => (
                 <Grid container key={index} style={{margin:'15px 0px'}}>
-                  <Grid item xs={11}>
-                    <TextField 
+                  <TextField 
                       label={`Step ${index + 1}`}
                       name={index.toString()}
                       fullWidth
                       multiline
                       value={instructions.toString()}
                       onChange={(evt) => handleInstructionChange(evt, index)} 
-                      variant="outlined" />
-                  </Grid>
-                                    
-                  <Grid item xs={1} style={{textAlign:'right'}}>
-                    <DeleteIcon onClick={() => removeInstruction(index)} />
-                  </Grid>
+                      variant="outlined" 
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="end">
+                          <IconButton
+                            aria-label="toggle password visibility"
+                            onClick={() => removeInstruction(index)}
+                          >
+                            <DeleteIcon />
+                          </IconButton>
+                        </InputAdornment>
+                        ),
+                      }}
+                    />
                 </Grid>
               ))}
             </>
@@ -347,7 +353,7 @@ const EditRecipe = () => {
                   id="tags-outlined"
                   options={categoryList.contents}
                   defaultValue={[...recipeCategories.contents]}
-                  getOptionLabel={(option) => `${option.category}`}
+                  getOptionLabel={(option) => `${option.name}`}
                   onChange={(evt, values) => changeCategories(evt, values)}
                   filterSelectedOptions
                   renderInput={(params) => (

@@ -20,22 +20,20 @@ const AddRecipe = () => {
   const setAppMessage = useSetRecoilState(appMessageState);
   const navigate = useNavigate();
   const [name, setName] = useState('')
-  const [reference, setReference] = useState('')
+  const [url, setUrl] = useState('')
   
 
   const submitRecipe = () => {
-    RecipeService.Add({name, reference, visible: 0, page_id: 0}).then((response) => {
+    RecipeService.Add({name, url, visible: 0, page_id: 0}).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
-      navigate(`/edit/${response.recipe}`);
+      navigate(`/edit/${response.id}`);
     });
   }
 
   return(
     <Container>
       <Typography variant='h2'>Add Recipe</Typography>
-      <Box>
-        <Button variant="text" onClick={submitRecipe}>Save</Button>
-      </Box>
+      
       <Box style={{margin: '15px 0px'}}>
         <TextField 
           label="Recipe Name" 
@@ -48,10 +46,10 @@ const AddRecipe = () => {
       <Box style={{margin: '15px 0px'}}>
         <TextField 
           label="Website" 
-          name='reference'
+          name='url'
           fullWidth
-          value={reference}
-          onChange={(evt) => setReference(evt.target.value)}
+          value={url}
+          onChange={(evt) => setUrl(evt.target.value)}
           variant='outlined' />
       </Box>
       {/* <Box style={{margin: '15px 0px'}}>
@@ -63,6 +61,9 @@ const AddRecipe = () => {
           onChange={(evt) => setImage(evt.target.value)}
           variant='outlined' />
       </Box> */}
+      <Box>
+        <Button variant="text" onClick={submitRecipe}>Save</Button>
+      </Box>
     </Container>
   )
 }

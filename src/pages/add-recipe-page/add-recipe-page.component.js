@@ -20,7 +20,7 @@ const AddRecipePage = () => {
 
     const submitPage = () => {
         const newPage = {
-            page_name: name,
+            name,
             description,
             page_visible: 0,
             recipes: [],
@@ -28,7 +28,7 @@ const AddRecipePage = () => {
         }
         PagesService.Add(newPage).then((response) => {
           setAppMessage((oldMessage) => "Recipe Page Added");
-          navigate(`/page/edit/${response.page_id}`);
+          navigate(`/page/edit/${response.id}`);
         });
       }
 
@@ -36,9 +36,6 @@ const AddRecipePage = () => {
     return (
         <Container>
             <Typography variant='h2'>Add Recipe Page</Typography>
-            <Box>
-                <Button variant="text" onClick={submitPage}>Save</Button>
-            </Box>
             <Box style={{margin: '15px 0px'}}>
                 <TextField 
                     label="Recipe Page Name" 
@@ -57,6 +54,9 @@ const AddRecipePage = () => {
                     value={description}
                     onChange={(evt) => setDescription(evt.target.value)}
                     variant='outlined' />
+            </Box>
+            <Box>
+                <Button variant="text" onClick={submitPage}>Save</Button>
             </Box>
         </Container>
     )

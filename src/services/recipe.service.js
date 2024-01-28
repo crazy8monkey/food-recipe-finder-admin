@@ -22,19 +22,19 @@ class RecipeService {
     return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data);
   }
   UpdateIngredients(id, data) {
-    return api.put(`${apiUrl}/${id}/ingredients`, data).then((resp) => resp.data)
+    return api.post(`${apiUrl}/${id}/ingredients`, data).then((resp) => resp.data)
   }
   CategoriesList(id) {
     return api.get(`${apiUrl}/${id}/categories`).then((resp) => resp.data);
   }
   UpdateCategories(id, data) {
-    return api.put(`${apiUrl}/${id}/categories`, data).then((resp) => resp.data)
+    return api.post(`${apiUrl}/${id}/categories`, data).then((resp) => resp.data)
   }
   InstructionsList(id) {
     return api.get(`${apiUrl}/${id}/instructions`).then((resp) => resp.data);
   }
   UpdateInstructions(id, data) {
-    return api.put(`${apiUrl}/${id}/instructions`, data).then((resp) => resp.data)
+    return api.post(`${apiUrl}/${id}/instructions`, data).then((resp) => resp.data)
   }
 }
 

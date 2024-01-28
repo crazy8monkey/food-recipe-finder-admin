@@ -123,7 +123,7 @@ const Recipes = () => {
                   ).map((recipe) =>  
                     <TableRow key={recipe.recipe_id}>
                       <TableCell align="left">
-                        <Link to={`/edit/${recipe.recipe_id}`}>
+                        <Link to={`/edit/${recipe.id}`}>
                           {recipe.name}  
                         </Link>
                           
@@ -134,15 +134,14 @@ const Recipes = () => {
                         )}
                       </TableCell>
                       <TableCell align="left">
-                        {recipe.visible === 1 && 
+                        {recipe.visible === true ? (
                           <Checkbox disabled checked />
-                        }
-                        {recipe.visible === 0 && 
+                        ) : (
                           <Checkbox disabled />
-                        }
+                        )}
                       </TableCell>
                       <TableCell align="right">
-                        <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.recipe_id)}>
+                        <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.id)}>
                             <DeleteIcon />
                           </IconButton>
                       </TableCell>
@@ -201,14 +200,14 @@ const Recipes = () => {
                 </TableHead>
                 <TableBody>
                   {pageList.contents.map((page) => 
-                    <TableRow key={page.page_id}>
+                    <TableRow key={page.id}>
                       <TableCell align="left">
-                        <Link to={`/page/edit/${page.page_id}`}>
-                          {page.page_name}  
+                        <Link to={`/page/edit/${page.id}`}>
+                          {page.name}  
                         </Link>
                       </TableCell>
                       <TableCell align="right">
-                        <IconButton edge="end" aria-label="delete" onClick={() => removePage(page.page_id)}>
+                        <IconButton edge="end" aria-label="delete" onClick={() => removePage(page.id)}>
                           <DeleteIcon />
                         </IconButton>
                       </TableCell>
