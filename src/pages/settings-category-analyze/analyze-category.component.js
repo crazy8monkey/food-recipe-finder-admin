@@ -82,8 +82,6 @@ const AnalyzeCategory = (props) => {
             "ingredients": currentTaste.ingredients.map((ingredient) => ingredient.id)
         }
 
-        console.log(updateTaste)
-
         CategoriesService.addTasteIngredients(props.category_id, taste_id, updateTaste).then((response) => {
             setAppMessage((oldMessage) => "Taste Updated");
         });

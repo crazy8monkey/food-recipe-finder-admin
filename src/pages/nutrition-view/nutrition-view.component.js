@@ -69,7 +69,7 @@ const NutritionView = () => {
 
     const saveNutritionInfo = () => {
         const updateIngredientInfo = {
-            ingredient: ingredientInfo.contents.ingredient,
+            name: ingredientInfo.contents.name,
             nutrition: JSON.stringify(nutritionFacts),
             amazon_link: ingredientInfo.contents.amazon_link
         }
@@ -116,7 +116,7 @@ const NutritionView = () => {
                             <TextField 
                                 label="Ingredient" 
                                 name="ingredient"
-                                value={ingredientInfo.contents.ingredient}
+                                value={ingredientInfo.contents.name}
                                 onChange={(evt) => handleIngredientChange(evt.target.value, 'ingredient')}
                                 fullWidth
                                 variant='outlined' 

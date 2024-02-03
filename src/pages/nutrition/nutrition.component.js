@@ -51,13 +51,14 @@ const Nutrition = () => {
     const saveIntrution = () => {
         const currentIngredients = [...nutritionList.contents];
         const nutritionPersist = { 
-            ingredient: newNutrition, 
-            nutrition: '' 
+            name: newNutrition, 
+            nutrition: '',
+            amazon_link: ''
         }
         NutritionService.Add(nutritionPersist).then((response) => {
             
             currentIngredients.push({
-                ingredient_id: response.ingredient_id,
+                id: response.id,
                 ...nutritionPersist
             });
 
@@ -71,7 +72,7 @@ const Nutrition = () => {
     const removeNutrition = (nutrition_id) => {
         const currentIngredients = [...nutritionList.contents];
         NutritionService.Remove(nutrition_id).then((response) => {
-            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.nutrition_id == nutrition_id);
+            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id == nutrition_id);
             currentIngredients.splice(ingredientIndex, 1);
             setNutritionList(() => [...currentIngredients]);
             setAppMessage((oldMessage) => "Ingredient Removed");
@@ -116,23 +117,23 @@ const Nutrition = () => {
                             </TableHead>
                         </Table>
                         <TableBody>
-                                {(rowsPerPage > 0
-                                    ? nutritionList.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                                    : nutritionList.contents
-                                ).map((ingredient) => 
-                                    <TableRow key={ingredient.ingredient_id}>
-                                        <TableCell align="left">
-                                            <Link to={`/settings/nutrition/${ingredient.ingredient_id}`}>
-                                                {ingredient.ingredient}  
-                                            </Link>
-                                        </TableCell>
-                                        <TableCell align="right">
-                                            <IconButton edge="end" aria-label="delete">
-                                                <DeleteIcon onClick={() => removeNutrition(ingredient.ingredient_id)} />
-                                            </IconButton>
-                                        </TableCell>
-                                    </TableRow>
-                                )}   
+                        {(rowsPerPage > 0
+                            ? nutritionList.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                            : nutritionList.contents
+                        ).map((ingredient) => 
+                            <TableRow key={ingredient.id}>
+                                <TableCell align="left">
+                                    <Link to={`/settings/nutrition/${ingredient.id}`}>
+                                        {ingredient.name}  
+                                    </Link>
+                                </TableCell>
+                                <TableCell align="right">
+                                    <IconButton edge="end" aria-label="delete">
+                                        <DeleteIcon onClick={() => removeNutrition(ingredient.id)} />
+                                    </IconButton>
+                                </TableCell>
+                            </TableRow>
+                        )}   
                         {emptyRows > 0 && (
                             <TableRow style={{ height: 53 * emptyRows }}>
                                 <TableCell colSpan={6} />
