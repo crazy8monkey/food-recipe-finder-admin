@@ -52,7 +52,7 @@ const Categories = () => {
     
     const saveCategory = () => {
         const currentCategories = [...categories.contents];
-        const categoryPersist = { "name": newCategory, analyze_category: 0 }
+        const categoryPersist = { name: newCategory, analyze_category: 0 }
         CategoriesService.Add(categoryPersist).then((response) => {
             
             currentCategories.push({
