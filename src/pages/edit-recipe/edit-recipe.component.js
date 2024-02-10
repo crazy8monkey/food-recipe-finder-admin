@@ -79,7 +79,7 @@ const EditRecipe = () => {
     currentIngredients.push({
       measurement: '',
       name: '',
-      extra: '',
+      notes: '',
       ingredient_id: 0
     }); 
     setIngredients(() => [...currentIngredients]);
