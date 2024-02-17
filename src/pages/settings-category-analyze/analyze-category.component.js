@@ -34,7 +34,7 @@ const AnalyzeCategory = (props) => {
             setSelectableIngredients(ingredientsList.contents);
         }
         
-    }, [ingredientsList.state]);
+    }, [ingredientsList]);
 
     const updateTasteName = (evt) => {
         setNewTaste(evt.target.value);
@@ -195,7 +195,7 @@ const AnalyzeCategory = (props) => {
                     {ingredientsList.state === "hasValue" && 
                         <>
                             {ingredientsList.contents.map((ingredient, index) => 
-                                <Box key={index}>{ingredient}</Box>
+                                <Box key={index}>{ingredient.name}</Box>
                             )}
                         </>
                     }
