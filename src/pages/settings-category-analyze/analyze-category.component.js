@@ -43,10 +43,9 @@ const AnalyzeCategory = (props) => {
     const saveNewTaste = e => {
         const newTastePersist = {
             name: newTaste,
-            ingredient: []
+            ingredients: []
         }
         
-
         CategoriesService.addTaste(props.category_id, newTastePersist).then((response) => {
             const currentTastes = [...tasteList.contents]
             currentTastes.push({
