@@ -1,7 +1,6 @@
 import './styles.scss';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Redirect } from 'react-router'
 import {
     Container,
     TextField,
@@ -9,7 +8,7 @@ import {
     Typography,
     Box
 } from '@mui/material'
-import LoginService from '../../services/login.service';
+import { LoginService}  from '../../services';
 
 const Login = () => {
 
@@ -26,10 +25,6 @@ const Login = () => {
             navigate(`/recipes`)
         });
     }
-    
-    // {localStorage.getItem("admin_token") !== null &&  
-    //     return <Redirect to="/recipes" />
-    // }
 
     return (
         <Container maxWidth="sm">

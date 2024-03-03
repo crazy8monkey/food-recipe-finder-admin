@@ -21,7 +21,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { nutritionListAtom } from '../../state/nutrition';
 import { appMessageState } from '../../state/app'
-import NutritionService from '../../services/nutrition.service';
+import { NutritionService } from '../../services';
 import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
@@ -44,7 +44,6 @@ const IngredientList = () => {
         setPage(0);
     };
 
-
     const saveIntrution = () => {
         const currentIngredients = [...nutritionList.contents];
         const nutritionPersist = { 
@@ -53,7 +52,6 @@ const IngredientList = () => {
             amazon_link: ''
         }
         NutritionService.Add(nutritionPersist).then((response) => {
-            
             currentIngredients.push({
                 id: response.id,
                 ...nutritionPersist
@@ -65,17 +63,15 @@ const IngredientList = () => {
         })
     }
 
-
     const removeNutrition = (nutrition_id) => {
         const currentIngredients = [...nutritionList.contents];
         NutritionService.Remove(nutrition_id).then((response) => {
-            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id == nutrition_id);
+            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
             currentIngredients.splice(ingredientIndex, 1);
             setNutritionList(() => [...currentIngredients]);
             setAppMessage((oldMessage) => "Ingredient Removed");
         })
-      }
-
+    }
 
     return (
         <Container>
@@ -158,10 +154,8 @@ const IngredientList = () => {
                             </TableRow>
                         </TableFooter>
                     </TableContainer>
-
                 </>
             }
-
         </Container>
     )
 }

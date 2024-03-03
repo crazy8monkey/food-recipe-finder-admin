@@ -14,7 +14,7 @@ import {
 } from '@mui/material'
 import { useRecoilStateLoadable, useSetRecoilState } from 'recoil';
 import { viewNutritionAtom } from '../../state/nutrition'
-import NutritionService from '../../services/nutrition.service';
+import { NutritionService } from '../../services';
 import { appMessageState } from '../../state/app'
 import { CustomTabPanel } from '../../components';
 
@@ -41,8 +41,8 @@ const IngredientEdit = () => {
 
 
     useEffect(() => {
-        if(ingredientInfo.state == "hasValue") {
-            if(ingredientInfo.contents.nutrition != "") {
+        if(ingredientInfo.state === "hasValue") {
+            if(ingredientInfo.contents.nutrition !== "") {
                 const parsedNutritionInfo = JSON.parse(ingredientInfo.contents.nutrition)
                 setNutritionFacts(parsedNutritionInfo);
 
@@ -52,12 +52,12 @@ const IngredientEdit = () => {
             }
         }
         
-    }, [ingredientInfo.state]);
+    }, [ingredientInfo.state, ingredientInfo.contents.nutrition]);
  
     const updateNutrition = (evt) => {
         const { value, name } = evt.target;
         const currentFacts = [...nutritionFacts];
-        const nutritionIndex = currentFacts.findIndex(data => data.name == name);
+        const nutritionIndex = currentFacts.findIndex(data => data.name === name);
         currentFacts[nutritionIndex].value = value.toString();
         setNutritionFacts(currentFacts);
     }

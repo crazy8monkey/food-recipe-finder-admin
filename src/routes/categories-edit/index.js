@@ -19,7 +19,7 @@ import {
 } from '@mui/material'
 import { viewCategoryAtom } from '../../state/settings'
 import { appMessageState } from '../../state/app'
-import CategoriesService from '../../services/categories.service';
+import { CategoriesService } from '../../services';
 
 const CategoriesEdit = () => {
     const params = useParams()
@@ -28,7 +28,7 @@ const CategoriesEdit = () => {
     
     const handleCategoryChange = (value, type) => {
         const category={...currentCategory.contents};
-        if(type == "analyze_category") {
+        if(type === "analyze_category") {
             category[type] = JSON.parse(value.toLowerCase());;
         } else {
             category[type] = value;
@@ -75,12 +75,12 @@ const CategoriesEdit = () => {
                                     <Box>
                                         Analyze Recipes from this Category?
                                         <Radio
-                                            checked={currentCategory.contents.analyze_category == true}
+                                            checked={currentCategory.contents.analyze_category === true}
                                             onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
                                             value={true}
                                         /> Yes
                                         <Radio
-                                            checked={currentCategory.contents.analyze_category == false}
+                                            checked={currentCategory.contents.analyze_category === false}
                                             onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
                                             value={false}
                                         /> No

@@ -23,7 +23,7 @@ import {
 } from '@mui/material';
 import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
 import { appMessageState } from '../../state/app'
-import CategoriesService from '../../services/categories.service';
+import { CategoriesService } from '../../services';
 
 const AnalyzeCategory = (props) => {
     const [newTaste, setNewTaste] = useState("");
@@ -33,9 +33,8 @@ const AnalyzeCategory = (props) => {
     const [tasteList, setTasteList] = useRecoilStateLoadable(categoryTasteListAtom(props.category_id));
     const [selectableIngredients, setSelectableIngredients] = useState([]);
 
-
     useEffect(() => {
-        if(ingredientsList.state == "hasValue") {
+        if(ingredientsList.state === "hasValue") {
             setSelectableIngredients(ingredientsList.contents);
         }
         

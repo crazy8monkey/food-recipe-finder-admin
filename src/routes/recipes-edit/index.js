@@ -21,7 +21,7 @@ import {
   Checkbox
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import RecipeService from '../../services/recipe.service';
+import { RecipeService } from '../../services';
 import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
 import { appMessageState } from '../../state/app'
 import { settingCategoriesListAtom } from '../../state/settings'

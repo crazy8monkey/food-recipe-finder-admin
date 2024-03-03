@@ -8,7 +8,7 @@ import {
     Box,
     TextField
 } from '@mui/material';
-import RecipeService from '../../services/recipe.service';
+import { RecipeService } from '../../services';
 import { appMessageState } from '../../state/app'
 
 const RecipeAdd = () => {
