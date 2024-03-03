@@ -1,16 +1,15 @@
 import { useState } from 'react';
-
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import TextField from '@mui/material/TextField';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-
-import PagesService from '../../services/pages.service';
-
-import { useSetRecoilState } from 'recoil';
-import { appMessageState } from '../../state/app'
 import { useNavigate } from 'react-router-dom';
+import { useSetRecoilState } from 'recoil';
+import {
+    Container,
+    Typography,
+    TextField,
+    Box,
+    Button
+} from '@mui/material'
+import PagesService from '../../services/pages.service';
+import { appMessageState } from '../../state/app'
 
 const PagesAdd = () => {
     const [name, setName] = useState('')

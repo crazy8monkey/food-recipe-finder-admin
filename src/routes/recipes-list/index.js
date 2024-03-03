@@ -1,8 +1,6 @@
-import './recipes.component.styles.scss';
-
+import './styles.scss';
 import React from 'react';
 import { Link } from "react-router-dom";
-
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 
 import {
@@ -22,14 +20,9 @@ import {
   TablePagination
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-
-
 import { appMessageState } from '../../state/app'
 import { recipeListAtom } from '../../state/recipes'
-
 import { RecipeService } from '../../services/index';
-
-
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
 

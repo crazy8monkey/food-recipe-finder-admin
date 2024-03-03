@@ -1,21 +1,18 @@
-
 import { useParams } from 'react-router-dom';
-
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import Autocomplete from '@mui/material/Autocomplete';
-import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
-
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
+import {
+    Container,
+    Typography,
+    Box,
+    TextField,
+    Autocomplete,
+    Button,
+    Checkbox
+} from '@mui/material'
 import { viewPageAtom } from '../../state/pages'
 import { recipeListAtom } from '../../state/recipes';
 import { appMessageState } from '../../state/app'
 import { settingCategoriesListAtom } from '../../state/settings'
-
-
 import PagesService from '../../services/pages.service';
 
 const PagesEdit = () => {

@@ -1,5 +1,4 @@
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
-
 import {
     Container,
     Table,
@@ -11,15 +10,10 @@ import {
     Paper,
     IconButton
 } from '@mui/material'
-
 import DeleteIcon from '@mui/icons-material/Delete';
-
 import SearchResultsService from '../../services/search-results.service';
-
-
 import { appMessageState } from '../../state/app'
 import { searchListAtom } from '../../state/searches'
-
 
 const SearchList = () => {
 

@@ -1,29 +1,26 @@
 import React from 'react';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Paper from '@mui/material/Paper';
-
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import TableFooter from '@mui/material/TableFooter';
-import TablePagination from '@mui/material/TablePagination';
 import { Link } from "react-router-dom";
-
-import IconButton from '@mui/material/IconButton';
-import DeleteIcon from '@mui/icons-material/Delete';
-
-
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+import {
+    Container,
+    Typography,
+    Box,
+    TextField,
+    Button,
+    Paper,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    TableFooter,
+    TablePagination,
+    IconButton
+} from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { nutritionListAtom } from '../../state/nutrition';
 import { appMessageState } from '../../state/app'
-
 import NutritionService from '../../services/nutrition.service';
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
@@ -123,7 +120,7 @@ const IngredientList = () => {
                         ).map((ingredient) => 
                             <TableRow key={ingredient.id}>
                                 <TableCell align="left">
-                                    <Link to={`/settings/nutrition/${ingredient.id}`}>
+                                    <Link to={`/ingredients/${ingredient.id}`}>
                                         {ingredient.name}  
                                     </Link>
                                 </TableCell>

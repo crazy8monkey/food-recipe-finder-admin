@@ -1,35 +1,33 @@
+import './styles.scss'
 import React from 'react';
-
-import './edit-recipe.component.styles.scss'
-
-import RecipeService from '../../services/recipe.service';
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Autocomplete from '@mui/material/Autocomplete';
-import IconButton from '@mui/material/IconButton';
-import InputAdornment from '@mui/material/InputAdornment';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-import DeleteIcon from '@mui/icons-material/Delete';
-import TextField from '@mui/material/TextField';
-import Grid from '@mui/material/Grid';
-import Button from '@mui/material/Button';
-import Checkbox from '@mui/material/Checkbox';
-
 import { useParams } from 'react-router-dom';
-import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
+import { 
+  useSetRecoilState, 
+  useRecoilValueLoadable, 
+  useRecoilStateLoadable 
+} from 'recoil';
+import {
+  Container,
+  Typography,
+  Autocomplete,
+  IconButton,
+  InputAdornment,
+  Tabs,
+  Tab,
+  Box,
+  TextField,
+  Grid,
+  Button,
+  Checkbox
+} from '@mui/material'
+import DeleteIcon from '@mui/icons-material/Delete';
+import RecipeService from '../../services/recipe.service';
 import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
 import { appMessageState } from '../../state/app'
 import { settingCategoriesListAtom } from '../../state/settings'
-
-
 import { nutritionListAtom } from '../../state/nutrition';
-
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
-
 import AddButton from '../../components/add-button/add-button.component';
-
 
 const RecipeEdit = () => {
 

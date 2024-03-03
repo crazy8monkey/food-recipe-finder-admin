@@ -1,41 +1,24 @@
-
+import './styles.scss';
 import React from 'react';
-
-import DeleteIcon from '@mui/icons-material/Delete';
-import IconButton from '@mui/material/IconButton';
-import Container from '@mui/material/Container';
-
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
-import Checkbox from '@mui/material/Checkbox';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import { Link } from "react-router-dom";
-
-import TableFooter from '@mui/material/TableFooter';
-import TablePagination from '@mui/material/TablePagination';
-
-import './recipes.component.styles.scss';
+import {
+    IconButton,
+    Container,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Paper,
+    Box,
+    Button
+} from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 import { appMessageState } from '../../state/app'
-import { recipeListAtom } from '../../state/recipes'
 import { pageListAtom } from '../../state/pages'
-
-import { RecipeService } from '../../services/index';
-import { PageService } from '../../services/index';
-
-
-import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
-
-import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
-
+import { PageService } from '../../services';
 
 const PagesList = () => {
 

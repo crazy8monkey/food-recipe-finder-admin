@@ -1,9 +1,7 @@
-import './login.component.styles.scss';
-
+import './styles.scss';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Redirect } from 'react-router'
-
 import {
     Container,
     TextField,
@@ -11,10 +9,7 @@ import {
     Typography,
     Box
 } from '@mui/material'
-
-
 import LoginService from '../../services/login.service';
-
 
 const Login = () => {
 

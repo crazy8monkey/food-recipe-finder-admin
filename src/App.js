@@ -1,14 +1,9 @@
 import './App.css';
-
 import { Route, Routes } from 'react-router-dom';
-
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-
-import {Snackbar } from '@mui/material';
-
+import { Snackbar } from '@mui/material';
 import Header from './components/header/header.component';
 import GuardedRoutes  from './components/guarded-route/guarded-route.component';
-
 import { 
   Login,
   RecipesList,
@@ -20,15 +15,9 @@ import {
   SearchList,
   CategoriesList,
   CategoriesEdit,
-  IngredientList
+  IngredientList,
+  IngredientEdit
 } from './routes'
-
-
-
-import NutritionView from './routes/nutrition-view/nutrition-view.component'
-
-
-
 
 import { appMessageState } from './state/app'
 
@@ -56,11 +45,10 @@ function App() {
           <Route path="/pages/add" element={<PagesAdd />} />
           <Route path="/pages/edit/:id" element={<PagesEdit />} />
           <Route path="/search-results" element={<SearchList />} />
-          
           <Route path="/categories" element={<CategoriesList />} />
           <Route path="/categories/:category_id" element={<CategoriesEdit />} />
           <Route path="/ingredients" element={<IngredientList />} />
-          <Route path="/settings/nutrition/:nutrition_id" element={<NutritionView />} />          
+          <Route path="/ingredients/:nutrition_id" element={<IngredientEdit />} />          
         </Route>        
       </Routes>
       <Snackbar

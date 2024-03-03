@@ -1,7 +1,12 @@
-import { useState, useEffect } from 'react'
-
-import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
-
+import { 
+    useState, 
+    useEffect 
+} from 'react'
+import { 
+    useSetRecoilState, 
+    useRecoilValueLoadable, 
+    useRecoilStateLoadable 
+} from 'recoil';
 import {
     Grid,
     Box,
@@ -16,8 +21,6 @@ import {
     Divider,
     Autocomplete
 } from '@mui/material';
-
-
 import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
 import { appMessageState } from '../../state/app'
 

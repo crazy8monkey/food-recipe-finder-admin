@@ -1,22 +1,24 @@
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
-
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import { Link } from "react-router-dom";
-import { useParams } from 'react-router-dom';
-import Radio from '@mui/material/Radio';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardActions from '@mui/material/CardActions';
+import { 
+    Link, 
+    useParams 
+} from "react-router-dom";
+import { 
+    useSetRecoilState, 
+    useRecoilStateLoadable 
+} from 'recoil';
 import AnalyzeCategory from '../categories-analyze';
-
-
+import {
+    Box,
+    TextField,
+    Button,
+    Container,
+    Radio,
+    Card,
+    CardContent,
+    CardActions
+} from '@mui/material'
 import { viewCategoryAtom } from '../../state/settings'
 import { appMessageState } from '../../state/app'
-
-
 import CategoriesService from '../../services/categories.service';
 
 const CategoriesEdit = () => {

@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
-
 import {
     Container,
     Typography,
@@ -19,12 +18,9 @@ import {
     IconButton,
     Paper
 } from '@mui/material'
-
 import DeleteIcon from '@mui/icons-material/Delete';
-
 import { settingCategoriesListAtom } from '../../state/settings';
 import { appMessageState } from '../../state/app'
-
 import CategoriesService from '../../services/categories.service';
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 

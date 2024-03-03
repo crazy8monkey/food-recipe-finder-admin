@@ -1,29 +1,24 @@
-import React from 'react';
-import { useState, useEffect } from 'react'
-import { Link } from "react-router-dom";
-
-import Container from '@mui/material/Container';
-import TextField from '@mui/material/TextField';
-import Box from '@mui/material/Box';
-import Checkbox from '@mui/material/Checkbox';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import FormControl from '@mui/material/FormControl';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import InputLabel from '@mui/material/InputLabel';
-import InputAdornment from '@mui/material/InputAdornment';
-
+import React, { useState, useEffect } from 'react';
+import { Link, useParams } from "react-router-dom";
+import {
+    Container,
+    TextField,
+    Box,
+    Tabs,
+    Tab,
+    FormControl,
+    OutlinedInput,
+    InputLabel,
+    InputAdornment,
+    Button
+} from '@mui/material'
 import { useRecoilStateLoadable, useSetRecoilState } from 'recoil';
 import { viewNutritionAtom } from '../../state/nutrition'
-import { useParams } from 'react-router-dom';
-import Button from '@mui/material/Button';
-
 import NutritionService from '../../services/nutrition.service';
 import { appMessageState } from '../../state/app'
-
 import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 
-const NutritionView = () => {
+const IngredientEdit = () => {
     
     const params = useParams()
     const [ingredientInfo, setIngredientInfo] = useRecoilStateLoadable(viewNutritionAtom(params.nutrition_id));
@@ -149,16 +144,11 @@ const NutritionView = () => {
                             </div>
                         )}
                     </CustomTabPanel>
-                    <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
-                    
-                    
-                    
-                    
-                    
+                    <Button onClick={saveNutritionInfo}>SAVE INFO</Button>          
                 </>
             }
         </Container>
     );
 }
 
-export default NutritionView;
+export default IngredientEdit;
