@@ -22,7 +22,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { settingCategoriesListAtom } from '../../state/settings';
 import { appMessageState } from '../../state/app'
 import CategoriesService from '../../services/categories.service';
-import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
+import { PaginationActions } from '../../components';
 
 const CategoriesList = () => {
 
@@ -125,7 +125,7 @@ const CategoriesList = () => {
                                 ).map((category) => 
                                     <TableRow key={category.id}>
                                         <TableCell align="left">
-                                            <Link to={`/settings/category/${category.id}`}>
+                                            <Link to={`/categories/${category.id}`}>
                                                 {category.name}  
                                             </Link>
                                         </TableCell>

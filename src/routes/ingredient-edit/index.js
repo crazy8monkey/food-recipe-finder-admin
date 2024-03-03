@@ -16,7 +16,7 @@ import { useRecoilStateLoadable, useSetRecoilState } from 'recoil';
 import { viewNutritionAtom } from '../../state/nutrition'
 import NutritionService from '../../services/nutrition.service';
 import { appMessageState } from '../../state/app'
-import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
+import { CustomTabPanel } from '../../components';
 
 const IngredientEdit = () => {
     
@@ -87,7 +87,7 @@ const IngredientEdit = () => {
     return (
         <Container>
             <Box style={{margin: '15px 0px'}}>
-                <Link to='/settings/nutrition'>Nutrition</Link> &gt; Viewing Nutrition
+                <Link to='/ingredients'>Nutrition</Link> &gt; Viewing Nutrition
             </Box>
             
             {ingredientInfo.state === "hasError" && 

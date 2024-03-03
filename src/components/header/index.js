@@ -1,8 +1,6 @@
-import './header.component.styles.scss';
-
+import './styles.scss';
 import React from 'react';
 import { Link, useNavigate } from "react-router-dom";
-
 import {
   AppBar,
   Box,
@@ -17,10 +15,7 @@ import {
   MenuItem,
   MenuList 
 } from '@mui/material'
-
 import SettingsIcon from '@mui/icons-material/Settings';
-
-
 
 const Header = () => {
   const navigate = useNavigate();
@@ -108,8 +103,6 @@ const Header = () => {
                     </Grow>
                   )}
                   </Popper>
-                  
-                  
                   <Button color="inherit" onClick={logout}>LOGOUT</Button>
                 </Box>
                 
@@ -122,13 +115,4 @@ const Header = () => {
     </div>
   );
 }
-
 export default Header;
-
-
-
-
-
-
-
-{/*  */}

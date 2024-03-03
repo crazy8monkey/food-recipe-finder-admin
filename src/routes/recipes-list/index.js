@@ -22,8 +22,8 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { appMessageState } from '../../state/app'
 import { recipeListAtom } from '../../state/recipes'
-import { RecipeService } from '../../services/index';
-import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
+import { RecipeService } from '../../services';
+import { PaginationActions }  from '../../components';
 
 
 const RecipesList = () => {

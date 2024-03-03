@@ -26,8 +26,7 @@ import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsLis
 import { appMessageState } from '../../state/app'
 import { settingCategoriesListAtom } from '../../state/settings'
 import { nutritionListAtom } from '../../state/nutrition';
-import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
-import AddButton from '../../components/add-button/add-button.component';
+import { AddButton, CustomTabPanel }  from '../../components';
 
 const RecipeEdit = () => {
 

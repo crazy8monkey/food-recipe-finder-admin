@@ -2,8 +2,7 @@ import './App.css';
 import { Route, Routes } from 'react-router-dom';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { Snackbar } from '@mui/material';
-import Header from './components/header/header.component';
-import GuardedRoutes  from './components/guarded-route/guarded-route.component';
+import { Header, GuardedRoutes } from './components';
 import { 
   Login,
   RecipesList,
@@ -20,7 +19,6 @@ import {
 } from './routes'
 
 import { appMessageState } from './state/app'
-
 
 function App() {
   const currentAppMessage = useRecoilValue(appMessageState);
@@ -56,7 +54,7 @@ function App() {
           vertical: 'top',
             horizontal: 'center',
           }}
-          open={currentAppMessage != ""}
+          open={currentAppMessage !== ""}
           onClose={closeSnackBar}
           message={currentAppMessage}
       />

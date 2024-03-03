@@ -22,7 +22,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { nutritionListAtom } from '../../state/nutrition';
 import { appMessageState } from '../../state/app'
 import NutritionService from '../../services/nutrition.service';
-import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
+import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
 

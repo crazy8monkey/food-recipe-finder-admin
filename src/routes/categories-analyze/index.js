@@ -23,9 +23,7 @@ import {
 } from '@mui/material';
 import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
 import { appMessageState } from '../../state/app'
-
 import CategoriesService from '../../services/categories.service';
-
 
 const AnalyzeCategory = (props) => {
     const [newTaste, setNewTaste] = useState("");
@@ -120,7 +118,7 @@ const AnalyzeCategory = (props) => {
     }
     
     return (
-        <Grid container spacing={3}>
+        <Grid container>
             <Grid xs={8}>
                 <Box>
                     <TextField 
@@ -189,8 +187,8 @@ const AnalyzeCategory = (props) => {
                     </>
                 }
             </Grid>
-            <Grid xs>
-                <Box>
+            <Grid xs={4}>
+                <Box style={{margin: '0px 0px 0px 25px'}}>
                     {ingredientsList.state === "hasError" && 
                         <Box>There is some problem!</Box>
                     }

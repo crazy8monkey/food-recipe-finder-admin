@@ -1,6 +1,5 @@
+import './styles.scss';
 import Box from '@mui/material/Box';
-
-import './add-button.component.styles.scss';
 
 const AddButton = ({text, onClick}) => {
     return (
