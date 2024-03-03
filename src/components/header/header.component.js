@@ -1,23 +1,25 @@
-
-import React from 'react';
-import { Link } from "react-router-dom";
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import Container from '@mui/material/Container';
-import SettingsIcon from '@mui/icons-material/Settings';
-import ClickAwayListener from '@mui/material/ClickAwayListener';
-import Grow from '@mui/material/Grow';
-import Paper from '@mui/material/Paper';
-import Popper from '@mui/material/Popper';
-import MenuItem from '@mui/material/MenuItem';
-import MenuList from '@mui/material/MenuList';
-
 import './header.component.styles.scss';
 
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link, useNavigate } from "react-router-dom";
+
+import {
+  AppBar,
+  Box,
+  Toolbar,
+  Button,
+  IconButton,
+  Container,
+  ClickAwayListener,
+  Grow,
+  Paper,
+  Popper,
+  MenuItem,
+  MenuList 
+} from '@mui/material'
+
+import SettingsIcon from '@mui/icons-material/Settings';
+
 
 
 const Header = () => {
@@ -63,14 +65,17 @@ const Header = () => {
                   <Link to="recipes" style={{color: 'white'}}>
                     <Button color="inherit">RECIPES</Button>  
                   </Link>
-                  <Link to="add" style={{color: 'white'}}>
-                    <Button variant="inherit">ADD RECIPE</Button>
+                  <Link to="pages" style={{color: 'white'}}>
+                    <Button variant="inherit">PAGES</Button>
                   </Link>
-                  <Link to="page/add" style={{color: 'white'}}>
-                    <Button variant="inherit">ADD RECIPE PAGE</Button>
+                  <Link to="categories" style={{color: 'white'}}>
+                    <Button variant="inherit">CATEGORIES</Button>
                   </Link>
                   <Link to="search-results" style={{color: 'white'}}>
                     <Button variant="inherit">SEARCH RESULTS</Button>
+                  </Link>
+                  <Link to="ingredients" style={{color: 'white'}}>
+                    <Button variant="inherit">INGREDIENTS</Button>
                   </Link>
                 </Box>
                 <Box sx={{ flexGrow: 0 }}>
@@ -96,7 +101,6 @@ const Header = () => {
                       <Paper>
                         <ClickAwayListener onClickAway={handleClose}>
                           <MenuList autoFocusItem={open}>
-                            <MenuItem onClick={() => navigate('/settings/category')}>Categories</MenuItem>
                             <MenuItem onClick={() => navigate('/settings/nutrition')}>Nutrition</MenuItem>
                           </MenuList>
                         </ClickAwayListener>

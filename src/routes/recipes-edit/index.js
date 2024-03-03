@@ -31,7 +31,7 @@ import CustomTabPanel from '../../components/tab-panel/tab-panel.component';
 import AddButton from '../../components/add-button/add-button.component';
 
 
-const EditRecipe = () => {
+const RecipeEdit = () => {
 
   const params = useParams()
   const [recipe, setRecipe] = useRecoilStateLoadable(viewRecipeAtom(params.id));
@@ -375,4 +375,4 @@ const EditRecipe = () => {
   )
 } 
 
-export default EditRecipe;
+export default RecipeEdit;

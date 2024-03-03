@@ -15,7 +15,7 @@ import { useNavigate } from 'react-router-dom';
 import { useSetRecoilState } from 'recoil';
 import { appMessageState } from '../../state/app'
 
-const AddRecipe = () => {
+const RecipeAdd = () => {
 
   const setAppMessage = useSetRecoilState(appMessageState);
   const navigate = useNavigate();
@@ -68,4 +68,4 @@ const AddRecipe = () => {
   )
 }
 
-export default AddRecipe;
+export default RecipeAdd;

@@ -1,3 +1,5 @@
+import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
@@ -8,16 +10,16 @@ import Radio from '@mui/material/Radio';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
-import AnalyzeCategory from '../settings-category-analyze/analyze-category.component';
+import AnalyzeCategory from '../categories-analyze';
 
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+
 import { viewCategoryAtom } from '../../state/settings'
 import { appMessageState } from '../../state/app'
 
 
 import CategoriesService from '../../services/categories.service';
 
-const SettingsCategories = () => {
+const CategoriesEdit = () => {
     const params = useParams()
     const [currentCategory, setCategory] = useRecoilStateLoadable(viewCategoryAtom(params.category_id));
     const setAppMessage = useSetRecoilState(appMessageState);
@@ -100,4 +102,4 @@ const SettingsCategories = () => {
     )
 }
 
-export default SettingsCategories;
+export default CategoriesEdit;

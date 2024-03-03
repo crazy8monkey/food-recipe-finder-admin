@@ -27,7 +27,7 @@ import { appMessageState } from '../../state/app'
 import NutritionService from '../../services/nutrition.service';
 import PaginationActions from '../../components/pagination-actions/pagination-actions.component';
 
-const Nutrition = () => {
+const IngredientList = () => {
 
     const [nutritionList, setNutritionList] = useRecoilStateLoadable(nutritionListAtom);
     const [newNutrition, setNewNutrition] = React.useState("");
@@ -169,4 +169,4 @@ const Nutrition = () => {
     )
 }
 
-export default Nutrition;
+export default IngredientList;

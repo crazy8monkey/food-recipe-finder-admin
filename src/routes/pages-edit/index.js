@@ -18,7 +18,7 @@ import { settingCategoriesListAtom } from '../../state/settings'
 
 import PagesService from '../../services/pages.service';
 
-const EditRecipePage = () => {
+const PagesEdit = () => {
 
     const params = useParams()
     const [page, setPage] = useRecoilStateLoadable(viewPageAtom(params.id));
@@ -158,4 +158,4 @@ const EditRecipePage = () => {
     )
 }
 
-export default EditRecipePage;
+export default PagesEdit;

@@ -1,16 +1,19 @@
-import React from 'react';
-import { useState } from 'react';
+import './login.component.styles.scss';
+
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Redirect } from 'react-router'
 
-import Container from '@mui/material/Container';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import LoginService from '../../services/login.service';
+import {
+    Container,
+    TextField,
+    Button,
+    Typography,
+    Box
+} from '@mui/material'
 
-import './login.component.styles.scss';
+
+import LoginService from '../../services/login.service';
 
 
 const Login = () => {

@@ -1,22 +1,27 @@
-import Container from '@mui/material/Container';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
-import IconButton from '@mui/material/IconButton';
+import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+
+import {
+    Container,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Paper,
+    IconButton
+} from '@mui/material'
+
 import DeleteIcon from '@mui/icons-material/Delete';
 
 import SearchResultsService from '../../services/search-results.service';
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+
 
 import { appMessageState } from '../../state/app'
 import { searchListAtom } from '../../state/searches'
 
 
-const SearchResults = () => {
+const SearchList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
@@ -75,4 +80,4 @@ const SearchResults = () => {
 
 }
 
-export default SearchResults;
+export default SearchList;

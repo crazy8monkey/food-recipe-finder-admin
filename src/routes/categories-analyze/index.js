@@ -1,19 +1,23 @@
 import { useState, useEffect } from 'react'
-import Grid from '@mui/material/Unstable_Grid2';
-import Box from '@mui/material/Box';
-import TextField from '@mui/material/TextField';
-import Button from '@mui/material/Button';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import CardActions from '@mui/material/CardActions';
-import FormControl from '@mui/material/FormControl';
-import Input from '@mui/material/Input';
-import InputLabel from '@mui/material/InputLabel';
-import Divider from '@mui/material/Divider';
-import Autocomplete from '@mui/material/Autocomplete';
-
 
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
+
+import {
+    Grid,
+    Box,
+    TextField,
+    Button,
+    Card,
+    CardContent,
+    CardActions,
+    FormControl,
+    Input,
+    InputLabel,
+    Divider,
+    Autocomplete
+} from '@mui/material';
+
+
 import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
 import { appMessageState } from '../../state/app'
 
