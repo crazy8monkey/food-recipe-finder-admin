@@ -22,7 +22,7 @@ const RecipeAdd = () => {
   const submitRecipe = () => {
     RecipeService.Add({name, url, visible: 0, page_id: 0}).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
-      navigate(`/edit/${response.id}`);
+      navigate(`/recipes/edit/${response.id}`);
     });
   }
 

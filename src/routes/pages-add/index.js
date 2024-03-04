@@ -27,7 +27,7 @@ const PagesAdd = () => {
         }
         PageService.Add(newPage).then((response) => {
           setAppMessage((oldMessage) => "Recipe Page Added");
-          navigate(`/page/edit/${response.id}`);
+          navigate(`/pages/edit/${response.id}`);
         });
       }
 

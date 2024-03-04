@@ -85,7 +85,7 @@ const AnalyzeCategory = (props) => {
 
         const updateTaste = {
             "name": currentTaste.name,
-            "ingredients": currentTaste.ingredients.map((ingredient) => ingredient.id)
+            "ingredients": currentTaste.ingredients.map((ingredient) => ingredient.ingredient_id)
         }
 
         CategoriesService.addTasteIngredients(props.category_id, taste_id, updateTaste).then((response) => {
@@ -106,11 +106,11 @@ const AnalyzeCategory = (props) => {
     const changeIngredientTaste = (evt, values, index) => {
         const currentTastes = [...tasteList.contents]
         const currentTaste = {...currentTastes[index]}
-        
+
         const newIngredients = values.map((ingredient) => {
             return {
-                taste_id: currentTaste.taste_id,
-                ingredient_id: ingredient.ingredient_id
+                taste_id: currentTaste.id,
+                ingredient_id: ingredient.id
             }
         });
 
