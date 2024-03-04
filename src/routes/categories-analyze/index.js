@@ -21,8 +21,11 @@ import {
     Divider,
     Autocomplete
 } from '@mui/material';
-import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
-import { appMessageState } from '../../state'
+import { 
+    appMessageState,
+    categoryIngredientsListAtom,
+    categoryTasteListAtom
+} from '../../state'
 import { CategoriesService } from '../../services';
 
 const AnalyzeCategory = (props) => {

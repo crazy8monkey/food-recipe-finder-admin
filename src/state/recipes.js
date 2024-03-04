@@ -23,18 +23,18 @@ export const viewRecipeAtom = atomFamily({
     default: (id) => RecipeService.Get(id)
 });
 
-export const ingredientListAtom = atomFamily({
-    key:'ingredientListAtom',
+export const recipeIngredientListAtom = atomFamily({
+    key:'recipeIngredientListAtom',
     default: (id) => RecipeService.IngredientsList(id)
 });
 
-export const categoriesListAtom = atomFamily({
-    key:'categoriesListAtom',
+export const recipeCategoriesListAtom = atomFamily({
+    key:'recipeCategoriesListAtom',
     default: (id) => RecipeService.CategoriesList(id)
 });
 
-export const instructionsListAtom = atomFamily({
-    key:'instructionsListAtom',
+export const recipeInstructionsListAtom = atomFamily({
+    key:'recipeInstructionsListAtom',
     default: (id) => RecipeService.InstructionsList(id)
 });
 

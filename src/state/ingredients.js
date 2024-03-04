@@ -14,8 +14,8 @@ export const nutritionListSelector = selector({
     },
 });
 
-export const nutritionListAtom = atom({
-    key:'nutritionListAtom',
+export const ingredientListAtom = atom({
+    key:'ingredientListAtom',
     default: nutritionListSelector
 });
 

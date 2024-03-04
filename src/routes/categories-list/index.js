@@ -20,13 +20,15 @@ import {
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { CategoriesService } from '../../services';
-import { settingCategoriesListAtom } from '../../state/settings';
-import { appMessageState } from '../../state'
+import { 
+    appMessageState, 
+    categoriesListAtom 
+} from '../../state'
 import { PaginationActions } from '../../components';
 
 const CategoriesList = () => {
 
-    const [categories, setCategories] = useRecoilStateLoadable(settingCategoriesListAtom);
+    const [categories, setCategories] = useRecoilStateLoadable(categoriesListAtom);
     const [page, setPage] = React.useState(0);
     const [newCategory, setNewCategory] = React.useState("");
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
@@ -45,8 +47,6 @@ const CategoriesList = () => {
         setPage(0);
     };
 
-    
-    
     const saveCategory = () => {
         const currentCategories = [...categories.contents];
         const categoryPersist = { name: newCategory, analyze_category: 0 }

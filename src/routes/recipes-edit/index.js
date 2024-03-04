@@ -22,23 +22,28 @@ import {
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { RecipeService } from '../../services';
-import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
-import { appMessageState } from '../../state'
-import { settingCategoriesListAtom } from '../../state/settings'
-import { nutritionListAtom } from '../../state/nutrition';
+import { 
+  appMessageState,
+  ingredientListAtom,
+  viewRecipeAtom,
+  recipeCategoriesListAtom,
+  recipeIngredientListAtom,
+  recipeInstructionsListAtom,
+  categoriesListAtom
+ } from '../../state'
 import { AddButton, CustomTabPanel }  from '../../components';
 
 const RecipeEdit = () => {
 
   const params = useParams()
   const [recipe, setRecipe] = useRecoilStateLoadable(viewRecipeAtom(params.id));
-  const [ingredients, setIngredients] = useRecoilStateLoadable(ingredientListAtom(params.id));
-  const [instructions, setInstructions] = useRecoilStateLoadable(instructionsListAtom(params.id));
-  const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(categoriesListAtom(params.id))
-  const nutritionList = useRecoilValueLoadable(nutritionListAtom);
+  const [ingredients, setIngredients] = useRecoilStateLoadable(recipeIngredientListAtom(params.id));
+  const [instructions, setInstructions] = useRecoilStateLoadable(recipeInstructionsListAtom(params.id));
+  const [recipeCategories, setRecipeCategories] = useRecoilStateLoadable(recipeCategoriesListAtom(params.id))
+  const ingredientList = useRecoilValueLoadable(ingredientListAtom);
 
   const setAppMessage = useSetRecoilState(appMessageState);
-  const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
+  const categoryList = useRecoilValueLoadable(categoriesListAtom);
 
   const [tabIndex, setTabIndex] = React.useState(0);
 
@@ -229,7 +234,7 @@ const RecipeEdit = () => {
               <Box>Loading...</Box>
           }
 
-          {ingredients.state === "hasValue" && nutritionList.state === "hasValue" &&
+          {ingredients.state === "hasValue" && ingredientList.state === "hasValue" &&
             <>
               {ingredients.contents?.map((ingredient, index) => (
                 <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
@@ -248,8 +253,8 @@ const RecipeEdit = () => {
                       <Autocomplete
                           id="size-small-standard"
                           size="small"
-                          options={nutritionList.contents}
-                          value={nutritionList?.contents.find((option) => option.id === ingredient.ingredient_id) || null}
+                          options={ingredientList.contents}
+                          value={ingredientList?.contents.find((option) => option.id === ingredient.ingredient_id) || null}
                           getOptionLabel={(option) => option.name}  
                           onChange={(evt, values) => changeIngredient(evt, values, index)}    
                           renderInput={(params) => (

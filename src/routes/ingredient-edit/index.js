@@ -13,7 +13,7 @@ import {
     InputAdornment,
     Button
 } from '@mui/material'
-import { viewNutritionAtom } from '../../state/nutrition'
+import { viewNutritionAtom } from '../../state/ingredients'
 import { NutritionService } from '../../services';
 import { appMessageState } from '../../state'
 import { CustomTabPanel } from '../../components';

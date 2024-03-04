@@ -17,8 +17,10 @@ import {
     CardContent,
     CardActions
 } from '@mui/material'
-import { viewCategoryAtom } from '../../state/settings'
-import { appMessageState } from '../../state'
+import { 
+    appMessageState,
+    viewCategoryAtom
+} from '../../state'
 import { CategoriesService } from '../../services';
 
 const CategoriesEdit = () => {

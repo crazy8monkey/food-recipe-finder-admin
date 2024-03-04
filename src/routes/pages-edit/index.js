@@ -11,8 +11,10 @@ import {
 } from '@mui/material'
 import { viewPageAtom } from '../../state/pages'
 import { recipeListAtom } from '../../state/recipes';
-import { appMessageState } from '../../state'
-import { settingCategoriesListAtom } from '../../state/settings'
+import { 
+    appMessageState,
+    categoriesListAtom
+ } from '../../state'
 import { PageService } from '../../services';
 
 const PagesEdit = () => {
@@ -20,7 +22,7 @@ const PagesEdit = () => {
     const params = useParams()
     const [page, setPage] = useRecoilStateLoadable(viewPageAtom(params.id));
     const recipeList = useRecoilValueLoadable(recipeListAtom);
-    const categoryList = useRecoilValueLoadable(settingCategoriesListAtom);
+    const categoryList = useRecoilValueLoadable(categoriesListAtom);
 
     const setAppMessage = useSetRecoilState(appMessageState);
 

@@ -19,14 +19,16 @@ import {
     IconButton
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { nutritionListAtom } from '../../state/nutrition';
-import { appMessageState } from '../../state'
+import { 
+    appMessageState,
+    ingredientListAtom
+ } from '../../state'
 import { NutritionService } from '../../services';
 import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
 
-    const [nutritionList, setNutritionList] = useRecoilStateLoadable(nutritionListAtom);
+    const [nutritionList, setNutritionList] = useRecoilStateLoadable(ingredientListAtom);
     const [newNutrition, setNewNutrition] = React.useState("");
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
