@@ -107,6 +107,7 @@ const IngredientList = () => {
                             <TableHead>
                                 <TableRow>
                                     <TableCell align="left">Ingredient</TableCell>
+                                    <TableCell align="left">Amazon Link</TableCell>
                                     <TableCell align="right"></TableCell>
                                 </TableRow>
                             </TableHead>
@@ -121,6 +122,9 @@ const IngredientList = () => {
                                     <Link to={`/ingredients/${ingredient.id}`}>
                                         {ingredient.name}  
                                     </Link>
+                                </TableCell>
+                                <TableCell align="left">
+                                    {ingredient.amazon_link}
                                 </TableCell>
                                 <TableCell align="right">
                                     <IconButton edge="end" aria-label="delete">
