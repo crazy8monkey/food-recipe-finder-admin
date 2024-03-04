@@ -8,7 +8,7 @@ import {
     Typography,
     Box
 } from '@mui/material'
-import { LoginService}  from '../../services';
+import { LoginService }  from '../../services';
 
 const Login = () => {
 
@@ -18,8 +18,6 @@ const Login = () => {
 
     const handleSubmit = (evt)=> {
         evt.preventDefault();
-
-        console.log(email, password)
         LoginService.Login({ email, password }).then((response) => {
             localStorage.setItem("admin_token", response.token);
             navigate(`/recipes`)

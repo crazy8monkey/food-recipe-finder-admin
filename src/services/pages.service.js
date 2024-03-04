@@ -2,7 +2,7 @@ import api from './api.service';
 const apiUrl = "/pages";
 
 
-class PagesService {
+class PageService {
   List() {
     return api.get(apiUrl).then((resp) => resp.data);
   }
@@ -20,4 +20,4 @@ class PagesService {
   }
 }
 
-export default new PagesService();
+export default new PageService();

@@ -20,7 +20,7 @@ import {
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { nutritionListAtom } from '../../state/nutrition';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { NutritionService } from '../../services';
 import { PaginationActions } from '../../components';
 

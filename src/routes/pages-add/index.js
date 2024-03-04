@@ -8,8 +8,8 @@ import {
     Box,
     Button
 } from '@mui/material'
-import PagesService from '../../services/pages.service';
-import { appMessageState } from '../../state/app'
+import { PageService } from '../../services';
+import { appMessageState } from '../../state'
 
 const PagesAdd = () => {
     const [name, setName] = useState('')
@@ -25,7 +25,7 @@ const PagesAdd = () => {
             recipes: [],
             categories: []
         }
-        PagesService.Add(newPage).then((response) => {
+        PageService.Add(newPage).then((response) => {
           setAppMessage((oldMessage) => "Recipe Page Added");
           navigate(`/page/edit/${response.id}`);
         });

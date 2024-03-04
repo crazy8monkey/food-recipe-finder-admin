@@ -22,7 +22,7 @@ import {
     Autocomplete
 } from '@mui/material';
 import { categoryIngredientsListAtom, categoryTasteListAtom} from '../../state/settings'
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { CategoriesService } from '../../services';
 
 const AnalyzeCategory = (props) => {

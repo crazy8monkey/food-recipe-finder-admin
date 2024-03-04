@@ -9,7 +9,7 @@ import {
     TextField
 } from '@mui/material';
 import { RecipeService } from '../../services';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 
 const RecipeAdd = () => {
 

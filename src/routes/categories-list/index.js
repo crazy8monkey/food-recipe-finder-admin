@@ -21,7 +21,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { CategoriesService } from '../../services';
 import { settingCategoriesListAtom } from '../../state/settings';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { PaginationActions } from '../../components';
 
 const CategoriesList = () => {

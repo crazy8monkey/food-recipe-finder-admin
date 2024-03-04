@@ -18,7 +18,7 @@ import {
   IngredientEdit
 } from './routes'
 
-import { appMessageState } from './state/app'
+import { appMessageState } from './state'
 
 function App() {
   const currentAppMessage = useRecoilValue(appMessageState);

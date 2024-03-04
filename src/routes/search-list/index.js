@@ -11,8 +11,8 @@ import {
     IconButton
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import SearchResultsService from '../../services/search-results.service';
-import { appMessageState } from '../../state/app'
+import { SearchResultsService } from '../../services';
+import { appMessageState } from '../../state'
 import { searchListAtom } from '../../state/searches'
 
 const SearchList = () => {
@@ -55,9 +55,9 @@ const SearchList = () => {
                             {searchResults.contents.map((row) => (
                                 <TableRow key={row.id}>
                                 <TableCell align="left">
-                                    {row.searched_text}
+                                    {row.text}
                                 </TableCell>
-                                <TableCell align="left">{row.results_length}</TableCell>
+                                <TableCell align="left">{row.result}</TableCell>
                                 <TableCell align="right">
                                 <IconButton edge="end" aria-label="delete" onClick={() => removeResult(row.id)}>
                                     <DeleteIcon />

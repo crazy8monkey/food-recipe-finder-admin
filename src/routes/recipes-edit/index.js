@@ -23,7 +23,7 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { RecipeService } from '../../services';
 import { viewRecipeAtom, ingredientListAtom, categoriesListAtom, instructionsListAtom } from '../../state/recipes'
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { settingCategoriesListAtom } from '../../state/settings'
 import { nutritionListAtom } from '../../state/nutrition';
 import { AddButton, CustomTabPanel }  from '../../components';

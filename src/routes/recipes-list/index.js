@@ -20,7 +20,7 @@ import {
   TablePagination
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { recipeListAtom } from '../../state/recipes'
 import { RecipeService } from '../../services';
 import { PaginationActions }  from '../../components';

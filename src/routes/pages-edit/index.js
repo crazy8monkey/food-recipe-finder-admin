@@ -11,9 +11,9 @@ import {
 } from '@mui/material'
 import { viewPageAtom } from '../../state/pages'
 import { recipeListAtom } from '../../state/recipes';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { settingCategoriesListAtom } from '../../state/settings'
-import PagesService from '../../services/pages.service';
+import { PageService } from '../../services';
 
 const PagesEdit = () => {
 
@@ -33,7 +33,7 @@ const PagesEdit = () => {
             categories: page.contents.categories.map((category) => category.id)
         }
 
-        PagesService.Update(params.id, updatedPage).then((response) => {
+        PageService.Update(params.id, updatedPage).then((response) => {
           setAppMessage((oldMessage) => "Recipe Page Updated");
         });
     }

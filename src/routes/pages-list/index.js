@@ -16,18 +16,14 @@ import {
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
-import { appMessageState } from '../../state/app'
+import { appMessageState } from '../../state'
 import { pageListAtom } from '../../state/pages'
 import { PageService } from '../../services';
 
 const PagesList = () => {
 
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const setAppMessage = useSetRecoilState(appMessageState);
-
   const [pageList, setPageList] = useRecoilStateLoadable(pageListAtom);
-  
 
   const removePage = id => {
     PageService.Remove(id).then((response) => {
@@ -39,16 +35,6 @@ const PagesList = () => {
       setAppMessage((oldMessage) => "Recipe Removed");
     })
   }
-
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
-
 
   return (
       <Container>
