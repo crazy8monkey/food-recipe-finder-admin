@@ -103,11 +103,11 @@ const IngredientList = () => {
                         <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
                     </Box>
                     <TableContainer component={Paper}>
-                        <Table aria-label="simple table">
+                        <Table style={{ width: '100%' }} aria-label="simple table">
                             <TableHead>
                                 <TableRow>
                                     <TableCell align="left">Ingredient</TableCell>
-                                    <TableCell align="left">Amazon Link</TableCell>
+                                    <TableCell>Product Count</TableCell>
                                     <TableCell align="right"></TableCell>
                                 </TableRow>
                             </TableHead>
@@ -124,7 +124,7 @@ const IngredientList = () => {
                                     </Link>
                                 </TableCell>
                                 <TableCell align="left">
-                                    {ingredient.amazon_link}
+                                    {ingredient.product_count}
                                 </TableCell>
                                 <TableCell align="right">
                                     <IconButton edge="end" aria-label="delete">
