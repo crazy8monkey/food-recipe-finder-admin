@@ -83,7 +83,7 @@ const IngredientEdit = () => {
             amazon_links: links
         }
 
-        IngredientService.Update(params.nutrition_id, updateIngredientInfo).then((response) => {
+        IngredientService.Update(params.id, updateIngredientInfo).then((response) => {
             setAppMessage((oldMessage) => "Nutrition Info Updated");
         });
     }
