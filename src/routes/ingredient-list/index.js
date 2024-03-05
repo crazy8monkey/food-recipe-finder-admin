@@ -23,7 +23,7 @@ import {
     appMessageState,
     ingredientListAtom
  } from '../../state'
-import { NutritionService } from '../../services';
+import { IngredientService } from '../../services';
 import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
@@ -53,7 +53,7 @@ const IngredientList = () => {
             nutrition: '',
             amazon_link: ''
         }
-        NutritionService.Add(nutritionPersist).then((response) => {
+        IngredientService.Add(nutritionPersist).then((response) => {
             currentIngredients.push({
                 id: response.id,
                 ...nutritionPersist
@@ -67,7 +67,7 @@ const IngredientList = () => {
 
     const removeNutrition = (nutrition_id) => {
         const currentIngredients = [...nutritionList.contents];
-        NutritionService.Remove(nutrition_id).then((response) => {
+        IngredientService.Remove(nutrition_id).then((response) => {
             const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
             currentIngredients.splice(ingredientIndex, 1);
             setNutritionList(() => [...currentIngredients]);

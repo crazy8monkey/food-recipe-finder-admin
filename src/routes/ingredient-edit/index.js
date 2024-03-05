@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useParams } from "react-router-dom";
-import { useRecoilStateLoadable, useSetRecoilState } from 'recoil';
+import { useRecoilStateLoadable, useSetRecoilState, useRecoilState } from 'recoil';
 import {
     Container,
     TextField,
@@ -13,17 +13,31 @@ import {
     InputAdornment,
     Button
 } from '@mui/material'
+import { MuiChipsInput } from 'mui-chips-input'
 import { viewNutritionAtom } from '../../state/ingredients'
-import { NutritionService } from '../../services';
-import { appMessageState } from '../../state'
+import { IngredientService } from '../../services';
+import { appMessageState, ingredientProducListAtom } from '../../state'
 import { CustomTabPanel } from '../../components';
 
 const IngredientEdit = () => {
     
     const params = useParams()
-    const [ingredientInfo, setIngredientInfo] = useRecoilStateLoadable(viewNutritionAtom(params.nutrition_id));
+    const [ingredientInfo, setIngredientInfo] = useRecoilStateLoadable(viewNutritionAtom(params.id));
     const setAppMessage = useSetRecoilState(appMessageState);
     const [tabIndex, setTabIndex] = React.useState(0);
+    const [products, setProducts] = useRecoilStateLoadable(ingredientProducListAtom(params.id));
+    const [links, setLinks] = React.useState([])
+
+    useEffect(() => {
+        if(products.state === "hasValue") {
+            setLinks(products.contents.data.map((link) => link.link))   
+        }
+        
+    }, [products.state])
+
+    const handleLinkChange = (newChips) => {
+        setLinks(newChips)
+    }
     
     const [nutritionFacts, setNutritionFacts] = useState([
         { name:"Calories", value:"0", type:""},
@@ -66,10 +80,10 @@ const IngredientEdit = () => {
         const updateIngredientInfo = {
             name: ingredientInfo.contents.name,
             nutrition: JSON.stringify(nutritionFacts),
-            amazon_link: ingredientInfo.contents.amazon_link
+            amazon_links: links
         }
 
-        NutritionService.Update(params.nutrition_id, updateIngredientInfo).then((response) => {
+        IngredientService.Update(params.nutrition_id, updateIngredientInfo).then((response) => {
             setAppMessage((oldMessage) => "Nutrition Info Updated");
         });
     }
@@ -117,15 +131,7 @@ const IngredientEdit = () => {
                                 variant='outlined' 
                             />
                         </Box>
-                        
-                        <TextField 
-                            label="Amazon Affiliate Link" 
-                            name="amazon_link"
-                            value={ingredientInfo.contents.amazon_link}
-                            onChange={(evt) => handleIngredientChange(evt.target.value, 'amazon_link')}
-                            fullWidth
-                            variant='outlined' />
-                        
+                        <MuiChipsInput value={links} onChange={handleLinkChange} />
                     </CustomTabPanel>
                     <CustomTabPanel value={tabIndex} index={1}>
                         {nutritionFacts.map((data, index) =>                 

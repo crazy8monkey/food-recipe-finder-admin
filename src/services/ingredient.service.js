@@ -2,7 +2,7 @@ import api from './api.service';
 const apiUrl = "/nutrition";
 
 
-class NutritionService {
+class IngredientService {
   List() {
     return api.get(`${apiUrl}`).then((resp) => resp.data);
   }
@@ -18,6 +18,9 @@ class NutritionService {
   Remove(id) {
     return api.delete(`${apiUrl}/${id}`)
   }
+  Products(id) {
+    return api.get(`${apiUrl}/${id}/products`)
+  }
 }
 
-export default new NutritionService();
+export default new IngredientService();

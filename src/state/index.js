@@ -1,5 +1,8 @@
 import { appMessageState } from './app.js'
-import { ingredientListAtom } from './ingredients.js'
+import { 
+    ingredientListAtom,
+    ingredientProducListAtom
+ } from './ingredients.js'
 import { 
     viewRecipeAtom, 
     recipeCategoriesListAtom, 
@@ -23,5 +26,6 @@ export {
     categoriesListAtom,
     viewCategoryAtom,
     categoryIngredientsListAtom,
-    categoryTasteListAtom
+    categoryTasteListAtom,
+    ingredientProducListAtom
 }

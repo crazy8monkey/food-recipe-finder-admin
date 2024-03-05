@@ -46,7 +46,7 @@ function App() {
           <Route path="/categories" element={<CategoriesList />} />
           <Route path="/categories/:category_id" element={<CategoriesEdit />} />
           <Route path="/ingredients" element={<IngredientList />} />
-          <Route path="/ingredients/:nutrition_id" element={<IngredientEdit />} />          
+          <Route path="/ingredients/:id" element={<IngredientEdit />} />          
         </Route>        
       </Routes>
       <Snackbar
