@@ -21,6 +21,9 @@ class IngredientService {
   Products(id) {
     return api.get(`${apiUrl}/${id}/products`)
   }
+  SaveProducts(id, data) {
+    return api.post(`${apiUrl}/${id}/products`, data).then((resp) => resp.data);
+  }
 }
 
 export default new IngredientService();
