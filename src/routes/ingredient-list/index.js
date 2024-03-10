@@ -50,8 +50,7 @@ const IngredientList = () => {
         const currentIngredients = [...nutritionList.contents];
         const nutritionPersist = { 
             name: newNutrition, 
-            nutrition: '',
-            amazon_link: ''
+            nutrition: ''
         }
         IngredientService.Add(nutritionPersist).then((response) => {
             currentIngredients.push({
