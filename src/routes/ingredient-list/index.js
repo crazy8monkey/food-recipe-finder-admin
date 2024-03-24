@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 import {
@@ -28,14 +28,15 @@ import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
 
-    const [nutritionList, setNutritionList] = useRecoilStateLoadable(ingredientListAtom);
+    const [nutritionListAtom] = useRecoilStateLoadable(ingredientListAtom);
+    const [nutritionList, setNutritionList] = React.useState([]);
     const [newNutrition, setNewNutrition] = React.useState("");
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const setAppMessage = useSetRecoilState(appMessageState);
 
     const emptyRows =
-        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.contents.length) : 0;
+        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.length) : 0;
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -47,7 +48,7 @@ const IngredientList = () => {
     };
 
     const saveIntrution = () => {
-        const currentIngredients = [...nutritionList.contents];
+        const currentIngredients = [...nutritionList];
         const nutritionPersist = { 
             name: newNutrition, 
             nutrition: ''
@@ -65,7 +66,7 @@ const IngredientList = () => {
     }
 
     const removeNutrition = (nutrition_id) => {
-        const currentIngredients = [...nutritionList.contents];
+        const currentIngredients = [...nutritionList];
         IngredientService.Remove(nutrition_id).then((response) => {
             const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
             currentIngredients.splice(ingredientIndex, 1);
@@ -74,47 +75,41 @@ const IngredientList = () => {
         })
     }
 
+    useEffect(() => {
+        if(nutritionListAtom.state == "hasValue") {
+            setNutritionList(nutritionListAtom.contents)
+        }
+    }, [nutritionListAtom.state])
+
     return (
         <Container>
             <Box style={{margin: '0px 0px 15px 0px'}}>
                 <Typography variant='h2'>Nutrition</Typography>
             </Box>
-
-            {nutritionList.state === "hasError" && 
-                <Box>There is some problem!</Box>
-            }
-
-            {nutritionList.state === "loading" && 
-                <Box>Loading...</Box>
-            }
-
-            {nutritionList.state === "hasValue" && 
-                <>
-                    <Box style={{margin: "0px 0px 15px 0px"}}>
-                        <TextField 
-                            id="outlined-basic" 
-                            label="Add Nutrition" 
-                            variant="outlined" 
-                            fullWidth
-                            value={newNutrition}
-                            onChange={(evt) => setNewNutrition(evt.target.value)}
-                        />
-                        <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
-                    </Box>
-                    <TableContainer component={Paper}>
-                        <Table style={{ width: '100%' }} aria-label="simple table">
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell align="left">Ingredient</TableCell>
-                                    <TableCell>Product Count</TableCell>
-                                    <TableCell align="right"></TableCell>
-                                </TableRow>
-                            </TableHead>
-                        </Table>
-                        <TableBody>
+            <Box style={{margin: "0px 0px 15px 0px"}}>
+                <TextField 
+                    id="outlined-basic" 
+                    label="Add Nutrition" 
+                    variant="outlined" 
+                    fullWidth
+                    value={newNutrition}
+                    onChange={(evt) => setNewNutrition(evt.target.value)}
+                />
+                <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
+            </Box>
+            <TableContainer component={Paper}>
+                <Table style={{ width: '100%' }} aria-label="simple table">
+                    <TableHead>
+                        <TableRow>
+                            <TableCell align="left">Ingredient</TableCell>
+                            <TableCell>Product Count</TableCell>
+                            <TableCell align="right"></TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
                         {(rowsPerPage > 0
-                            ? nutritionList.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : nutritionList.contents
+                            ? nutritionList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                            : nutritionList
                         ).map((ingredient) => 
                             <TableRow key={ingredient.id}>
                                 <TableCell align="left">
@@ -137,30 +132,29 @@ const IngredientList = () => {
                                 <TableCell colSpan={6} />
                             </TableRow>
                         )}
-                        </TableBody>
-                        <TableFooter>
-                            <TableRow>
-                                <TablePagination
-                                    rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                                    colSpan={3}
-                                    count={nutritionList.contents.length}
-                                    rowsPerPage={rowsPerPage}
-                                    page={page}
-                                    SelectProps={{
-                                        inputProps: {
-                                            'aria-label': 'rows per page',
-                                        },
-                                        native: true,
-                                    }}
-                                    onPageChange={handleChangePage}
-                                    onRowsPerPageChange={handleChangeRowsPerPage}
-                                    ActionsComponent={PaginationActions}
-                                />
-                            </TableRow>
-                        </TableFooter>
-                    </TableContainer>
-                </>
-            }
+                    </TableBody>
+                    <TableFooter>
+                        <TableRow>
+                            <TablePagination
+                                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                                colSpan={3}
+                                count={nutritionList.length}
+                                rowsPerPage={rowsPerPage}
+                                page={page}
+                                SelectProps={{
+                                    inputProps: {
+                                        'aria-label': 'rows per page',
+                                    },
+                                    native: true,
+                                }}
+                                onPageChange={handleChangePage}
+                                onRowsPerPageChange={handleChangeRowsPerPage}
+                                ActionsComponent={PaginationActions}
+                            />
+                        </TableRow>
+                    </TableFooter>
+                </Table>
+            </TableContainer>
         </Container>
     )
 }

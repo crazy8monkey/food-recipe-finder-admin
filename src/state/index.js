@@ -16,6 +16,11 @@ import {
     categoryTasteListAtom
 } from './categories.js'
 
+import {
+    searchListAtom,
+    searchKeywordsListAtom
+} from './searches.js'
+
 export {
     appMessageState,
     ingredientListAtom,
@@ -27,5 +32,7 @@ export {
     viewCategoryAtom,
     categoryIngredientsListAtom,
     categoryTasteListAtom,
-    ingredientProducListAtom
+    ingredientProducListAtom,
+    searchListAtom,
+    searchKeywordsListAtom
 }

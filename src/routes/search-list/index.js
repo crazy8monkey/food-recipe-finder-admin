@@ -1,3 +1,4 @@
+import React, { useEffect } from 'react';
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 import {
     Container,
@@ -8,22 +9,31 @@ import {
     TableHead,
     TableRow,
     Paper,
-    IconButton
+    IconButton,
+    Box,
+    Tabs,
+    Tab
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { SearchResultsService } from '../../services';
 import { appMessageState } from '../../state'
-import { searchListAtom } from '../../state/searches'
+import { searchListAtom, searchKeywordsListAtom } from '../../state'
+import { CustomTabPanel }  from '../../components';
 
 const SearchList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
-    const [searchResults, setSearchList]  = useRecoilStateLoadable(searchListAtom);
+    const [searchResults]  = useRecoilStateLoadable(searchListAtom);
+    const [searchKeywordsAtom]  = useRecoilStateLoadable(searchKeywordsListAtom);
+    const [tabIndex, setTabIndex] = React.useState(0);
+    const [searchList, setSearchList] = React.useState([]);
+    const [keywordList, setKeywordList] = React.useState([]);
+
     
     const removeResult = (id) => {
         SearchResultsService.Remove(id).then((results) => {
-            const newSearchResults = [...searchResults.contents]
+            const newSearchResults = [...searchList]
             const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
             newSearchResults.splice(searchResultIndex, 1);
             setSearchList(prevSearchResults => ([...newSearchResults]));
@@ -31,17 +41,32 @@ const SearchList = () => {
         });
     }
 
-    if (searchResults.state === "hasError") {
-        return <Container maxWidth="sm"> There is some problem! </Container>;
-    }
+    const handleTabChange = (event, newValue) => {
+        setTabIndex(newValue);
+    };
 
-    if (searchResults.state === "hasError") {
-        return <Container maxWidth="sm"> Some error occurred grabbing search results</Container>;
-    }
+    useEffect(() => {
+        if(searchResults.state == "hasValue") {
+            setSearchList(searchResults.contents)
+        }
+    }, [searchResults.state])
 
-    if (searchResults.state === "hasValue") {
-        return (
-            <Container maxWidth="sm">
+
+    useEffect(() => {
+        if(searchKeywordsAtom.state == "hasValue") {
+            setKeywordList(searchKeywordsAtom.contents)
+        }
+    }, [searchKeywordsAtom.state])
+
+    return (
+        <Container>
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                    <Tab label="Search Results"/>
+                    <Tab label="Keywords"/>
+                </Tabs>
+            </Box>
+            <CustomTabPanel value={tabIndex} index={0}>
                 <TableContainer component={Paper}>
                     <Table aria-label="simple table">
                         <TableHead>
@@ -52,7 +77,7 @@ const SearchList = () => {
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {searchResults.contents.map((row) => (
+                            {searchList.map((row) => (
                                 <TableRow key={row.id}>
                                 <TableCell align="left">
                                     {row.text}
@@ -65,13 +90,31 @@ const SearchList = () => {
                                 </TableCell>
                                 </TableRow>
                             ))}
-                            </TableBody>
+                        </TableBody>
                     </Table>
                 </TableContainer>
-            </Container>    
-        )
-    }
-
+            </CustomTabPanel>
+            <CustomTabPanel value={tabIndex} index={1}>
+                <table>
+                    <tr>
+                        <td>
+                            <strong>Ingredient</strong>
+                        </td>
+                        <td>
+                            <strong>Count</strong>
+                        </td>
+                    </tr>
+                    {keywordList.map((keyword) => (
+                        <tr>
+                            <td>{keyword.ingredient}</td>
+                            <td>{keyword.search_count}</td>
+                        </tr>
+                    ))}
+                </table>
+            </CustomTabPanel>
+                
+        </Container>    
+    )
 }
 
 export default SearchList;
