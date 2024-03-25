@@ -23,13 +23,24 @@ import { CustomTabPanel }  from '../../components';
 const SearchList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
-
-    const searchResults = useRecoilValueLoadable(searchListAtom);
+    const searchResultsAtom = useRecoilValueLoadable(searchListAtom);
     const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
     const [tabIndex, setTabIndex] = React.useState(0);
     const [searchList, setSearchList] = React.useState([]);
     const [keywordList, setKeywordList] = React.useState([]);
 
+    useEffect(() => {
+        if(searchResultsAtom.state === "hasValue") {
+            setSearchList(searchResultsAtom.contents)
+        }
+    }, [searchResultsAtom.state, searchResultsAtom.contents])
+
+
+    useEffect(() => {
+        if(searchKeywordsAtom.state === "hasValue") {
+            setKeywordList(searchKeywordsAtom.contents)
+        }
+    }, [searchKeywordsAtom.state, searchKeywordsAtom.contents])
     
     const removeResult = (id) => {
         SearchResultsService.Remove(id).then((results) => {
@@ -44,19 +55,6 @@ const SearchList = () => {
     const handleTabChange = (event, newValue) => {
         setTabIndex(newValue);
     };
-
-    useEffect(() => {
-        if(searchResults.state == "hasValue") {
-            setSearchList(searchResults.contents)
-        }
-    }, [searchResults.state])
-
-
-    useEffect(() => {
-        if(searchKeywordsAtom.state == "hasValue") {
-            setKeywordList(searchKeywordsAtom.contents)
-        }
-    }, [searchKeywordsAtom.state])
 
     return (
         <Container>

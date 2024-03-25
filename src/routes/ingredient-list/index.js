@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
@@ -28,12 +28,18 @@ import { PaginationActions } from '../../components';
 
 const IngredientList = () => {
 
-    const [nutritionListAtom] = useRecoilStateLoadable(ingredientListAtom);
+    const nutritionListAtom = useRecoilValueLoadable(ingredientListAtom);
     const [nutritionList, setNutritionList] = React.useState([]);
     const [newNutrition, setNewNutrition] = React.useState("");
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const setAppMessage = useSetRecoilState(appMessageState);
+
+    useEffect(() => {
+        if(nutritionListAtom.state === "hasValue") {
+            setNutritionList(nutritionListAtom.contents)
+        }
+    }, [nutritionListAtom.state, nutritionListAtom.contents])
 
     const emptyRows =
         page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.length) : 0;
@@ -74,12 +80,6 @@ const IngredientList = () => {
             setAppMessage((oldMessage) => "Ingredient Removed");
         })
     }
-
-    useEffect(() => {
-        if(nutritionListAtom.state == "hasValue") {
-            setNutritionList(nutritionListAtom.contents)
-        }
-    }, [nutritionListAtom.state])
 
     return (
         <Container>

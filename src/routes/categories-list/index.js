@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
@@ -28,7 +28,7 @@ import { PaginationActions } from '../../components';
 
 const CategoriesList = () => {
 
-    const [categories, setCategories] = useRecoilStateLoadable(categoriesListAtom);
+    const categoriesAtom = useRecoilValueLoadable(categoriesListAtom);
     const [categoriesList, setCategoriesList] = React.useState([]);
     const [page, setPage] = React.useState(0);
     const [newCategory, setNewCategory] = React.useState("");
@@ -36,8 +36,14 @@ const CategoriesList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
+    useEffect(() => {
+        if(categoriesAtom.state === "hasValue") {
+            setCategoriesList(categoriesAtom.contents)
+        }
+    }, [categoriesAtom.state, categoriesAtom.contents])
+
     const emptyRows =
-        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - categories.contents.length) : 0;
+        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - categoriesList.length) : 0;
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -49,7 +55,7 @@ const CategoriesList = () => {
     };
 
     const saveCategory = () => {
-        const currentCategories = [...categories.contents];
+        const currentCategories = [...categoriesList];
         const categoryPersist = { name: newCategory, analyze_category: 0 }
         CategoriesService.Add(categoryPersist).then((response) => {
             
@@ -60,33 +66,25 @@ const CategoriesList = () => {
             });
 
             setNewCategory("");
-            setCategories(() => [...currentCategories]);
+            setCategoriesList(() => [...currentCategories]);
             setAppMessage((oldMessage) => "Category Added");
         })
     }
 
     const removeCategory = (categoryId) => {
-        const currentCategories = [...categories.contents];
+        const currentCategories = [...categoriesList];
         const categoryIndex = currentCategories.findIndex(category => category.category_id === categoryId);
         if(typeof categoryId !== 'string') {
             CategoriesService.Remove(categoryId).then((response) => {
                 currentCategories.splice(categoryIndex, 1);
-                setCategories(() => [...currentCategories]);
-                
+                setCategoriesList(() => [...currentCategories]);
                 setAppMessage((oldMessage) => "Category Removed");
             })
         } else {
-            
             currentCategories.splice(categoryIndex, 1);
-            setCategories(() => [...currentCategories]);
+            setCategoriesList(() => [...currentCategories]);
         }
     }
-
-    useEffect(() => {
-        if(categories.state == "hasValue") {
-            setCategoriesList(categories.contents)
-        }
-    }, [categories.state])
 
     return (
         <Container>
