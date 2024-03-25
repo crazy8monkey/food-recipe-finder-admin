@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Table,
@@ -24,8 +24,8 @@ const SearchList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
-    const [searchResults]  = useRecoilStateLoadable(searchListAtom);
-    const [searchKeywordsAtom]  = useRecoilStateLoadable(searchKeywordsListAtom);
+    const searchResults = useRecoilValueLoadable(searchListAtom);
+    const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
     const [tabIndex, setTabIndex] = React.useState(0);
     const [searchList, setSearchList] = React.useState([]);
     const [keywordList, setKeywordList] = React.useState([]);

@@ -32,6 +32,7 @@ import {
   categoriesListAtom
  } from '../../state'
 import { AddButton, CustomTabPanel }  from '../../components';
+import RecipeIngredients from './ingredients'
 
 const RecipeEdit = () => {
 
@@ -76,46 +77,9 @@ const RecipeEdit = () => {
 
   /* ingredient logic */
 
-  const addIngredient = () => {
-    const currentIngredients = [...ingredients.contents];
-    currentIngredients.push({
-      measurement: '',
-      name: '',
-      notes: '',
-      ingredient_id: 0
-    }); 
-    setIngredients(() => [...currentIngredients]);
-  }
 
-  const handleIngredientChange = (evt, index) => {
-    const { value, name } = evt.target;
-    const currentIngredients = [...ingredients.contents];
-    const ingredientIndex = {...currentIngredients[index]} 
-    ingredientIndex[name] = value;
-    currentIngredients.splice(index, 1, ingredientIndex);
-    setIngredients(() => [...currentIngredients]);
-  }
 
-  const changeIngredient = (evt, values, index) => {
-    const currentIngredients = [...ingredients.contents];
-    const editingIngredient = {...currentIngredients[index]}
-    editingIngredient.ingredient_id = values.id;
-    currentIngredients.splice(index, 1, editingIngredient);
-    setIngredients(() => [...currentIngredients]);
-  }
 
-  const removeIngredient = (index) => {
-    const currentIngredients = [...ingredients.contents];
-    currentIngredients.splice(index, 1);
-    setIngredients(() => [...currentIngredients]);
-  }
-
-  const saveIngredients = e => {
-    const currentIngredients = [...ingredients.contents]
-    RecipeService.UpdateIngredients(params.id, currentIngredients).then((response) => {
-      setAppMessage((oldMessage) => "Ingredients Updated");
-    });
-  }
 
   /* instructions */
 
@@ -226,71 +190,7 @@ const RecipeEdit = () => {
           }
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={1}>
-          {ingredients.state === "hasError" && 
-            <Box>There is some problem!</Box>
-          }
-
-          {ingredients.state === "loading" && 
-              <Box>Loading...</Box>
-          }
-
-          {ingredients.state === "hasValue" && ingredientList.state === "hasValue" &&
-            <>
-              {ingredients.contents?.map((ingredient, index) => (
-                <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
-                  <Box className="ingredientLine">
-                    <Box>
-                      <TextField 
-                        label="Measurement" 
-                        name="measurement"
-                        fullWidth
-                        value={ingredient.measurement} 
-                        onChange={(evt) => handleIngredientChange(evt, index)}
-                        variant="standard"
-                      />
-                    </Box>
-                    <Box sx={{ width: '200px', margin: '0px 10px'}}>
-                      <Autocomplete
-                          id="size-small-standard"
-                          size="small"
-                          options={ingredientList.contents}
-                          value={ingredientList?.contents.find((option) => option.id === ingredient.ingredient_id) || null}
-                          getOptionLabel={(option) => option.name}  
-                          onChange={(evt, values) => changeIngredient(evt, values, index)}    
-                          renderInput={(params) => (
-                            <TextField
-                              {...params}
-                              variant="standard"
-                              label="Ingredient"
-                              placeholder="Ingredient"
-                            />
-                          )}
-                        />
-                      </Box>
-                      <Box sx={{ width: '300px'}}>
-                        <TextField 
-                          label="Option" 
-                          name="notes"
-                          fullWidth
-                          value={ingredient.notes}
-                          onChange={(evt) => handleIngredientChange(evt, index)}
-                          variant="standard" />
-                      </Box>
-                      <Box>
-                        <DeleteIcon onClick={() => removeIngredient(index)} />
-                      </Box>
-                  </Box>
-                </div>
-                
-                
-                
-              ))}
-            </>
-          }
-          <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
-          <Box>
-            <Button variant="text" onClick={saveIngredients}>Save</Button>
-          </Box>
+          <RecipeIngredients recipe_id={params.id} />
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={2}>
           {instructions.state === "hasError" && 

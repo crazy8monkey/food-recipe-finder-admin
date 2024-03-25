@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 import {
@@ -29,6 +29,7 @@ import { PaginationActions } from '../../components';
 const CategoriesList = () => {
 
     const [categories, setCategories] = useRecoilStateLoadable(categoriesListAtom);
+    const [categoriesList, setCategoriesList] = React.useState([]);
     const [page, setPage] = React.useState(0);
     const [newCategory, setNewCategory] = React.useState("");
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
@@ -79,93 +80,86 @@ const CategoriesList = () => {
             currentCategories.splice(categoryIndex, 1);
             setCategories(() => [...currentCategories]);
         }
-        
     }
+
+    useEffect(() => {
+        if(categories.state == "hasValue") {
+            setCategoriesList(categories.contents)
+        }
+    }, [categories.state])
 
     return (
         <Container>
             <Box style={{margin: '0px 0px 15px 0px'}}>
                 <Typography variant='h2'>Categories</Typography>
             </Box>
-            
-            {categories.state === "hasError" && 
-                <Box>There is some problem!</Box>
-            }
 
-            {categories.state === "loading" && 
-                <Box>Loading...</Box>
-            }
+            <Box style={{margin: "0px 0px 15px 0px"}}>
+                <TextField 
+                    id="outlined-basic" 
+                    label="New Category" 
+                    variant="outlined" 
+                    fullWidth
+                    value={newCategory}
+                    onChange={(evt) => setNewCategory(evt.target.value)}
+                />
+                <Button variant="text" onClick={() => saveCategory()}>Save</Button>
+            </Box>
 
-            {categories.state === "hasValue" && 
-                <>
-                    <Box style={{margin: "0px 0px 15px 0px"}}>
-                        <TextField 
-                            id="outlined-basic" 
-                            label="New Category" 
-                            variant="outlined" 
-                            fullWidth
-                            value={newCategory}
-                            onChange={(evt) => setNewCategory(evt.target.value)}
-                        />
-                        <Button variant="text" onClick={() => saveCategory()}>Save</Button>
-                    </Box>
-                         
-                    <TableContainer component={Paper}>
-                        <Table aria-label="simple table">
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell align="left">Category</TableCell>
-                                    <TableCell align="right"></TableCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                {(rowsPerPage > 0
-                                    ? categories.contents.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                                    : categories.contents
-                                ).map((category) => 
-                                    <TableRow key={category.id}>
-                                        <TableCell align="left">
-                                            <Link to={`/categories/${category.id}`}>
-                                                {category.name}  
-                                            </Link>
-                                        </TableCell>
-                                        <TableCell align="right">
-                                            <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.id)}>
-                                                <DeleteIcon />
-                                            </IconButton>
-                                        </TableCell>
-                                    </TableRow>
-                                )}   
-                                {emptyRows > 0 && (
-                                    <TableRow style={{ height: 53 * emptyRows }}>
-                                        <TableCell colSpan={6} />
-                                    </TableRow>
-                                )}
-                            </TableBody>
-                            <TableFooter>
-                                <TableRow>
-                                    <TablePagination
-                                        rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                                        colSpan={3}
-                                        count={categories.contents.length}
-                                        rowsPerPage={rowsPerPage}
-                                        page={page}
-                                        SelectProps={{
-                                            inputProps: {
-                                            'aria-label': 'rows per page',
-                                            },
-                                            native: true,
-                                        }}
-                                        onPageChange={handleChangePage}
-                                        onRowsPerPageChange={handleChangeRowsPerPage}
-                                        ActionsComponent={PaginationActions}
-                                    />
-                                </TableRow>
-                            </TableFooter>
-                        </Table>
-                    </TableContainer>
-                </>
-            }
+            <TableContainer component={Paper}>
+                <Table aria-label="simple table">
+                    <TableHead>
+                        <TableRow>
+                            <TableCell align="left">Category</TableCell>
+                            <TableCell align="right"></TableCell>
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {(rowsPerPage > 0
+                            ? categoriesList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                            : categoriesList
+                        ).map((category) => 
+                            <TableRow key={category.id}>
+                                <TableCell align="left">
+                                    <Link to={`/categories/${category.id}`}>
+                                        {category.name}  
+                                    </Link>
+                                </TableCell>
+                                <TableCell align="right">
+                                    <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.id)}>
+                                        <DeleteIcon />
+                                    </IconButton>
+                                </TableCell>
+                            </TableRow>
+                        )}   
+                        {emptyRows > 0 && (
+                            <TableRow style={{ height: 53 * emptyRows }}>
+                                <TableCell colSpan={6} />
+                            </TableRow>
+                        )}
+                    </TableBody>
+                    <TableFooter>
+                        <TableRow>
+                            <TablePagination
+                                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                                colSpan={3}
+                                count={categoriesList.length}
+                                rowsPerPage={rowsPerPage}
+                                page={page}
+                                SelectProps={{
+                                    inputProps: {
+                                        'aria-label': 'rows per page',
+                                    },
+                                    native: true,
+                                }}
+                                onPageChange={handleChangePage}
+                                onRowsPerPageChange={handleChangeRowsPerPage}
+                                ActionsComponent={PaginationActions}
+                            />
+                        </TableRow>
+                    </TableFooter>
+                </Table>
+            </TableContainer>
         </Container>
     )
 }
