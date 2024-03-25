@@ -18,12 +18,11 @@ const IngredientLine = ({ingredient, index, selectIngredient, updateIngredient, 
     const ingredientListAtomValue = useRecoilValueLoadable(ingredientListAtom);
     const [ingredientList, setIngredientList] = useState([]);
     
-
     useEffect(() => {
-        if(ingredientListAtomValue.state == "hasValue") {
+        if(ingredientListAtomValue.state === "hasValue") {
             setIngredientList(ingredientListAtomValue.contents)
         }
-    }, [ingredientListAtomValue.state])
+    }, [ingredientListAtomValue.state, ingredientListAtomValue.contents])
 
     return (
         <Box className="ingredientLine">

@@ -3,15 +3,15 @@ import '../../recipes-edit/styles.scss'
 import { 
     useSetRecoilState,
     useRecoilValueLoadable
-  } from 'recoil';
-  import {
+} from 'recoil';
+import {
     Box,
-    Button,
-  } from '@mui/material'
-  import { 
+    Button
+} from '@mui/material'
+import { 
     appMessageState,
     recipeIngredientListAtom,
-   } from '../../../state'
+} from '../../../state'
 import { RecipeService } from '../../../services';
 import { AddButton }  from '../../../components';
 import IngredientLine from './line'
@@ -24,10 +24,10 @@ const RecipeIngredients = ({ recipe_id }) => {
     const setAppMessage = useSetRecoilState(appMessageState);
 
     useEffect(() => {
-        if(ingredientsAtom.state == "hasValue") {
+        if(ingredientsAtom.state === "hasValue") {
             setIngredientsList(ingredientsAtom.contents)
         }
-    }, [ingredientsAtom.state])
+    }, [ingredientsAtom.state, ingredientsAtom.contents])
 
     const addIngredient = () => {
         const currentIngredients = [...ingredientsList];
