@@ -56,7 +56,7 @@ const RecipeEdit = () => {
   }
 
   const handleRecipeChange = (value, type) => {
-    const currentRecipe = {...recipe.contents};
+    const currentRecipe = {...recipe};
     currentRecipe[type] = value;
     setRecipe(currentRecipe)
   }
@@ -66,8 +66,8 @@ const RecipeEdit = () => {
   };
 
   const handleVisibility = (event) => {
-    const currentRecipe = {...recipe.contents}
-    currentRecipe.visible = event.target.checked ? 1 : 0
+    const currentRecipe = {...recipe}
+    currentRecipe.visible = event.target.checked
     setRecipe(currentRecipe);
   };
 
