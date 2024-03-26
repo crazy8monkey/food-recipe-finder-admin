@@ -31,10 +31,7 @@ const RecipesList = () => {
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const setAppMessage = useSetRecoilState(appMessageState);
-
   const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
-
-
   
   const removeRecipe = id => {
     RecipeService.Remove(id).then((response) => {
@@ -47,7 +44,6 @@ const RecipesList = () => {
     });
   }
 
-
   const emptyRows =
     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.contents.length) : 0;
 
@@ -59,7 +55,6 @@ const RecipesList = () => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
-
 
   return (
       <Container>
