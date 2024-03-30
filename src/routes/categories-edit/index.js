@@ -1,10 +1,14 @@
 import { 
+    useState, 
+    useEffect 
+} from 'react'
+import { 
     Link, 
     useParams 
 } from "react-router-dom";
 import { 
     useSetRecoilState, 
-    useRecoilStateLoadable 
+    useRecoilValueLoadable 
 } from 'recoil';
 import AnalyzeCategory from '../categories-analyze';
 import {
@@ -25,24 +29,31 @@ import { CategoriesService } from '../../services';
 
 const CategoriesEdit = () => {
     const params = useParams()
-    const [currentCategory, setCategory] = useRecoilStateLoadable(viewCategoryAtom(params.category_id));
     const setAppMessage = useSetRecoilState(appMessageState);
-    
-    const handleCategoryChange = (value, type) => {
-        const category={...currentCategory.contents};
-        if(type === "analyze_category") {
-            category[type] = JSON.parse(value.toLowerCase());;
-        } else {
-            category[type] = value;
+    const currentCategoryAtom = useRecoilValueLoadable(viewCategoryAtom(params.category_id));
+    const [category, setCategory] = useState({
+        id: 0,
+        name: '',
+        analyze_category: false
+    });
+
+    useEffect(() => {
+        if(currentCategoryAtom.state === "hasValue") {
+            setCategory(currentCategoryAtom.contents);
         }
-        
-        setCategory(category)
+    }, [currentCategoryAtom.state, currentCategoryAtom.contents]);
+
+
+    const handleCategoryChange = (value, type) => {
+        const currentCategoryValues={...category};
+        currentCategoryValues[type] = value;
+        setCategory(currentCategoryValues)
       }
 
     const saveCategory = e => {
         const updateCategory = {
-            name: currentCategory.contents.name,
-            analyze_category: currentCategory.contents.analyze_category
+            name: category.name,
+            analyze_category: category.analyze_category
         }
         
         CategoriesService.Update(params.category_id, updateCategory).then((response) => {
@@ -56,51 +67,39 @@ const CategoriesEdit = () => {
                 <Link to='/settings/category'>Categories</Link> &gt; Categories
             </Box>
             <Box style={{margin: '15px 0px'}}>
-                {currentCategory.state === "hasError" && 
-                    <Box>There is some problem!</Box>
-                }
+                <Card variant="outlined">
+                    <CardContent>
+                        <TextField 
+                            label="Category Name" 
+                            name='category'
+                            fullWidth
+                            value={category.name}
+                            onChange={(evt) => handleCategoryChange(evt.target.value, 'name')}
+                            variant='outlined' />
+                        <Box>
+                            Analyze Recipes from this Category?
+                            <Radio
+                                checked={category.analyze_category === true}
+                                onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
+                                value={true}
+                            /> Yes
+                            <Radio
+                                checked={category.analyze_category === false}
+                                onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
+                                value={false}
+                            /> No
+                        </Box>
+                    </CardContent>
+                    <CardActions>
+                        <Button onClick={saveCategory} variant="text">Save</Button>
+                    </CardActions>
+                </Card>
 
-                {currentCategory.state === "loading" && 
-                    <Box>Loading...</Box>
-                }
-                {currentCategory.state === "hasValue" && 
-                    <>
-                        <Card variant="outlined">
-                            <CardContent>
-                                <TextField 
-                                    label="Category Name" 
-                                    name='category'
-                                    fullWidth
-                                    value={currentCategory.contents.name || ""}
-                                    onChange={(evt) => handleCategoryChange(evt.target.value, 'name')}
-                                    variant='outlined' />
-                                    <Box>
-                                        Analyze Recipes from this Category?
-                                        <Radio
-                                            checked={currentCategory.contents.analyze_category === true}
-                                            onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
-                                            value={true}
-                                        /> Yes
-                                        <Radio
-                                            checked={currentCategory.contents.analyze_category === false}
-                                            onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
-                                            value={false}
-                                        /> No
-                                    </Box>
-                            </CardContent>
-                            <CardActions>
-                                <Button onClick={saveCategory} variant="text">Save</Button>
-                            </CardActions>
-                        </Card>
-                        
-                        {currentCategory.contents.analyze_category === true &&
-                            <Box style={{margin: '15px 0px 0px 0px'}}>
-                                <AnalyzeCategory category_id={currentCategory.contents.id} />
-                            </Box>  
-                        }
-                    </>               
-                }
-                
+                {category.analyze_category === true &&
+                    <Box style={{margin: '15px 0px 0px 0px'}}>
+                        <AnalyzeCategory category_id={category.id} />
+                    </Box>  
+                } 
             </Box>
         </Container>
     )

@@ -1,3 +1,4 @@
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
 import {
@@ -20,19 +21,29 @@ import { PageService } from '../../services';
 const PagesEdit = () => {
 
     const params = useParams()
-    const [page, setPage] = useRecoilStateLoadable(viewPageAtom(params.id));
-    const recipeList = useRecoilValueLoadable(recipeListAtom);
-    const categoryList = useRecoilValueLoadable(categoriesListAtom);
+    const pageAtom = useRecoilValueLoadable(viewPageAtom(params.id));
+    const allRecipeListAtom = useRecoilValueLoadable(recipeListAtom);
+    const allCategoryListAtom = useRecoilValueLoadable(categoriesListAtom);
 
     const setAppMessage = useSetRecoilState(appMessageState);
 
+    const [page, setPage] = useState({
+        name: '',
+        recipes: [],
+        categories: [],
+        page_visible: false
+    });
+
+    const [recipeList, setRecipeList] = useState([])
+    const [categoryList, setCategoryList] = useState([])
+
     const submitPage = () => {
         const updatedPage = {
-            name: page.contents.name,
-            description: page.contents.description,
-            page_visible: page.contents.page_visible,
-            recipes: page.contents.recipes.map((recipe) => recipe.id),
-            categories: page.contents.categories.map((category) => category.id)
+            name: page.name,
+            description: page.description,
+            page_visible: page.page_visible,
+            recipes: page.recipes.map((recipe) => recipe.id),
+            categories: page.categories.map((category) => category.id)
         }
 
         PageService.Update(params.id, updatedPage).then((response) => {
@@ -58,101 +69,89 @@ const PagesEdit = () => {
         setPage(currentRecipe);
     };
 
+    useEffect(() => {
+        if(pageAtom.state === "hasValue") {
+            console.log("pageAtom.contents => ", pageAtom.contents)
+            setPage(pageAtom.contents)
+        }
+    }, [pageAtom.state, pageAtom.contents])
+
+    useEffect(() => {
+        if(allRecipeListAtom.state === "hasValue") {
+            setRecipeList(allRecipeListAtom.contents)
+        }
+    }, [allRecipeListAtom.state, allRecipeListAtom.contents])
+
+    useEffect(() => {
+        if(allCategoryListAtom.state === "hasValue") {
+            setCategoryList(allRecipeListAtom.contents)
+        }
+    }, [allCategoryListAtom.state, allCategoryListAtom.contents])
+
 
     return (
         <Container>
             <Typography variant='h2'>Edit Recipe Page</Typography>
-            {page.state === "hasError" && 
-                <Box>There is some problem!</Box>
-            }
+            <Box style={{margin: '15px 0px'}}>
+                <TextField 
+                    label="Recipe Page Name" 
+                    name='name'
+                    fullWidth
+                    value={page.name}
+                    onChange={(evt) => setPage(currentPage => ({ name: evt.target.value, currentPage }))}
+                    variant='outlined' />
+            </Box>   
+            
+            <Box style={{margin: '15px 0px'}}>
+                <Autocomplete
+                    multiple
+                    id="tags-outlined"
+                    options={recipeList}
+                    value={[...page.recipes]}
+                    isOptionEqualToValue={(option, value) => option === value}
+                    getOptionLabel={(recipe) => `${recipe.name} (${recipe.id})`}
+                    onChange={(evt, values) => changePages(evt, values)}
+                    filterSelectedOptions
+                    renderInput={(params) => (
+                        <TextField
+                            {...params}
+                            variant="standard"
+                            label="Recipes"
+                            placeholder="Recipes"
+                        />
+                    )}
+                />
+            </Box>
 
-            {page.state === "loading" && 
-                <Box>Loading...</Box>
-            }
-
-            {page.state === "hasValue" && 
-                <>
-                    <Box style={{margin: '15px 0px'}}>
-                        <TextField 
-                            label="Recipe Page Name" 
-                            name='name'
-                            fullWidth
-                            value={page.contents.name}
-                            onChange={(evt) => setPage(currentPage => ({ page_name: evt.target.value, currentPage }))}
-                            variant='outlined' />
-                    </Box>   
-                    <Box style={{margin: '15px 0px'}}>
-                        {recipeList.state === "hasError" && 
-                            <Box>There is some problem!</Box>
-                        }
-
-                        {recipeList.state === "loading" && 
-                            <Box>Loading...</Box>
-                        }
-
-                        {recipeList.state === "hasValue" && 
-                            <Autocomplete
-                                multiple
-                                id="tags-outlined"
-                                options={recipeList.contents}
-                                defaultValue={[...page.contents.recipes]}
-                                isOptionEqualToValue={(option, value) => option === value}
-                                getOptionLabel={(recipe) => `${recipe.name} (${recipe.id})`}
-                                onChange={(evt, values) => changePages(evt, values)}
-                                filterSelectedOptions
-                                renderInput={(params) => (
-                                    <TextField
-                                        {...params}
-                                        variant="standard"
-                                        label="Recipes"
-                                        placeholder="Recipes"
-                                    />
-                                )}
-                            />
-                        }
-                    </Box>
-                    <Box style={{margin: '15px 0px'}}>
-                        {categoryList.state === "hasError" && 
-                            <Box>There is some problem!</Box>
-                        }
-
-                        {categoryList.state === "loading" && 
-                            <Box>Loading...</Box>
-                        }
-                        {categoryList.state === "hasValue" && 
-                            <Autocomplete
-                                multiple
-                                id="tags-outlined"
-                                options={categoryList.contents}
-                                defaultValue={[...page.contents.categories]}
-                                isOptionEqualToValue={(option, value) => option === value}
-                                getOptionLabel={(category) => `${category.name}`}
-                                onChange={(evt, values) => changeCategory(evt, values)}
-                                filterSelectedOptions
-                                renderInput={(params) => (
-                                    <TextField
-                                        {...params}
-                                        variant="standard"
-                                        label="Categories"
-                                        placeholder="Categories"
-                                    />
-                                )}
-                            />
-                        }
-
-                    </Box>
-                    <Box style={{margin: '15px 0px'}}>
-                        <Checkbox
-                        checked={page.contents.page_visible}
-                        onChange={handleVisibility}
-                        /> Show Page
-                    </Box>
-                    <Box>
-                        <Button variant="text" onClick={submitPage}>Save</Button>
-                    </Box>
-
-                </>
-            }
+            <Box style={{margin: '15px 0px'}}>
+                <Autocomplete
+                    multiple
+                    id="tags-outlined"
+                    options={categoryList}
+                    value={[...page.categories]}
+                    isOptionEqualToValue={(option, value) => option === value}
+                    getOptionLabel={(category) => `${category.name}`}
+                    onChange={(evt, values) => changeCategory(evt, values)}
+                    filterSelectedOptions
+                    renderInput={(params) => (
+                        <TextField
+                            {...params}
+                            variant="standard"
+                            label="Categories"
+                            placeholder="Categories"
+                        />
+                    )}
+                />
+            </Box>
+            <Box style={{margin: '15px 0px'}}>
+                <Checkbox
+                    checked={page.page_visible}
+                    onChange={handleVisibility}
+                /> Show Page
+            </Box>
+            <Box>
+                <Button variant="text" onClick={submitPage}>Save</Button>
+            </Box>
         </Container>
     )
 }
