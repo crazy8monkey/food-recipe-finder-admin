@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
@@ -29,10 +29,10 @@ import { PaginationActions } from '../../components';
 const IngredientList = () => {
 
     const nutritionListAtom = useRecoilValueLoadable(ingredientListAtom);
-    const [nutritionList, setNutritionList] = React.useState([]);
-    const [newNutrition, setNewNutrition] = React.useState("");
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const [nutritionList, setNutritionList] = useState([]);
+    const [newNutrition, setNewNutrition] = useState("");
+    const [page, setPage] = useState(0);
+    const [rowsPerPage, setRowsPerPage] = useState(5);
     const setAppMessage = useSetRecoilState(appMessageState);
 
     useEffect(() => {
