@@ -64,7 +64,7 @@ const CategoriesEdit = () => {
     return (
         <Container>
             <Box style={{margin: '15px 0px'}}>
-                <Link to='/settings/category'>Categories</Link> &gt; Categories
+                <Link to='/categories'>Categories</Link> &gt; Categories
             </Box>
             <Box style={{margin: '15px 0px'}}>
                 <Card variant="outlined">

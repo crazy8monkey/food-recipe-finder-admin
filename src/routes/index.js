@@ -10,3 +10,4 @@ export {default as CategoriesList} from './categories-list';
 export {default as CategoriesEdit} from './categories-edit';
 export {default as IngredientList} from './ingredient-list';
 export {default as IngredientEdit} from './ingredient-edit';
+export {default as Settings} from './settings';

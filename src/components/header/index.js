@@ -7,7 +7,9 @@ import {
   Toolbar,
   Button,
   Container,
+  IconButton
 } from '@mui/material'
+import SettingsIcon from '@mui/icons-material/Settings';
 
 const Header = () => {
   const navigate = useNavigate();
@@ -42,12 +44,16 @@ const Header = () => {
                   </Link>
                 </Box>
                 <Box sx={{ flexGrow: 0 }}>
+                  {/* <Link to="settings" style={{color: 'white'}}>
+                    <IconButton to="settings" size="large" color="inherit">
+                      <SettingsIcon />
+                    </IconButton>
+                  </Link> */}
                   <Button color="inherit" onClick={logout}>LOGOUT</Button>
                 </Box>
                 
               </Toolbar>
             </Container>
-            
           </AppBar>
       </Box>           
       }

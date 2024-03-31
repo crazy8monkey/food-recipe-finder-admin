@@ -15,7 +15,8 @@ import {
   CategoriesList,
   CategoriesEdit,
   IngredientList,
-  IngredientEdit
+  IngredientEdit,
+  Settings
 } from './routes'
 
 import { appMessageState } from './state'
@@ -46,7 +47,8 @@ function App() {
           <Route path="/categories" element={<CategoriesList />} />
           <Route path="/categories/:category_id" element={<CategoriesEdit />} />
           <Route path="/ingredients" element={<IngredientList />} />
-          <Route path="/ingredients/:id" element={<IngredientEdit />} />          
+          <Route path="/ingredients/:id" element={<IngredientEdit />} />    
+          <Route path="/settings" element={<Settings />} />
         </Route>        
       </Routes>
       <Snackbar

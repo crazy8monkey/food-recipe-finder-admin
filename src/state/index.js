@@ -21,6 +21,10 @@ import {
     searchKeywordsListAtom
 } from './searches.js'
 
+import {
+    settingNutritionListAtom
+} from './settings.js'
+
 export {
     appMessageState,
     ingredientListAtom,
@@ -34,5 +38,6 @@ export {
     categoryTasteListAtom,
     ingredientProducListAtom,
     searchListAtom,
-    searchKeywordsListAtom
+    searchKeywordsListAtom,
+    settingNutritionListAtom
 }

@@ -16,7 +16,7 @@ import {
 } from '@mui/material'
 import { viewNutritionAtom } from '../../state/ingredients'
 import { IngredientService } from '../../services';
-import { appMessageState, ingredientProducListAtom } from '../../state'
+import { appMessageState } from '../../state'
 import { CustomTabPanel } from '../../components';
 import Products from './products'
 
@@ -30,14 +30,12 @@ const IngredientEdit = () => {
     
     useEffect(() => {
         if(ingredientInfoAtom.state === "hasValue") {
-            console.log("ingredientInfoAtom.contents => ", ingredientInfoAtom.contents);
             setIngredient({ name: ingredientInfoAtom.contents.name })
             if(ingredientInfoAtom.contents.nutrition !== "") {
                 const parsedNutritionInfo = JSON.parse(ingredientInfoAtom.contents.nutrition)
                 setNutritionFacts(parsedNutritionInfo);
             }
         }
-        
     }, [ingredientInfoAtom.state, ingredientInfoAtom.contents]);
 
     const [nutritionFacts, setNutritionFacts] = useState([
