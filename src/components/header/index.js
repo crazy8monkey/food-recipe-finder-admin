@@ -44,11 +44,11 @@ const Header = () => {
                   </Link>
                 </Box>
                 <Box sx={{ flexGrow: 0 }}>
-                  {/* <Link to="settings" style={{color: 'white'}}>
+                  <Link to="settings" style={{color: 'white'}}>
                     <IconButton to="settings" size="large" color="inherit">
                       <SettingsIcon />
                     </IconButton>
-                  </Link> */}
+                  </Link>
                   <Button color="inherit" onClick={logout}>LOGOUT</Button>
                 </Box>
                 
