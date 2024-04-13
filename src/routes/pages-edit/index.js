@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { useSetRecoilState, useRecoilValueLoadable, useRecoilStateLoadable } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
@@ -51,28 +51,32 @@ const PagesEdit = () => {
         });
     }
 
-    const changePages = (evt, values) => {
-        const currentPage = {...page.contents}
+    const changeRecipes = (evt, values) => {
+        const currentPage = {...page}
         currentPage.recipes = values
         setPage(currentPage);
     }
 
     const changeCategory = (evt, values) => {
-        const currentPage = {...page.contents}
+        const currentPage = {...page}
         currentPage.categories = values
         setPage(currentPage);
     }
 
     const handleVisibility = (event) => {
-        const currentRecipe = {...page.contents}
+        const currentRecipe = {...page}
         currentRecipe.page_visible = event.target.checked ? 1 : 0
         setPage(currentRecipe);
     };
 
     useEffect(() => {
         if(pageAtom.state === "hasValue") {
-            console.log("pageAtom.contents => ", pageAtom.contents)
-            setPage(pageAtom.contents)
+            setPage({
+                name: pageAtom.contents.name,
+                recipes: pageAtom.contents.recipes,
+                categories: pageAtom.contents.categories,
+                page_visible: pageAtom.contents.page_visible
+            })
         }
     }, [pageAtom.state, pageAtom.contents])
 
@@ -84,7 +88,7 @@ const PagesEdit = () => {
 
     useEffect(() => {
         if(allCategoryListAtom.state === "hasValue") {
-            setCategoryList(allRecipeListAtom.contents)
+            setCategoryList(allCategoryListAtom.contents)
         }
     }, [allCategoryListAtom.state, allCategoryListAtom.contents])
 
@@ -110,7 +114,7 @@ const PagesEdit = () => {
                     value={[...page.recipes]}
                     isOptionEqualToValue={(option, value) => option === value}
                     getOptionLabel={(recipe) => `${recipe.name} (${recipe.id})`}
-                    onChange={(evt, values) => changePages(evt, values)}
+                    onChange={(evt, values) => changeRecipes(evt, values)}
                     filterSelectedOptions
                     renderInput={(params) => (
                         <TextField
