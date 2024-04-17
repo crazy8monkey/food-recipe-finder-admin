@@ -7,55 +7,114 @@ import {
   Toolbar,
   Button,
   Container,
-  IconButton
+  IconButton,
+  Drawer,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Divider,
+  SwipeableDrawer
 } from '@mui/material'
+import MenuIcon from '@mui/icons-material/Menu';
+
 import SettingsIcon from '@mui/icons-material/Settings';
 
+const drawerWidth = 240;
+
+const drawerMenu = () => {
+  const links = [
+    {
+      url: 'recipes',
+      name: 'Recipes'
+    },
+    {
+      url: 'pages',
+      name: 'Pages'
+    },
+    {
+      url: 'categories',
+      name: 'Categories'
+    },
+    {
+      url: 'search-results',
+      name: 'Search Results'
+    },
+    {
+      url: 'ingredients',
+      name: 'Ingredients'
+    },
+    {
+      url: 'contacts',
+      name: 'Contacts'
+    }
+  ]
+  
+  return (
+    <>
+      {links.map((link) =>
+        <>
+          <ListItem disablePadding>
+            <ListItemButton to={link.url}>
+              <ListItemText primary={link.name} />
+            </ListItemButton>
+          </ListItem>
+          <Divider />
+        </> 
+      )}
+    </>
+  )
+}
+
+
 const Header = () => {
+
   const navigate = useNavigate();
+  const [drawerState, setDrawerState] = React.useState(false);
 
   const logout = () => {
     localStorage.removeItem('admin_token');
     navigate(`/`);
   }
 
+  const toggleDrawer = (newOpen) => () => {
+    setDrawerState(newOpen);
+  };
+
   return (
     <div className="buttonWrapper">
       {localStorage.getItem("admin_token") != null &&
-        <Box sx={{ flexGrow: 1 }}>
-          <AppBar>
-            <Container maxWidth="xl">
-              <Toolbar disableGutters>
-                <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-                  <Link to="recipes" style={{color: 'white'}}>
-                    <Button color="inherit">RECIPES</Button>  
-                  </Link>
-                  <Link to="pages" style={{color: 'white'}}>
-                    <Button variant="inherit">PAGES</Button>
-                  </Link>
-                  <Link to="categories" style={{color: 'white'}}>
-                    <Button variant="inherit">CATEGORIES</Button>
-                  </Link>
-                  <Link to="search-results" style={{color: 'white'}}>
-                    <Button variant="inherit">SEARCH RESULTS</Button>
-                  </Link>
-                  <Link to="ingredients" style={{color: 'white'}}>
-                    <Button variant="inherit">INGREDIENTS</Button>
-                  </Link>
-                </Box>
-                <Box sx={{ flexGrow: 0 }}>
-                  <Link to="settings" style={{color: 'white'}}>
-                    <IconButton to="settings" size="large" color="inherit">
-                      <SettingsIcon />
-                    </IconButton>
-                  </Link>
-                  <Button color="inherit" onClick={logout}>LOGOUT</Button>
-                </Box>
-                
-              </Toolbar>
-            </Container>
-          </AppBar>
-      </Box>           
+        <>
+          <Box sx={{ flexGrow: 1 }}>
+            <AppBar>
+              <Container maxWidth="xl">
+                <Toolbar disableGutters>
+                  <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
+                  <IconButton
+                    color="inherit"
+                    aria-label="open drawer"
+                    onClick={toggleDrawer(true)}
+                    edge="start"
+                  >
+                    <MenuIcon />
+                  </IconButton>
+                  </Box>
+                  <Box sx={{ flexGrow: 0 }}>
+                    <Link to="settings" style={{color: 'white'}}>
+                      <IconButton to="settings" size="large" color="inherit">
+                        <SettingsIcon />
+                      </IconButton>
+                    </Link>
+                    <Button color="inherit" onClick={logout}>LOGOUT</Button>
+                  </Box>
+                </Toolbar>
+              </Container>
+            </AppBar>
+          </Box>    
+          <Drawer open={drawerState} onClose={toggleDrawer(false)}>
+            {drawerMenu()}
+          </Drawer>
+        </>
+         
       }
     </div>
   );

@@ -25,6 +25,10 @@ import {
     settingNutritionListAtom
 } from './settings.js'
 
+import {
+    contactListAtom
+} from './contact.js'
+
 export {
     appMessageState,
     ingredientListAtom,
@@ -39,5 +43,6 @@ export {
     ingredientProducListAtom,
     searchListAtom,
     searchKeywordsListAtom,
-    settingNutritionListAtom
+    settingNutritionListAtom,
+    contactListAtom
 }

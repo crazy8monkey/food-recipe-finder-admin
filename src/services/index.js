@@ -6,6 +6,7 @@ import PageService from './pages.service';
 import LoginService from './login.service';
 import SearchResultsService from './search-results.service';
 import SettingsService from './settings.service';
+import ContactsService from './contacts.service'
 
 export { 
     RecipeService, 
@@ -15,5 +16,6 @@ export {
     PageService,
     LoginService,
     SearchResultsService,
-    SettingsService
+    SettingsService,
+    ContactsService
 }
