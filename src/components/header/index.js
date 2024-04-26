@@ -24,27 +24,27 @@ const drawerWidth = 240;
 const drawerMenu = () => {
   const links = [
     {
-      url: 'recipes',
+      url: '/recipes',
       name: 'Recipes'
     },
     {
-      url: 'pages',
+      url: '/pages',
       name: 'Pages'
     },
     {
-      url: 'categories',
+      url: '/categories',
       name: 'Categories'
     },
     {
-      url: 'search-results',
+      url: '/search-results',
       name: 'Search Results'
     },
     {
-      url: 'ingredients',
+      url: '/ingredients',
       name: 'Ingredients'
     },
     {
-      url: 'contacts',
+      url: '/contacts',
       name: 'Contacts'
     }
   ]

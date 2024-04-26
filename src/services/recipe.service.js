@@ -36,6 +36,13 @@ class RecipeService {
   UpdateInstructions(id, data) {
     return api.post(`${apiUrl}/${id}/instructions`, data).then((resp) => resp.data)
   }
+  Description(id) {
+    return api.get(`${apiUrl}/${id}/description`).then((resp) => resp.data);
+  }
+  UpdateDescription(id, data) {
+    return api.put(`${apiUrl}/${id}/description`, data).then((resp) => resp.data)
+  }
+
 }
 
 export default new RecipeService();

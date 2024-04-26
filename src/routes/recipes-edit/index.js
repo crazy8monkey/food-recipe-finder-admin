@@ -24,6 +24,7 @@ import { CustomTabPanel }  from '../../components';
 import RecipeIngredients from './ingredients'
 import RecipeInstructions from './instructions'
 import RecipeCategories from './categories'
+import RecipeDescription from './description'
 
 const RecipeEdit = () => {
 
@@ -81,6 +82,7 @@ const RecipeEdit = () => {
             <Tab label="Ingredients"/>
             <Tab label="Instructions"/>
             <Tab label="Categories" />
+            <Tab label="Description" />
           </Tabs>
         </Box>
 
@@ -131,6 +133,11 @@ const RecipeEdit = () => {
         <CustomTabPanel value={tabIndex} index={3}>
           <RecipeCategories recipe_id={params.id} />
         </CustomTabPanel>
+        <CustomTabPanel value={tabIndex} index={4}>
+          <RecipeDescription recipe_id={params.id} />
+        </CustomTabPanel>
+
+        
       </Box>
     </Container>
   )

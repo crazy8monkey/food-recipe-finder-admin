@@ -7,7 +7,8 @@ import {
     viewRecipeAtom, 
     recipeCategoriesListAtom, 
     recipeIngredientListAtom, 
-    recipeInstructionsListAtom 
+    recipeInstructionsListAtom,
+    recipeDescriptionAtom
 } from './recipes.js'
 import {
     categoriesListAtom,
@@ -36,6 +37,7 @@ export {
     recipeCategoriesListAtom,
     recipeIngredientListAtom,
     recipeInstructionsListAtom,
+    recipeDescriptionAtom,
     categoriesListAtom,
     viewCategoryAtom,
     categoryIngredientsListAtom,

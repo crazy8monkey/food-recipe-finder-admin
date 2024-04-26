@@ -38,3 +38,8 @@ export const recipeInstructionsListAtom = atomFamily({
     default: (id) => RecipeService.InstructionsList(id)
 });
 
+export const recipeDescriptionAtom = atomFamily({
+    key:'recipeDescriptionAtom',
+    default: (id) => RecipeService.Description(id)
+});
+
