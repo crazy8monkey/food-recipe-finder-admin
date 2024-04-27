@@ -25,7 +25,7 @@ const RecipeDescription = ({ recipe_id }) => {
 
     useEffect(() => {
         if(descriptionAtom.state === "hasValue") {
-            setRecipeDescription(descriptionAtom.contents.text)
+            setRecipeDescription(descriptionAtom.contents)
         }
     }, [descriptionAtom.state, descriptionAtom.contents])
 
@@ -95,11 +95,19 @@ const RecipeDescription = ({ recipe_id }) => {
    
     return (
         <Box style={{margin:'15px 0px'}}>
-            <TextareaAutosize 
-                aria-label="empty textarea" 
-                value={recipeDescription}
-                onChange={(e) => setRecipeDescription(e.target.value)}
-                placeholder="Your Sales Pitch!" />
+            <div>1 tell a story that brings value that influences between to click that link to try and make this recipe</div>
+            <div>2. This is for people who want to learn out to make recipes, Educate.</div>
+            <div>3. Think about who will also benefit, think about your audience</div>
+            <div>4. Show how simple this recipe is to make</div>
+            <div>5. Short and Sweet! To the point!</div>
+            
+            <textarea
+                    style={{width: '100%'}}
+                    rows="4"
+                    placeholder="Add a comment"
+                    value={recipeDescription}
+                    onChange={(e) => setRecipeDescription(e.target.value)} />
+            
             <Box>
                 <Button variant="text" onClick={saveDescription}>Save</Button>
             </Box>
