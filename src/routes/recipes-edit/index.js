@@ -36,7 +36,8 @@ const RecipeEdit = () => {
   const [recipe, setRecipe] = React.useState({
     name: '',
     url: '',
-    visible: false
+    visible: false,
+    recipe_image: ''
   });
 
   useEffect(() => {
@@ -49,7 +50,8 @@ const RecipeEdit = () => {
     const updateRecipe = {
       "name": recipe.name,
       "url": recipe.url,
-      "visible": recipe.visible
+      "visible": recipe.visible,
+      "recipe_image": recipe.recipe_image
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
@@ -108,10 +110,10 @@ const RecipeEdit = () => {
           <Box style={{margin: '15px 0px'}}>
             <TextField 
               label="Recipe Image URL" 
-              name='image'
+              name='recipe_image'
               fullWidth
-              value={recipe.image}
-              onChange={(evt) => handleRecipeChange(evt.target.value, 'image')}
+              value={recipe.recipe_image}
+              onChange={(evt) => handleRecipeChange(evt.target.value, 'recipe_image')}
               variant='outlined' />
           </Box>
           <Box style={{margin: '15px 0px'}}>
