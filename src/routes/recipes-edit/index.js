@@ -51,7 +51,9 @@ const RecipeEdit = () => {
       "name": recipe.name,
       "url": recipe.url,
       "visible": recipe.visible,
-      "recipe_image": recipe.recipe_image
+      "recipe_image": recipe.recipe_image,
+      "attribution": recipe.attribution,
+      "attribution_link": recipe.attribution_link
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
@@ -114,6 +116,24 @@ const RecipeEdit = () => {
               fullWidth
               value={recipe.recipe_image}
               onChange={(evt) => handleRecipeChange(evt.target.value, 'recipe_image')}
+              variant='outlined' />
+          </Box>
+          <Box style={{margin: '15px 0px'}}>
+            <TextField 
+              label="Recipe Image Attribution" 
+              name='attribution'
+              fullWidth
+              value={recipe.attribution}
+              onChange={(evt) => handleRecipeChange(evt.target.value, 'attribution')}
+              variant='outlined' />
+          </Box>
+          <Box style={{margin: '15px 0px'}}>
+            <TextField 
+              label="Attribution Link" 
+              name='attribution_link'
+              fullWidth
+              value={recipe.attribution_link}
+              onChange={(evt) => handleRecipeChange(evt.target.value, 'attribution_link')}
               variant='outlined' />
           </Box>
           <Box style={{margin: '15px 0px'}}>
