@@ -1,5 +1,5 @@
 import api from './api.service';
-const apiUrl = "/login?user_type=admin";
+const apiUrl = "/login?type=admin";
 
 class LoginService {
   Login(data) {
