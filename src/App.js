@@ -8,9 +8,6 @@ import {
   RecipesList,
   RecipeAdd,
   RecipeEdit,
-  PagesList,
-  PagesAdd,
-  PagesEdit,
   SearchList,
   CategoriesList,
   CategoriesEdit,
@@ -43,9 +40,6 @@ function App() {
             <Route path="/recipes" element={<RecipesList />} />
             <Route path="/recipes/add" element={<RecipeAdd />} />
             <Route path="/recipes/edit/:id" element={<RecipeEdit />} />
-            <Route path="/pages" element={<PagesList />} />
-            <Route path="/pages/add" element={<PagesAdd />} />
-            <Route path="/pages/edit/:id" element={<PagesEdit />} />
             <Route path="/search-results" element={<SearchList />} />
             <Route path="/categories" element={<CategoriesList />} />
             <Route path="/contacts" element={<ContactList />} />

@@ -51,9 +51,9 @@ const RecipeEdit = () => {
       "name": recipe.name,
       "url": recipe.url,
       "visible": recipe.visible,
-      "recipe_image": recipe.recipe_image,
-      "attribution": recipe.attribution,
-      "attribution_link": recipe.attribution_link
+      "recipe_image": recipe.recipe_image ? recipe.recipe_image : '',
+      "attribution": recipe.attribution ? recipe.attribution : '',
+      "attribution_link": recipe.attribution_link ? recipe.attribution_link : ''
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");

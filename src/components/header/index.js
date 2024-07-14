@@ -28,10 +28,6 @@ const drawerMenu = () => {
       name: 'Recipes'
     },
     {
-      url: '/pages',
-      name: 'Pages'
-    },
-    {
       url: '/categories',
       name: 'Categories'
     },
