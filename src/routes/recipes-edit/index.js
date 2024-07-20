@@ -15,10 +15,12 @@ import {
   Button,
   Checkbox
 } from '@mui/material'
+
 import { RecipeService } from '../../services';
 import { 
   appMessageState,
   viewRecipeAtom,
+  bloggerListAdam
  } from '../../state'
 import { CustomTabPanel }  from '../../components';
 import RecipeIngredients from './ingredients'
@@ -26,10 +28,14 @@ import RecipeInstructions from './instructions'
 import RecipeCategories from './categories'
 import RecipeDescription from './description'
 
+
+
 const RecipeEdit = () => {
 
   const params = useParams()
   const recipeAtom = useRecoilValueLoadable(viewRecipeAtom(params.id));
+  const allBloggerListAtom = useRecoilValueLoadable(bloggerListAdam);
+  const [bloggerList, setBloggerList] = React.useState([]);
   const setAppMessage = useSetRecoilState(appMessageState);
   
   const [tabIndex, setTabIndex] = React.useState(0);
@@ -37,7 +43,8 @@ const RecipeEdit = () => {
     name: '',
     url: '',
     visible: false,
-    recipe_image: ''
+    recipe_image: '',
+    blogger_id: null
   });
 
   useEffect(() => {
@@ -46,14 +53,19 @@ const RecipeEdit = () => {
     }
   }, [recipeAtom.state, recipeAtom.contents])
 
+  useEffect(() => {
+    if(allBloggerListAtom.state === "hasValue") {
+        setBloggerList(allBloggerListAtom.contents)
+    }
+  }, [allBloggerListAtom.state, allBloggerListAtom.contents])
+
   const submitRecipe = e => {
     const updateRecipe = {
       "name": recipe.name,
       "url": recipe.url,
       "visible": recipe.visible,
       "recipe_image": recipe.recipe_image ? recipe.recipe_image : '',
-      "attribution": recipe.attribution ? recipe.attribution : '',
-      "attribution_link": recipe.attribution_link ? recipe.attribution_link : ''
+      "blogger_id": recipe.blogger_id,
     }
     RecipeService.Update(params.id, updateRecipe).then((response) => {
       setAppMessage((oldMessage) => "Recipe Updated");
@@ -75,6 +87,12 @@ const RecipeEdit = () => {
     currentRecipe.visible = event.target.checked
     setRecipe(currentRecipe);
   };
+
+  const handleChangeBlogger = (event) => {
+    const currentRecipe = {...recipe};
+    currentRecipe["blogger_id"] = event.target.value;
+    setRecipe(currentRecipe)
+  }
 
   return(
     <Container>
@@ -119,23 +137,19 @@ const RecipeEdit = () => {
               variant='outlined' />
           </Box>
           <Box style={{margin: '15px 0px'}}>
-            <TextField 
-              label="Recipe Image Attribution" 
-              name='attribution'
-              fullWidth
-              value={recipe.attribution}
-              onChange={(evt) => handleRecipeChange(evt.target.value, 'attribution')}
-              variant='outlined' />
+            <select value={recipe.blogger_id} onChange={handleChangeBlogger}>
+              <option value={null}>Select Blogger (Optional)</option>    
+              {bloggerList.map((blogger, index) => (
+                  <option 
+                    key={blogger.id} 
+                    value={blogger.id}>
+                      {blogger.blogger}
+                  </option>    
+              ))}
+            </select>
           </Box>
-          <Box style={{margin: '15px 0px'}}>
-            <TextField 
-              label="Attribution Link" 
-              name='attribution_link'
-              fullWidth
-              value={recipe.attribution_link}
-              onChange={(evt) => handleRecipeChange(evt.target.value, 'attribution_link')}
-              variant='outlined' />
-          </Box>
+
+          
           <Box style={{margin: '15px 0px'}}>
             <Checkbox
               checked={recipe.visible}

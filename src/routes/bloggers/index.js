@@ -41,39 +41,6 @@ const BloggerList = () => {
     }, [allBloggerListAtom.state, allBloggerListAtom.contents])
 
 
-    
-    // const saveCategory = () => {
-    //     const currentCategories = [...categoriesList];
-    //     const categoryPersist = { name: newCategory, analyze_category: 0 }
-    //     CategoriesService.Add(categoryPersist).then((response) => {
-            
-    //         currentCategories.push({
-    //             id: response.id,
-    //             name: newCategory,
-    //             analyze_category: false
-    //         });
-
-    //         setNewCategory("");
-    //         setCategoriesList(() => [...currentCategories]);
-    //         setAppMessage((oldMessage) => "Category Added");
-    //     })
-    // }
-
-    // const removeCategory = (categoryId) => {
-    //     const currentCategories = [...categoriesList];
-    //     const categoryIndex = currentCategories.findIndex(category => category.category_id === categoryId);
-    //     if(typeof categoryId !== 'string') {
-    //         CategoriesService.Remove(categoryId).then((response) => {
-    //             currentCategories.splice(categoryIndex, 1);
-    //             setCategoriesList(() => [...currentCategories]);
-    //             setAppMessage((oldMessage) => "Category Removed");
-    //         })
-    //     } else {
-    //         currentCategories.splice(categoryIndex, 1);
-    //         setCategoriesList(() => [...currentCategories]);
-    //     }
-    // }
-
     const updateBlogger = (evt, index) => {
         const { value, name } = evt.target;
         const currentBloggers = [...bloggerList];

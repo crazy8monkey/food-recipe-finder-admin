@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSetRecoilState } from 'recoil';
+import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
@@ -9,14 +9,23 @@ import {
     TextField
 } from '@mui/material';
 import { RecipeService } from '../../services';
-import { appMessageState } from '../../state'
+import { appMessageState, bloggerListAdam } from '../../state'
 
 const RecipeAdd = () => {
 
   const setAppMessage = useSetRecoilState(appMessageState);
+  const allBloggerListAtom = useRecoilValueLoadable(bloggerListAdam);
+  const [bloggerList, setBloggerList] = React.useState([]);
+
   const navigate = useNavigate();
   const [name, setName] = useState('')
   const [url, setUrl] = useState('')
+
+  useEffect(() => {
+    if(allBloggerListAtom.state === "hasValue") {
+        setBloggerList(allBloggerListAtom.contents)
+    }
+  }, [allBloggerListAtom.state, allBloggerListAtom.contents])
   
 
   const submitRecipe = () => {
