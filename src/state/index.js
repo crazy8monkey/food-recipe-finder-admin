@@ -30,6 +30,8 @@ import {
     contactListAtom
 } from './contact.js'
 
+import { bloggerListAdam } from './blogger.js'
+
 export {
     appMessageState,
     ingredientListAtom,
@@ -46,5 +48,6 @@ export {
     searchListAtom,
     searchKeywordsListAtom,
     settingNutritionListAtom,
-    contactListAtom
+    contactListAtom,
+    bloggerListAdam
 }

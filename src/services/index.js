@@ -4,8 +4,8 @@ import CategoriesService from './categories.service';
 import IngredientService from './ingredient.service';
 import LoginService from './login.service';
 import SearchResultsService from './search-results.service';
-import SettingsService from './settings.service';
 import ContactsService from './contacts.service'
+import BloggerService from './blogger.service'
 
 export { 
     RecipeService, 
@@ -13,7 +13,7 @@ export {
     CategoriesService,
     IngredientService,
     LoginService,
+    BloggerService,
     SearchResultsService,
-    SettingsService,
     ContactsService
 }
