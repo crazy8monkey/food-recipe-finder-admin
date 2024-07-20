@@ -90,7 +90,13 @@ const RecipeEdit = () => {
 
   const handleChangeBlogger = (event) => {
     const currentRecipe = {...recipe};
-    currentRecipe["blogger_id"] = event.target.value;
+    console.log("value => ", event.target.value);
+    if (event.target.value === 0) {
+      currentRecipe["blogger_id"] = null;
+    } else {
+      currentRecipe["blogger_id"] = event.target.value;
+    }
+    console.log("currentRecipe => ", currentRecipe)
     setRecipe(currentRecipe)
   }
 
@@ -138,7 +144,7 @@ const RecipeEdit = () => {
           </Box>
           <Box style={{margin: '15px 0px'}}>
             <select value={recipe.blogger_id} onChange={handleChangeBlogger}>
-              <option value={null}>Select Blogger (Optional)</option>    
+              <option value={0}>Select Blogger (Optional)</option>    
               {bloggerList.map((blogger, index) => (
                   <option 
                     key={blogger.id} 

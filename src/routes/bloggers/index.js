@@ -1,25 +1,10 @@
 import React, { useEffect } from 'react';
-import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
     Box,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    TableFooter,
-    TablePagination,
-    TextField,
-    Button,
-    IconButton,
-    Paper
 } from '@mui/material'
-import DeleteIcon from '@mui/icons-material/Delete';
-import { CategoriesService } from '../../services';
 import { 
     appMessageState, 
     bloggerListAdam
