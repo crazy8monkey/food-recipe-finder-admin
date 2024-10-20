@@ -1,29 +1,18 @@
 import { atom, selector, atomFamily } from "recoil";
-import { RecipeService } from '../services/index';
+import { recipeList, retrieveRecipe, grabAssociatedRecipes, RecipeService } from '../services/index';
 
-export const recipeListSelector = selector({
-    key: 'recipeListSelector',
-    get: async ({ get }) => {
-        try {
-            const response = await RecipeService.List();
-            return response;
-        }catch(error) {
-            throw error;
-        }
-    },
-});
 
 export const recipeListAtom = atom({
     key:'recipeListAtom',
-    default: recipeListSelector
+    default: recipeList()
 });
 
 export const viewRecipeAtom = atomFamily({
     key:'viewRecipeAtom',
-    default: (id) => RecipeService.Get(id)
+    default: (id) => retrieveRecipe(id)
 });
 
-export const recipeIngredientListAtom = atomFamily({
+export const recipeIngredientsAtom = atomFamily({
     key:'recipeIngredientListAtom',
     default: (id) => RecipeService.IngredientsList(id)
 });
@@ -42,4 +31,9 @@ export const recipeDescriptionAtom = atomFamily({
     key:'recipeDescriptionAtom',
     default: (id) => RecipeService.Description(id)
 });
+
+export const associatedRecipesAtom = atomFamily({
+    key:'recipeDescriptionAtom',
+    default: (id) => grabAssociatedRecipes(id)
+})
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
     useRecoilValueLoadable,
-    useSetRecoilState
+    useSetRecoilState    
 } from 'recoil';
 import {
     Grid,
@@ -14,8 +14,10 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import { 
     appMessageState,
-    recipeInstructionsListAtom,
+    recipeInstructionsListAtom
 } from '../../../state'
+
+
 import { AddButton }  from '../../../components';
 import { RecipeService } from '../../../services';
 const RecipeInstructions = ({ recipe_id }) => {

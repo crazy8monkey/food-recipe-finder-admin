@@ -8,7 +8,7 @@ import {
     Box,
     TextField
 } from '@mui/material';
-import { RecipeService } from '../../services';
+import { addNewRecipe } from '../../services';
 import { appMessageState, bloggerListAdam } from '../../state'
 
 const RecipeAdd = () => {
@@ -29,14 +29,13 @@ const RecipeAdd = () => {
   
 
   const submitRecipe = () => {
-    RecipeService.Add({
+    addNewRecipe({
       name, 
       url, 
       visible: 0, 
       page_id: 0, 
       recipe_image: '', 
-      attribution: '',
-      attribution_link: ''
+      blogger_id: 0
     }).then((response) => {
       setAppMessage((oldMessage) => "Recipe Added");
       navigate(`/recipes/edit/${response.id}`);

@@ -1,4 +1,5 @@
-import RecipeService from './recipe.service'
+import RecipeService, 
+{ recipeList, addNewRecipe, retrieveRecipe, saveAssociatedRecipes, grabAssociatedRecipes } from './recipe.service'
 import InstructionsService from './instructions.service'
 import CategoriesService from './categories.service';
 import IngredientService from './ingredient.service';
@@ -9,6 +10,11 @@ import BloggerService from './blogger.service'
 
 export { 
     RecipeService, 
+    recipeList,
+    addNewRecipe,
+    retrieveRecipe,
+    grabAssociatedRecipes,
+    saveAssociatedRecipes,
     InstructionsService,
     CategoriesService,
     IngredientService,

@@ -44,7 +44,7 @@ const RecipeEdit = () => {
     url: '',
     visible: false,
     recipe_image: '',
-    blogger_id: null
+    blogger_id: 0
   });
 
   useEffect(() => {
