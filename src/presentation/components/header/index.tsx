@@ -1,5 +1,5 @@
 import './styles.scss';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from "react-router-dom";
 import {
   AppBar,
@@ -13,7 +13,6 @@ import {
   ListItemButton,
   ListItemText,
   Divider,
-  SwipeableDrawer
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
 
@@ -54,7 +53,7 @@ const drawerMenu = () => {
       {links.map((link) =>
         <>
           <ListItem disablePadding>
-            <ListItemButton to={link.url}>
+            <ListItemButton href={link.url}>
               <ListItemText primary={link.name} />
             </ListItemButton>
           </ListItem>
@@ -69,14 +68,14 @@ const drawerMenu = () => {
 const Header = () => {
 
   const navigate = useNavigate();
-  const [drawerState, setDrawerState] = React.useState(false);
+  const [drawerState, setDrawerState] = useState<boolean>(false);
 
   const logout = () => {
     localStorage.removeItem('admin_token');
     navigate(`/`);
   }
 
-  const toggleDrawer = (newOpen) => () => {
+  const toggleDrawer = (newOpen: boolean) => () => {
     setDrawerState(newOpen);
   };
 
@@ -100,7 +99,7 @@ const Header = () => {
                   </Box>
                   <Box sx={{ flexGrow: 0 }}>
                     <Link to="settings" style={{color: 'white'}}>
-                      <IconButton to="settings" size="large" color="inherit">
+                      <IconButton href="settings"  size="large" color="inherit">
                         <SettingsIcon />
                       </IconButton>
                     </Link>

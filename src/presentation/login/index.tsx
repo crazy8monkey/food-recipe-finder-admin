@@ -1,5 +1,5 @@
 import './styles.scss';
-import React, { useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Container,
@@ -8,21 +8,25 @@ import {
     Typography,
     Box
 } from '@mui/material'
-import { LoginService }  from '../../services';
+import LoginClient from '../../api/login-client';
+import LoginAdapter from '../../domain/adapter/login-adapter';
+import { useLogin } from '../../domain/use-case/use-login';
 
 const Login = () => {
 
-    const navigate = useNavigate();
+    const loginAdapter = useMemo(() => {
+        return new LoginAdapter(new LoginClient());
+    }, [])
+
+    const { mutateAsync: loginUser} = useLogin(loginAdapter)
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const handleSubmit = (evt)=> {
+    const handleSubmit = useCallback(async(evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
-        LoginService.Login({ email, password }).then((response) => {
-            localStorage.setItem("admin_token", response.token);
-            navigate(`/recipes`)
-        });
-    }
+        loginUser({ email, password })
+    }, [])
+    
 
     return (
         <Container maxWidth="sm">

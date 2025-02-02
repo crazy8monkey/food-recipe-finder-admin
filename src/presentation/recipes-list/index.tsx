@@ -1,5 +1,5 @@
 import './styles.scss';
-import React from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Link } from "react-router-dom";
 import { useSetRecoilState, useRecoilStateLoadable } from 'recoil';
 
@@ -20,38 +20,49 @@ import {
   TablePagination
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { appMessageState } from '../../state'
-import { recipeListAtom } from '../../state/recipes'
-import { RecipeService } from '../../services';
-import { PaginationActions }  from '../../components';
+//import { appMessageState } from '../../state'
+//import { recipeListAtom } from '../../state/recipes'
+import RecipeAdapter from '../../domain/adapter/recipe-adapter';
+import RecipeClient from '../../api/recipe-client';
+import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
+import PaginationActions from '../components/pagination-actions';
 
 
 const RecipesList = () => {
 
-  const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
-  const setAppMessage = useSetRecoilState(appMessageState);
-  const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
+  const recipeAdapter = useMemo(() => {
+    return new RecipeAdapter(new RecipeClient());
+  }, [])
+
+  const { mutateAsync: removeRecipeAsync} = useRemoveRecipe(recipeAdapter)
+
+  const [page, setPage] = useState<number>(0);
+  const [rowsPerPage, setRowsPerPage] = useState<number>(5);
+  // const setAppMessage = useSetRecoilState(appMessageState);
+  //const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
   
-  const removeRecipe = id => {
-    RecipeService.Remove(id).then((response) => {
-      const newRecipeResults = [...recipeList.contents];
-      const recipeIndex = newRecipeResults.findIndex((recipe) => recipe.recipe_id === id);
-      newRecipeResults.splice(recipeIndex, 1);
+
+  const removeRecipe = useCallback((id: number) => {
+    removeRecipeAsync(id).then((response) => {
+      // const newRecipeResults = [...recipeList.contents];
+      // const recipeIndex = newRecipeResults.findIndex((recipe) => recipe.recipe_id === id);
+      // newRecipeResults.splice(recipeIndex, 1);
       
-      setRecipeList(() => [...newRecipeResults]);
-      setAppMessage((oldMessage) => "Recipe Removed");
-    });
-  }
+      // setRecipeList(() => [...newRecipeResults]);
+      //setAppMessage((oldMessage) => "Recipe Removed");
+    })
+  }, [])
 
-  const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.contents.length) : 0;
+  // const emptyRows =
+  //   page > 0 ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.contents.length) : 0;
 
-  const handleChangePage = (event, newPage) => {
+  const emptyRows = 0;
+
+  const handleChangePage = (event: React.MouseEvent<HTMLButtonElement>, newPage: number) => {
     setPage(newPage);
   };
 
-  const handleChangeRowsPerPage = (event) => {
+  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLButtonElement>) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };
@@ -61,16 +72,16 @@ const RecipesList = () => {
         <Box>
           <Button href="/recipes/add" variant="text">ADD RECIPE</Button>
         </Box>
-
+{/* 
         {recipeList.state === "hasError" && 
           <div>There is some problem!</div>
         }
 
         {recipeList.state === "loading" &&
           <div>Loading...</div>
-        }
+        } */}
 
-        {recipeList.state === "hasValue" &&
+        {/* {recipeList.state === "hasValue" &&
           <TableContainer component={Paper}>
               <Table aria-label="simple table">
                 <TableHead>
@@ -140,7 +151,7 @@ const RecipesList = () => {
                 </TableFooter>
               </Table>
             </TableContainer>
-        }  
+        }   */}
       </Container>
     );
 }

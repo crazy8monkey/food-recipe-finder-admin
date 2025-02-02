@@ -1,7 +1,13 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-const CustomTabPanel = (props) => {
+interface CustomTabPanelProperties {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
+
+const CustomTabPanel = (props: CustomTabPanelProperties) => {
     const { children, value, index, ...other } = props;
   
     return (

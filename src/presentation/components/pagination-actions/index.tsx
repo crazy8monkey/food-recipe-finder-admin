@@ -6,23 +6,34 @@ import LastPageIcon from '@mui/icons-material/LastPage';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 
-const PaginationActions = (props) => {
+interface PaginationActionsProperties {
+  count: number;
+  page: number;
+  rowsPerPage: number;
+  onPageChange: (
+    event: React.MouseEvent<HTMLButtonElement>,
+    newPage: number,
+  ) => void;
+}
+
+
+const PaginationActions = (props: PaginationActionsProperties) => {
     const theme = useTheme();
     const { count, page, rowsPerPage, onPageChange } = props;
   
-    const handleFirstPageButtonClick = (event) => {
+    const handleFirstPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       onPageChange(event, 0);
     };
   
-    const handleBackButtonClick = (event) => {
+    const handleBackButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       onPageChange(event, page - 1);
     };
   
-    const handleNextButtonClick = (event) => {
+    const handleNextButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       onPageChange(event, page + 1);
     };
   
-    const handleLastPageButtonClick = (event) => {
+    const handleLastPageButtonClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       onPageChange(event, Math.max(0, Math.ceil(count / rowsPerPage) - 1));
     };
   
