@@ -11,10 +11,6 @@ import {
     associatedRecipesAtom
 } from './recipes.js'
 
-import {
-    searchListAtom,
-    searchKeywordsListAtom
-} from './searches.js'
 
 import {
     settingNutritionListAtom
@@ -39,8 +35,6 @@ export {
     categoryIngredientsListAtom,
     categoryTasteListAtom,
     ingredientProducListAtom,
-    searchListAtom,
-    searchKeywordsListAtom,
     settingNutritionListAtom,
     contactListAtom,
     bloggerListAdam

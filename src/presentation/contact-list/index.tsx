@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
 import {
     Container,
     Typography,
@@ -13,78 +12,38 @@ import {
     TableRow,
     TableFooter,
     TablePagination,
-    TextField,
-    Button,
     IconButton,
     Paper
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-//import { CategoriesService } from '../../services';
-// import { 
-//     appMessageState, 
-//     categoriesListAtom ,
-//     contactListAtom
-// } from '../../state'
-//import { PaginationActions } from '../../components';
+import ContactAdapter from '../../domain/adapter/contact-adapter';
+import ContactClient from '../../api/contact-client';
+import { useGetContactList } from '../../domain/use-case/use-get-contact-list';
+import { Contact } from '../../domain/model/contact';
+import PaginationActions from '../components/pagination-actions';
 
 const ContactList = () => {
 
-    //const submissionsAtom = useRecoilValueLoadable(contactListAtom);
-    const [submissionContactList, setSubmissionContactList] = React.useState([]);
-    const [page, setPage] = React.useState(0);
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const contactAdapter = useMemo(() => {
+        return new ContactAdapter(new ContactClient());
+    }, [])
 
-    // const setAppMessage = useSetRecoilState(appMessageState);
+    const [page, setPage] = useState<number>(0);
+    const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 
-    // useEffect(() => {
-    //     if(submissionsAtom.state === "hasValue") {
-    //         setSubmissionContactList(submissionsAtom.contents)
-    //     }
-    // }, [submissionsAtom.state, submissionsAtom.contents])
+    const contactList = useGetContactList(contactAdapter)
 
-    // const emptyRows =
-    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - submissionContactList.length) : 0;
+    const emptyRows =
+        page > 0 && contactList.data ? Math.max(0, (1 + page) * rowsPerPage - contactList.data.length) : 0;
 
-    // const handleChangePage = (event, newPage) => {
-    //     setPage(newPage);
-    // };
+    const handleChangePage = (event: unknown, newPage: number) => {
+        setPage(newPage);
+    };
 
-    // const handleChangeRowsPerPage = (event) => {
-    //     setRowsPerPage(parseInt(event.target.value, 10));
-    //     setPage(0);
-    // };
-
-    // const saveCategory = () => {
-    //     const currentCategories = [...categoriesList];
-    //     const categoryPersist = { name: newCategory, analyze_category: 0 }
-    //     CategoriesService.Add(categoryPersist).then((response) => {
-            
-    //         currentCategories.push({
-    //             id: response.id,
-    //             name: newCategory,
-    //             analyze_category: false
-    //         });
-
-    //         setNewCategory("");
-    //         setCategoriesList(() => [...currentCategories]);
-    //         setAppMessage((oldMessage) => "Category Added");
-    //     })
-    // }
-
-    // const removeCategory = (categoryId) => {
-    //     const currentCategories = [...categoriesList];
-    //     const categoryIndex = currentCategories.findIndex(category => category.category_id === categoryId);
-    //     if(typeof categoryId !== 'string') {
-    //         CategoriesService.Remove(categoryId).then((response) => {
-    //             currentCategories.splice(categoryIndex, 1);
-    //             setCategoriesList(() => [...currentCategories]);
-    //             setAppMessage((oldMessage) => "Category Removed");
-    //         })
-    //     } else {
-    //         currentCategories.splice(categoryIndex, 1);
-    //         setCategoriesList(() => [...currentCategories]);
-    //     }
-    // }
+    const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    };
 
     return (
         <Container>
@@ -92,65 +51,74 @@ const ContactList = () => {
                 <Typography variant='h2'>Contact Inquries</Typography>
             </Box>
 
+            {contactList.isError && 
+                <div>There is some problem!</div>
+            }
 
-            <TableContainer component={Paper}>
-                <Table aria-label="simple table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell align="left">Name</TableCell>
-                            <TableCell align="left">Date Submitted</TableCell>
-                            <TableCell align="right"></TableCell>
-                        </TableRow>
-                    </TableHead>
-                    {/* <TableBody>
-                        {(rowsPerPage > 0
-                            ? submissionContactList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : submissionContactList
-                        ).map((contact) => 
-                            <TableRow key={contact.id}>
-                                <TableCell align="left">
-                                    <Link to={`/contacts/${contact.id}`}>
-                                        {contact.first_name} {contact.last_name}  
-                                    </Link>
-                                </TableCell>
-                                <TableCell align="left">
-                                    {contact.date_submission}
-                                </TableCell>
-                                <TableCell align="right">
-                                    <IconButton edge="end" aria-label="delete">
-                                        <DeleteIcon />
-                                    </IconButton>
-                                </TableCell>
+            {contactList.isLoading  &&
+                <div>Loading...</div>
+            }
+
+            {contactList.data &&
+                <TableContainer component={Paper}>
+                    <Table aria-label="simple table">
+                        <TableHead>
+                            <TableRow>
+                                <TableCell align="left">Name</TableCell>
+                                <TableCell align="left">Date Submitted</TableCell>
+                                <TableCell align="right"></TableCell>
                             </TableRow>
-                        )}   
-                        {emptyRows > 0 && (
-                            <TableRow style={{ height: 53 * emptyRows }}>
-                                <TableCell colSpan={6} />
+                        </TableHead>
+                        <TableBody>
+                            {(rowsPerPage > 0
+                                ? contactList.data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                                : contactList.data
+                            ).map((contact: Contact) => 
+                                <TableRow key={contact.id}>
+                                    <TableCell align="left">
+                                        <Link to={`/contacts/${contact.id}`}>
+                                            {contact.first_name} {contact.last_name}  
+                                        </Link>
+                                    </TableCell>
+                                    <TableCell align="left">
+                                        {contact.date_submission}
+                                    </TableCell>
+                                    <TableCell align="right">
+                                        <IconButton edge="end" aria-label="delete">
+                                            <DeleteIcon />
+                                        </IconButton>
+                                    </TableCell>
+                                </TableRow>
+                            )}   
+                            {emptyRows > 0 && (
+                                <TableRow style={{ height: 53 * emptyRows }}>
+                                    <TableCell colSpan={6} />
+                                </TableRow>
+                            )}
+                        </TableBody>
+                        <TableFooter>
+                            <TableRow>
+                                <TablePagination
+                                    rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                                    colSpan={3}
+                                    count={contactList.data.length}
+                                    rowsPerPage={rowsPerPage}
+                                    page={page}
+                                    SelectProps={{
+                                        inputProps: {
+                                            'aria-label': 'rows per page',
+                                        },
+                                        native: true,
+                                    }}
+                                    onPageChange={handleChangePage}
+                                    onRowsPerPageChange={handleChangeRowsPerPage}
+                                    ActionsComponent={PaginationActions}
+                                />
                             </TableRow>
-                        )}
-                    </TableBody>
-                    <TableFooter>
-                        <TableRow>
-                            <TablePagination
-                                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                                colSpan={3}
-                                count={submissionContactList.length}
-                                rowsPerPage={rowsPerPage}
-                                page={page}
-                                SelectProps={{
-                                    inputProps: {
-                                        'aria-label': 'rows per page',
-                                    },
-                                    native: true,
-                                }}
-                                onPageChange={handleChangePage}
-                                onRowsPerPageChange={handleChangeRowsPerPage}
-                                ActionsComponent={PaginationActions}
-                            />
-                        </TableRow>
-                    </TableFooter> */}
-                </Table>
-            </TableContainer>
+                        </TableFooter>
+                    </Table>
+                </TableContainer>
+            }
         </Container>
     )
 }
