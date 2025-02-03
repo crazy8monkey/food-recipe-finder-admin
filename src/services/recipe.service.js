@@ -1,35 +1,10 @@
 import api from './api.service';
 const apiUrl = "/recipes";
 
-export const recipeList = () => {
-  return api.get(`${apiUrl}`).then((resp) => resp.data);
-}
-
-export const addNewRecipe = (data) => {
-  return api.post(apiUrl, data).then((resp) => resp.data);
-}
-
-export const retrieveRecipe = (id) => {
-  return api.get(`${apiUrl}/${id}`).then((resp) => resp.data);
-}
-
-export const grabAssociatedRecipes = (id) => {
-  return api.get(`${apiUrl}/${id}/associated`).then((resp) => resp.data);
-}
-
-export const saveAssociatedRecipes = (id, data) => {
-  return api.post(`${apiUrl}/${id}/associated`, data).then((resp) => resp.data)
-}
 
 class RecipeService {
-  Get(id) {
-    
-  }
   Update(id, data) {
     return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
-  }
-  Remove(id) {
-    return api.delete(`${apiUrl}/${id}`)
   }
   IngredientsList(id) {
     return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data);

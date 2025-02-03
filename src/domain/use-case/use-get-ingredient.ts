@@ -1,13 +1,13 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { IIngredientRepository } from '../repository/ingredient-repository';
-import { Ingredient } from '../model/ingredient';
+import { Nutrition } from '../model/nutrition';
 
-export const useGetIngredient = (
+export const useGetNutrition = (
     repository: IIngredientRepository,
     id?: string
-): UseQueryResult<Ingredient | undefined> => {
+): UseQueryResult<Nutrition | undefined> => {
     return useQuery({
-        queryKey:['ingredient', id],
+        queryKey:['nutrition', id],
         queryFn:() => {
             if(id) {
                 return repository.getItem(Number(id));

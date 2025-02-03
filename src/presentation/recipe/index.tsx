@@ -18,7 +18,8 @@ import {
 
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
-import { useGetRecipe } from '../../domain/use-case/use-get-recipe';
+import { useGetRecipeInfo } from '../../domain/use-case/use-get-recipe';
+import { RecipeDetail } from '../../domain/model/recipe';
 // import { 
 //   appMessageState,
 //   viewRecipeAtom,
@@ -41,7 +42,7 @@ const Recipe = () => {
         return new RecipeAdapter(new RecipeClient());
     }, [])
 
-    const singleRecipe = useGetRecipe(recipeAdapter, params.id)
+    const singleRecipe: RecipeDetail = useGetRecipeInfo(recipeAdapter, params.id)
 
     const [tabIndex, setTabIndex] = useState<number>(0);
     const [recipe, setRecipe] = React.useState({
@@ -112,7 +113,7 @@ const Recipe = () => {
                 label="Recipe Name" 
                 name='name'
                 fullWidth
-                value={singleRecipe.data.name}
+                //value={singleRecipe.data.name}
                 //onChange={(evt) => handleRecipeChange(evt.target.value, 'name')}
                 variant='outlined' />
             </Box>

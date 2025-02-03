@@ -17,4 +17,8 @@ export default class RecipeClient extends BaseAPIClient<any> {
     async remove(id: number): Promise<void> {
         return await this.delete(`/${id}`);
     }
+
+    async getIngredientsList(id: number): Promise<any[]> {
+        return this.get<any[]>(`/${id}/ingredients`).then((response) => response.data);
+    }
 }

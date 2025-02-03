@@ -1,17 +1,17 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
 import { IIngredientRepository } from '../repository/ingredient-repository';
-import { Ingredient } from '../model/ingredient';
+import { Nutrition } from '../model/nutrition';
 
-export const useSaveIngredient = (
+export const useSaveNutrition = (
     repository: IIngredientRepository
-): UseMutationResult<Ingredient, Error, { id:number, data: Ingredient }, unknown> => {
+): UseMutationResult<Nutrition, Error, { id:number, data: Nutrition }, unknown> => {
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn:({ 
             id, data 
         }: { 
-            id:number, data: Ingredient 
-        }): Promise<Ingredient> => repository.updateItem(id, data),
+            id:number, data: Nutrition 
+        }): Promise<Nutrition> => repository.updateItem(id, data),
         onSuccess: (id, data) => {
             queryClient.setQueryData(['ingredient', id], data)
         },

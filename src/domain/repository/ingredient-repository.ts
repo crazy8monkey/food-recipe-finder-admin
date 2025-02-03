@@ -1,8 +1,8 @@
-import { Ingredient } from "../model/ingredient";
+import { Nutrition } from "../model/nutrition";
 
 export interface IIngredientRepository {
-    getList(): Promise<Ingredient[]>;
-    getItem(id: number): Promise<Ingredient>;
-    updateItem(id: number, data: Ingredient): Promise<Ingredient>;
+    getList(): Promise<Nutrition[]>;
+    getItem(id: number): Promise<Nutrition>;
+    updateItem(id: number, data: Nutrition): Promise<Nutrition>;
     remove(id: number): Promise<void>
 }

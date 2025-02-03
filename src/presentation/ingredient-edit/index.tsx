@@ -12,9 +12,9 @@ import {
 } from '@mui/material'
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
-import { useGetIngredient } from '../../domain/use-case/use-get-ingredient';
+import { useGetNutrition } from '../../domain/use-case/use-get-ingredient';
 import CustomTabPanel from '../components/tab-panel';
-import { useSaveIngredient } from '../../domain/use-case/use-save-ingredient';
+import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
 import { appMessageState } from '../../state/app';
 
 const IngredientEdit = () => {
@@ -25,8 +25,8 @@ const IngredientEdit = () => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const ingredient = useGetIngredient(ingredientAdapter, params.id)
-    const { mutateAsync: updateIngredientInfo } = useSaveIngredient(ingredientAdapter)
+    const ingredient = useGetNutrition(ingredientAdapter, params.id)
+    const { mutateAsync: updateIngredientInfo } = useSaveNutrition(ingredientAdapter)
 
     const setAppMessage = useSetRecoilState(appMessageState);
     const [tabIndex, setTabIndex] = useState(0);

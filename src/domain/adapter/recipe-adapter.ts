@@ -20,4 +20,8 @@ export default class RecipeAdapter implements IRecipeRepository {
     async remove(id: number): Promise<void> {
         return await this.api.remove(id);
     }    
+
+    async getIngredientsList(id: number): Promise<any[]> {
+        return await this.api.getIngredientsList(id);
+    }
 }

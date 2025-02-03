@@ -6,7 +6,6 @@ import {
     Typography,
     Box,
     TextField,
-    Button,
     Paper,
     Table,
     TableBody,
@@ -21,11 +20,11 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
-import { useGetIngredients } from '../../domain/use-case/use-get-ingredients';
+import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 import { appMessageState } from '../../state/app';
-import { useRemoveIngedient } from '../../domain/use-case/use-remove-ingredient';
+import { useRemoveNutrition } from '../../domain/use-case/use-remove-nutrition';
 import PaginationActions from '../components/pagination-actions';
-import { Ingredient } from '../../domain/model/ingredient';
+import { Nutrition } from '../../domain/model/nutrition';
 
 const IngredientList = () => {
 
@@ -33,8 +32,8 @@ const IngredientList = () => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const nutritionList = useGetIngredients(ingredientAdapter)
-    const { mutateAsync: removeIngredientAsync } = useRemoveIngedient(ingredientAdapter)
+    const nutritionList = useGetNutritionList(ingredientAdapter)
+    const { mutateAsync: removeIngredientAsync } = useRemoveNutrition(ingredientAdapter)
 
     const [newNutrition, setNewNutrition] = useState("");
     const [page, setPage] = useState<number>(0);
@@ -116,7 +115,7 @@ const IngredientList = () => {
                             {(rowsPerPage > 0
                                 ? nutritionList.data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 : nutritionList.data
-                            ).map((ingredient: Ingredient) => 
+                            ).map((ingredient: Nutrition) => 
                                 <TableRow key={ingredient.id}>
                                     <TableCell align="left">
                                         <Link to={`/ingredients/${ingredient.id}`}>
