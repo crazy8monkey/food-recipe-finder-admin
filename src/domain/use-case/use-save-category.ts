@@ -14,16 +14,6 @@ export const useSaveCategory = (
         }): Promise<Category> => repository.updateCategory(id, data),
         onSuccess: (id, data) => {
             queryClient.setQueryData(['category', id], data)
-            // queryClient.setQueryData(['category-list'], (oldData: Category[]) => {
-            //     const index = oldData.findIndex((item: Category) => {
-            //      if(item.id) {
-            //         return item?.id == id
-            //      }   
-            //     });
-            //     oldData.splice(4, index, data);
-                
-            //     return oldData;
-            // });
         },
     });
 }

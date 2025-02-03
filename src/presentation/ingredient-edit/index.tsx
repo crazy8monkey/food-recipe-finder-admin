@@ -1,43 +1,36 @@
 import './styles.scss';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link, useParams } from "react-router-dom";
-import { useRecoilValueLoadable, useSetRecoilState } from 'recoil';
+import { useSetRecoilState } from 'recoil';
 import {
     Container,
     TextField,
     Box,
     Tabs,
     Tab,
-    FormControl,
-    OutlinedInput,
-    InputLabel,
-    InputAdornment,
     Button
 } from '@mui/material'
-// import { viewNutritionAtom } from '../../state/ingredients'
-// import { IngredientService } from '../../services';
-// import { appMessageState } from '../../state'
-// import { CustomTabPanel } from '../../components';
-// import Products from './products'
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
+import { useGetIngredient } from '../../domain/use-case/use-get-ingredient';
+import CustomTabPanel from '../components/tab-panel';
+import { useSaveIngredient } from '../../domain/use-case/use-save-ingredient';
+import { appMessageState } from '../../state/app';
 
 const IngredientEdit = () => {
     
     const params = useParams()
-    // const ingredientInfoAtom = useRecoilValueLoadable(viewNutritionAtom(params.id));
-    // const setAppMessage = useSetRecoilState(appMessageState);
-    const [tabIndex, setTabIndex] = useState(0);
-    const [ingredient, setIngredient] = useState({name: ''});
-    
-    // useEffect(() => {
-    //     if(ingredientInfoAtom.state === "hasValue") {
-    //         setIngredient({ name: ingredientInfoAtom.contents.name })
-    //         if(ingredientInfoAtom.contents.nutrition !== "") {
-    //             const parsedNutritionInfo = JSON.parse(ingredientInfoAtom.contents.nutrition)
-    //             setNutritionFacts(parsedNutritionInfo);
-    //         }
-    //     }
-    // }, [ingredientInfoAtom.state, ingredientInfoAtom.contents]);
 
+    const ingredientAdapter = useMemo(() => {
+        return new IngredientAdapter(new IngredientClient());
+    }, [])
+
+    const ingredient = useGetIngredient(ingredientAdapter, params.id)
+    const { mutateAsync: updateIngredientInfo } = useSaveIngredient(ingredientAdapter)
+
+    const setAppMessage = useSetRecoilState(appMessageState);
+    const [tabIndex, setTabIndex] = useState(0);
+    const [name, setName] = useState<string>('');
     const [nutritionFacts, setNutritionFacts] = useState([
         { name:"Calories", value:"0", type:""},
         { name:"Total Fat", value:"0", type:"g" },
@@ -50,7 +43,16 @@ const IngredientEdit = () => {
         { name:"Sugars", value:"0", type:"g"},
         { name:"Protien", value:"0", type:"g"}
     ]);
-
+    
+    useEffect(() => {
+        if(ingredient.data) {
+            setName(ingredient.data.name);
+            if(ingredient.data.nutrition) {
+                const parsedNutritionInfo = JSON.parse(ingredient.data.nutrition)
+                setNutritionFacts(parsedNutritionInfo);
+            }
+        }
+    }, [ingredient.data]);
 
  
     // const updateNutrition = (evt) => {
@@ -61,16 +63,18 @@ const IngredientEdit = () => {
     //     setNutritionFacts(currentFacts);
     // }
 
-    // const saveNutritionInfo = () => {
-    //     const updateIngredientInfo = {
-    //         name: ingredient.name,
-    //         nutrition: JSON.stringify(nutritionFacts)
-    //     }
-
-    //     IngredientService.Update(params.id, updateIngredientInfo).then((response) => {
-    //         setAppMessage((oldMessage) => "Nutrition Info Updated");
-    //     });
-    // }
+    const saveNutritionInfo = useCallback(async() => {
+        if(params.id && ingredient.data && ingredient.data.nutrition) {
+            await updateIngredientInfo({
+                id: Number(params.id),
+                data: {
+                    name,
+                    nutrition: ingredient.data.nutrition
+                }
+            })
+            setAppMessage(() => "Nutrition Info Updated");
+        }
+    }, [params.id, name, ingredient.data, setAppMessage]);
 
     // const handleIngredientChange = (value, type) => {
     //     const currentIngredient = {...ingredient};
@@ -78,9 +82,9 @@ const IngredientEdit = () => {
     //     setIngredient(currentIngredient)
     // }
 
-    // const handleTabChange = (event, newValue) => {
-    //     setTabIndex(newValue);
-    // };
+    const handleTabChange = (event: unknown, newValue: number) => {
+        setTabIndex(newValue);
+    };
 
     return (
         <Container>
@@ -88,24 +92,26 @@ const IngredientEdit = () => {
                 <Link to='/ingredients'>Nutrition</Link> &gt; Viewing Nutrition
             </Box>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                {/* <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
                     <Tab label="Detail"/>
                     <Tab label="Products"/>
                     <Tab label="Data"/>
-                </Tabs> */}
+                </Tabs>
             </Box>
-            {/* <CustomTabPanel value={tabIndex} index={0}>
+            <CustomTabPanel value={tabIndex} index={0}>
                 <Box style={{margin: '15px 0px'}}>
                     <TextField 
                         label="Ingredient" 
                         name="name"
-                        value={ingredient.name}
-                        onChange={(evt) => handleIngredientChange(evt.target.value, 'name')}
+                        value={name}
+                        onChange={(evt) => setName(evt.target.value)}
                         fullWidth
                         variant='outlined' 
                     />
                 </Box>
             </CustomTabPanel>
+            <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
+            {/* 
             <CustomTabPanel value={tabIndex} index={1}>
                 <Products ingredient_id={params.id} />          
             </CustomTabPanel>      
@@ -126,7 +132,7 @@ const IngredientEdit = () => {
                     </div>
                 )}
             </CustomTabPanel>     
-            <Button onClick={saveNutritionInfo}>SAVE INFO</Button>          */}
+                      */}
         </Container>
     );
 }
