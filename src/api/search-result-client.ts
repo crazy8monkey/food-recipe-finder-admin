@@ -1,3 +1,4 @@
+import { KeyWord } from "../domain/model/key-word";
 import { SearchResult } from "../domain/model/search-result";
 import BaseAPIClient from "./base-client";
 
@@ -12,6 +13,10 @@ export default class SearchResultClient extends BaseAPIClient<any> {
 
     async remove(id: number): Promise<void> {
         return await this.delete(`/${id}`);
+    }
+
+    async getKeyWords(): Promise<KeyWord[]> {
+        return await this.get<KeyWord[]>('/keywords').then((response) => response.data);
     }
     
 }

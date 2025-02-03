@@ -22,6 +22,8 @@ import { useGetSearchResults } from '../../domain/use-case/use-get-search-result
 import CustomTabPanel from '../components/tab-panel';
 import { SearchResult } from '../../domain/model/search-result';
 import { useRemoveSearchResult } from '../../domain/use-case/use-remove-search-result';
+import { useGetKeyWords } from '../../domain/use-case/use-get-key-words';
+import { KeyWord } from '../../domain/model/key-word';
 
 const SearchList = () => {
 
@@ -31,15 +33,15 @@ const SearchList = () => {
 
     const setAppMessage = useSetRecoilState(appMessageState);
     const searchResultList = useGetSearchResults(searchResultAdapter);
+    const keyWordList = useGetKeyWords(searchResultAdapter);
     const { mutateAsync: removeSearchResult } = useRemoveSearchResult(searchResultAdapter)
 
-    // const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
     const [tabIndex, setTabIndex] = React.useState(0);
 
     const removeResult = useCallback(async(resultId: number) => {
         await removeSearchResult(resultId);
         setAppMessage(() => "Search Result Removed");
-    }, [searchResultAdapter])
+    }, [removeSearchResult, setAppMessage])
     
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);
@@ -91,29 +93,34 @@ const SearchList = () => {
                     </TableContainer>
                 }
             </CustomTabPanel>
-                
-                
-
-            {/* 
             <CustomTabPanel value={tabIndex} index={1}>
-                <table>
-                    <tr>
-                        <td>
-                            <strong>Ingredient</strong>
-                        </td>
-                        <td>
-                            <strong>Count</strong>
-                        </td>
-                    </tr>
-                    {keywordList.map((keyword) => (
+                {keyWordList.isError && 
+                    <div>There is some problem!</div>
+                }
+
+                {keyWordList.isLoading  &&
+                    <div>Loading...</div>
+                }
+
+                {keyWordList.data && 
+                    <table>
                         <tr>
-                            <td>{keyword.ingredient}</td>
-                            <td>{keyword.search_count}</td>
+                            <td>
+                                <strong>Ingredient</strong>
+                            </td>
+                            <td>
+                                <strong>Count</strong>
+                            </td>
                         </tr>
-                    ))}
-                </table>
-            </CustomTabPanel> */}
-                
+                        {keyWordList.data.map((keyword: KeyWord) => (
+                            <tr>
+                                <td>{keyword.ingredient}</td>
+                                <td>{keyword.search_count}</td>
+                            </tr>
+                        ))}
+                    </table>
+                }                
+            </CustomTabPanel>
         </Container>    
     )
 }
