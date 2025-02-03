@@ -1,5 +1,4 @@
 import BaseAPIClient from "./base-client";
-import { Recipe } from "../domain/model/recipe";
 
 export default class ContactClient extends BaseAPIClient<any> {
     constructor() {
