@@ -1,10 +1,10 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { Recipe } from "../model/recipe";
 import { ICategoryRepository } from '../repository/category-repository';
+import { Category } from '../model/category';
 
 export const useGetCategories = (
     repository: ICategoryRepository
-): UseQueryResult<Recipe[]> => {
+): UseQueryResult<Category[]> => {
     return useQuery({
         queryKey:['category-list'],
         queryFn:() => repository.getCategories(),

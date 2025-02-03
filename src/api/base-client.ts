@@ -22,6 +22,10 @@ export default class BaseAPIClient<U> {
         return this.client.post(url, data);
     }
 
+    async put<T>(url: string, data: U): Promise<AxiosResponse<T>> {
+        return this.client.put(url, data);
+    }
+
     async delete(url: string): Promise<void> {
         return this.client.delete(url);
     }
