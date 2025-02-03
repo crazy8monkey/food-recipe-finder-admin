@@ -19,67 +19,62 @@ import {
     IconButton
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { 
-    appMessageState,
-    ingredientListAtom
- } from '../../state'
-import { IngredientService } from '../../services';
-import { PaginationActions } from '../../components';
+
 
 const IngredientList = () => {
 
-    const nutritionListAtom = useRecoilValueLoadable(ingredientListAtom);
+    // const nutritionListAtom = useRecoilValueLoadable(ingredientListAtom);
     const [nutritionList, setNutritionList] = useState([]);
     const [newNutrition, setNewNutrition] = useState("");
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
-    const setAppMessage = useSetRecoilState(appMessageState);
+    // const setAppMessage = useSetRecoilState(appMessageState);
 
-    useEffect(() => {
-        if(nutritionListAtom.state === "hasValue") {
-            setNutritionList(nutritionListAtom.contents)
-        }
-    }, [nutritionListAtom.state, nutritionListAtom.contents])
+    // useEffect(() => {
+    //     if(nutritionListAtom.state === "hasValue") {
+    //         setNutritionList(nutritionListAtom.contents)
+    //     }
+    // }, [nutritionListAtom.state, nutritionListAtom.contents])
 
-    const emptyRows =
-        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.length) : 0;
+    // const emptyRows =
+    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.length) : 0;
 
-    const handleChangePage = (event, newPage) => {
-        setPage(newPage);
-    };
+    // const handleChangePage = (event, newPage) => {
+    //     setPage(newPage);
+    // };
 
-    const handleChangeRowsPerPage = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
-        setPage(0);
-    };
+    // const handleChangeRowsPerPage = (event) => {
+    //     setRowsPerPage(parseInt(event.target.value, 10));
+    //     setPage(0);
+    // };
 
-    const saveIntrution = () => {
-        const currentIngredients = [...nutritionList];
-        const nutritionPersist = { 
-            name: newNutrition, 
-            nutrition: ''
-        }
-        IngredientService.Add(nutritionPersist).then((response) => {
-            currentIngredients.push({
-                id: response.id,
-                ...nutritionPersist
-            });
+    // const saveIntrution = () => {
+    //     const currentIngredients = [...nutritionList];
+    //     const nutritionPersist = { 
+    //         name: newNutrition, 
+    //         nutrition: ''
+    //     }
+    //     IngredientService.Add(nutritionPersist).then((response) => {
+    //         currentIngredients.push({
+    //             id: response.id,
+    //             ...nutritionPersist
+    //         });
 
-            setNewNutrition("");
-            setNutritionList(() => [...currentIngredients]);
-            setAppMessage((oldMessage) => "Ingredient Added");
-        })
-    }
+    //         setNewNutrition("");
+    //         setNutritionList(() => [...currentIngredients]);
+    //         setAppMessage((oldMessage) => "Ingredient Added");
+    //     })
+    // }
 
-    const removeNutrition = (nutrition_id) => {
-        const currentIngredients = [...nutritionList];
-        IngredientService.Remove(nutrition_id).then((response) => {
-            const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
-            currentIngredients.splice(ingredientIndex, 1);
-            setNutritionList(() => [...currentIngredients]);
-            setAppMessage((oldMessage) => "Ingredient Removed");
-        })
-    }
+    // const removeNutrition = (nutrition_id) => {
+    //     const currentIngredients = [...nutritionList];
+    //     IngredientService.Remove(nutrition_id).then((response) => {
+    //         const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
+    //         currentIngredients.splice(ingredientIndex, 1);
+    //         setNutritionList(() => [...currentIngredients]);
+    //         setAppMessage((oldMessage) => "Ingredient Removed");
+    //     })
+    // }
 
     return (
         <Container>
@@ -95,7 +90,7 @@ const IngredientList = () => {
                     value={newNutrition}
                     onChange={(evt) => setNewNutrition(evt.target.value)}
                 />
-                <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
+             {/* <Button variant="text" onClick={() => saveIntrution()}>Save</Button> */}
             </Box>
             <TableContainer component={Paper}>
                 <Table style={{ width: '100%' }} aria-label="simple table">
@@ -106,7 +101,7 @@ const IngredientList = () => {
                             <TableCell align="right"></TableCell>
                         </TableRow>
                     </TableHead>
-                    <TableBody>
+                    {/* <TableBody>
                         {(rowsPerPage > 0
                             ? nutritionList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                             : nutritionList
@@ -132,8 +127,8 @@ const IngredientList = () => {
                                 <TableCell colSpan={6} />
                             </TableRow>
                         )}
-                    </TableBody>
-                    <TableFooter>
+                    </TableBody> */}
+                    {/* <TableFooter>
                         <TableRow>
                             <TablePagination
                                 rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
@@ -152,7 +147,7 @@ const IngredientList = () => {
                                 ActionsComponent={PaginationActions}
                             />
                         </TableRow>
-                    </TableFooter>
+                    </TableFooter> */}
                 </Table>
             </TableContainer>
         </Container>

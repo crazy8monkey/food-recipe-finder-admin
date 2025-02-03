@@ -2,14 +2,6 @@ import './App.css';
 import { Route, Routes } from 'react-router-dom';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { Snackbar } from '@mui/material';
-import { 
-  SearchList,
-  CategoriesList,
-  CategoriesEdit,
-  IngredientList,
-  IngredientEdit,
-  ContactList,
-} from './routes'
 
 //import { appMessageState } from './state'
 import Login from './presentation/login';
@@ -17,6 +9,12 @@ import GuardedRoutes from './presentation/components/guarded-route';
 import RecipesList from './presentation/recipes-list';
 import Header from './presentation/components/header';
 import Recipe from './presentation/recipe';
+import CategoriesList from './presentation/categories-list';
+import CategoriesEdit from './presentation/categories-edit';
+import IngredientList from './presentation/ingredient-list';
+import IngredientEdit from './presentation/ingredient-edit';
+import SearchList from './presentation/search-list';
+import ContactList from './presentation/contact-list';
 
 const drawerWidth = 240;
 
@@ -38,15 +36,21 @@ function App() {
           <Route path="/recipes" element={<RecipesList />} />
           <Route path="/recipes/add" element={<Recipe />} />
           <Route path="/recipes/edit/:id" element={<Recipe />} />
+          <Route path="/categories" element={<CategoriesList />} />
+          <Route path="/categories/:category_id" element={<CategoriesEdit />} />
+          <Route path="/ingredients" element={<IngredientList />} />
+          <Route path="/ingredients/:id" element={<IngredientEdit />} />    
+          <Route path="/search-results" element={<SearchList />} />
+          <Route path="/contacts" element={<ContactList />} />
           {/* <Route element={ <GuardedRoutes /> }>
             
             
-            <Route path="/search-results" element={<SearchList />} />
-            <Route path="/categories" element={<CategoriesList />} />
-            <Route path="/contacts" element={<ContactList />} />
-            <Route path="/categories/:category_id" element={<CategoriesEdit />} />
-            <Route path="/ingredients" element={<IngredientList />} />
-            <Route path="/ingredients/:id" element={<IngredientEdit />} />    
+            
+            
+            
+            
+            
+            
           </Route>         */}
         </Routes>
       {/* <Snackbar

@@ -19,40 +19,40 @@ import {
     Paper
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { CategoriesService } from '../../services';
-import { 
-    appMessageState, 
-    categoriesListAtom ,
-    contactListAtom
-} from '../../state'
-import { PaginationActions } from '../../components';
+//import { CategoriesService } from '../../services';
+// import { 
+//     appMessageState, 
+//     categoriesListAtom ,
+//     contactListAtom
+// } from '../../state'
+//import { PaginationActions } from '../../components';
 
 const ContactList = () => {
 
-    const submissionsAtom = useRecoilValueLoadable(contactListAtom);
+    //const submissionsAtom = useRecoilValueLoadable(contactListAtom);
     const [submissionContactList, setSubmissionContactList] = React.useState([]);
     const [page, setPage] = React.useState(0);
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
     // const setAppMessage = useSetRecoilState(appMessageState);
 
-    useEffect(() => {
-        if(submissionsAtom.state === "hasValue") {
-            setSubmissionContactList(submissionsAtom.contents)
-        }
-    }, [submissionsAtom.state, submissionsAtom.contents])
+    // useEffect(() => {
+    //     if(submissionsAtom.state === "hasValue") {
+    //         setSubmissionContactList(submissionsAtom.contents)
+    //     }
+    // }, [submissionsAtom.state, submissionsAtom.contents])
 
-    const emptyRows =
-        page > 0 ? Math.max(0, (1 + page) * rowsPerPage - submissionContactList.length) : 0;
+    // const emptyRows =
+    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - submissionContactList.length) : 0;
 
-    const handleChangePage = (event, newPage) => {
-        setPage(newPage);
-    };
+    // const handleChangePage = (event, newPage) => {
+    //     setPage(newPage);
+    // };
 
-    const handleChangeRowsPerPage = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
-        setPage(0);
-    };
+    // const handleChangeRowsPerPage = (event) => {
+    //     setRowsPerPage(parseInt(event.target.value, 10));
+    //     setPage(0);
+    // };
 
     // const saveCategory = () => {
     //     const currentCategories = [...categoriesList];
@@ -102,7 +102,7 @@ const ContactList = () => {
                             <TableCell align="right"></TableCell>
                         </TableRow>
                     </TableHead>
-                    <TableBody>
+                    {/* <TableBody>
                         {(rowsPerPage > 0
                             ? submissionContactList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                             : submissionContactList
@@ -148,7 +148,7 @@ const ContactList = () => {
                                 ActionsComponent={PaginationActions}
                             />
                         </TableRow>
-                    </TableFooter>
+                    </TableFooter> */}
                 </Table>
             </TableContainer>
         </Container>

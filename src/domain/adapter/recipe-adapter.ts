@@ -1,4 +1,5 @@
 import RecipeClient from "../../api/recipe-client";
+import { Recipe } from "../../data/model/recipe";
 import { IRecipeRepository } from "../interface/recipe-repository.interface";
 
 export default class RecipeAdapter implements IRecipeRepository {
@@ -6,6 +7,10 @@ export default class RecipeAdapter implements IRecipeRepository {
 
     constructor(api: RecipeClient) {
         this.api = api;
+    }
+
+    async getRecipe(id: number): Promise<Recipe> {
+        return await this.api.getRecipe(id);
     }
     
     async remove(id: number): Promise<void> {

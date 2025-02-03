@@ -15,56 +15,56 @@ import {
     Tab
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { SearchResultsService } from '../../services';
-import { appMessageState } from '../../state'
-import { searchListAtom, searchKeywordsListAtom } from '../../state'
-import { CustomTabPanel }  from '../../components';
+// import { SearchResultsService } from '../../services';
+// import { appMessageState } from '../../state'
+// import { searchListAtom, searchKeywordsListAtom } from '../../state'
+// import { CustomTabPanel }  from '../../components';
 
 const SearchList = () => {
 
-    const setAppMessage = useSetRecoilState(appMessageState);
-    const searchResultsAtom = useRecoilValueLoadable(searchListAtom);
-    const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
+    // const setAppMessage = useSetRecoilState(appMessageState);
+    // const searchResultsAtom = useRecoilValueLoadable(searchListAtom);
+    // const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
     const [tabIndex, setTabIndex] = React.useState(0);
     const [searchList, setSearchList] = React.useState([]);
     const [keywordList, setKeywordList] = React.useState([]);
 
-    useEffect(() => {
-        if(searchResultsAtom.state === "hasValue") {
-            setSearchList(searchResultsAtom.contents)
-        }
-    }, [searchResultsAtom.state, searchResultsAtom.contents])
+    // useEffect(() => {
+    //     if(searchResultsAtom.state === "hasValue") {
+    //         setSearchList(searchResultsAtom.contents)
+    //     }
+    // }, [searchResultsAtom.state, searchResultsAtom.contents])
 
 
-    useEffect(() => {
-        if(searchKeywordsAtom.state === "hasValue") {
-            setKeywordList(searchKeywordsAtom.contents)
-        }
-    }, [searchKeywordsAtom.state, searchKeywordsAtom.contents])
+    // useEffect(() => {
+    //     if(searchKeywordsAtom.state === "hasValue") {
+    //         setKeywordList(searchKeywordsAtom.contents)
+    //     }
+    // }, [searchKeywordsAtom.state, searchKeywordsAtom.contents])
     
-    const removeResult = (id) => {
-        SearchResultsService.Remove(id).then((results) => {
-            const newSearchResults = [...searchList]
-            const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
-            newSearchResults.splice(searchResultIndex, 1);
-            setSearchList(prevSearchResults => ([...newSearchResults]));
-            setAppMessage((oldMessage) => "Search Result Removed");
-        });
-    }
+    // const removeResult = (id) => {
+    //     SearchResultsService.Remove(id).then((results) => {
+    //         const newSearchResults = [...searchList]
+    //         const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
+    //         newSearchResults.splice(searchResultIndex, 1);
+    //         setSearchList(prevSearchResults => ([...newSearchResults]));
+    //         setAppMessage((oldMessage) => "Search Result Removed");
+    //     });
+    // }
 
-    const handleTabChange = (event, newValue) => {
-        setTabIndex(newValue);
-    };
+    // const handleTabChange = (event, newValue) => {
+    //     setTabIndex(newValue);
+    // };
 
     return (
         <Container>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                {/* <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
                     <Tab label="Search Results"/>
                     <Tab label="Keywords"/>
-                </Tabs>
+                </Tabs> */}
             </Box>
-            <CustomTabPanel value={tabIndex} index={0}>
+            {/* <CustomTabPanel value={tabIndex} index={0}>
                 <TableContainer component={Paper}>
                     <Table aria-label="simple table">
                         <TableHead>
@@ -109,7 +109,7 @@ const SearchList = () => {
                         </tr>
                     ))}
                 </table>
-            </CustomTabPanel>
+            </CustomTabPanel> */}
                 
         </Container>    
     )
