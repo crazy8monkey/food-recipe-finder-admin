@@ -16,6 +16,6 @@ export default class RecipeClient extends BaseAPIClient<any> {
     }
     
     async remove(id: number): Promise<void> {
-        return await this.delete('');
+        return await this.delete(`/${id}`);
     }
 }

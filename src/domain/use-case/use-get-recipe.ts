@@ -9,9 +9,7 @@ export const useGetRecipe = (
     return useQuery({
         queryKey:['recipe', id],
         queryFn:() => repository.getRecipe(Number(id)),
-        enabled: !!id,
-        refetchOnWindowFocus: true,
-        refetchInterval: 1000
+        enabled: !!id
     })
 }
 

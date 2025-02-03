@@ -1,0 +1,16 @@
+import BaseAPIClient from "./base-client";
+import { Category } from "../data/model/category";
+
+export default class CategoryClient extends BaseAPIClient<any> {
+    constructor() {
+        super('/categories')
+    }
+    
+    async getCategories(): Promise<Category[]> {
+        return await this.get<Category[]>('').then((response) => response.data);
+    }
+
+    async removeCategory(id: number): Promise<void> {
+        return await this.delete(`/${id}`);
+    }   
+}

@@ -6,7 +6,6 @@ import IngredientService from './ingredient.service';
 import LoginService from './login.service';
 import SearchResultsService from './search-results.service';
 import ContactsService from './contacts.service'
-import BloggerService from './blogger.service'
 
 export { 
     RecipeService, 

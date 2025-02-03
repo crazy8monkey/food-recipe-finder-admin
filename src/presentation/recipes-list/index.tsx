@@ -25,6 +25,8 @@ import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
 import PaginationActions from '../components/pagination-actions';
 import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
 import { Recipe } from '../../data/model/recipe';
+import { useSetRecoilState } from 'recoil';
+import { appMessageState } from '../../state/app';
 
 
 const RecipesList = () => {
@@ -33,26 +35,18 @@ const RecipesList = () => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
 
-  const { mutateAsync: removeRecipeAsync} = useRemoveRecipe(recipeAdapter)
-
-  const recipeList = useGetRecipeList(recipeAdapter);
-
   const [page, setPage] = useState<number>(0);
   const [rowsPerPage, setRowsPerPage] = useState<number>(5);
-  // const setAppMessage = useSetRecoilState(appMessageState);
-  //const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
-  
+  const setAppMessage = useSetRecoilState(appMessageState);
 
-  const removeRecipe = useCallback((id: number) => {
-    removeRecipeAsync(id).then((response) => {
-      // const newRecipeResults = [...recipeList.contents];
-      // const recipeIndex = newRecipeResults.findIndex((recipe) => recipe.recipe_id === id);
-      // newRecipeResults.splice(recipeIndex, 1);
-      
-      // setRecipeList(() => [...newRecipeResults]);
-      //setAppMessage((oldMessage) => "Recipe Removed");
-    })
-  }, [])
+  const recipeList = useGetRecipeList(recipeAdapter);
+  const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter)
+
+  
+  const removeRecipe = useCallback(async(id: number) => {
+    await removeRecipeAsync(id);     
+    setAppMessage(() => "Recipe Removed");
+  }, [recipeAdapter])
 
   const emptyRows =
     page > 0 && recipeList.data ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.data.length) : 0;

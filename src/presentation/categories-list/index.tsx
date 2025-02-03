@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
+import { useSetRecoilState } from 'recoil';
 import {
     Container,
     Typography,
@@ -19,39 +19,39 @@ import {
     Paper
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-//import { CategoriesService } from '../../services';
-// import { 
-//     appMessageState, 
-//     categoriesListAtom 
-// } from '../../state'
+import CategoryClient from '../../api/category-client';
+import CategoryAdapter from '../../domain/adapter/category-adapter';
+import { useGetCategories } from '../../domain/use-case/use-get-categories';
+import { appMessageState } from '../../state/app';
+import { Category } from '../../data/model/category';
+import PaginationActions from '../components/pagination-actions';
+import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
 
 const CategoriesList = () => {
 
-    // const categoriesAtom = useRecoilValueLoadable(categoriesListAtom);
-    const [categoriesList, setCategoriesList] = React.useState([]);
-    const [page, setPage] = React.useState(0);
-    const [newCategory, setNewCategory] = React.useState("");
-    const [rowsPerPage, setRowsPerPage] = React.useState(5);
+    const categoryAdapter = useMemo(() => {
+        return new CategoryAdapter(new CategoryClient());
+    }, [])
 
-    //const setAppMessage = useSetRecoilState(appMessageState);
+    const setAppMessage = useSetRecoilState(appMessageState);
+    const [page, setPage] = useState<number>(0);
+    const [newCategory, setNewCategory] = useState<string>("");
+    const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 
-    // useEffect(() => {
-    //     if(categoriesAtom.state === "hasValue") {
-    //         setCategoriesList(categoriesAtom.contents)
-    //     }
-    // }, [categoriesAtom.state, categoriesAtom.contents])
+    const categoryList = useGetCategories(categoryAdapter)
+    const { mutateAsync: removeCategoryAsync } = useRemoveCategory(categoryAdapter)
 
-    // const emptyRows =
-    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - categoriesList.length) : 0;
+    const emptyRows =
+        page > 0 && categoryList.data ? Math.max(0, (1 + page) * rowsPerPage - categoryList.data.length) : 0;
 
-    // const handleChangePage = (event, newPage) => {
-    //     setPage(newPage);
-    // };
+    const handleChangePage = (event: unknown, newPage: number) => {
+        setPage(newPage);
+    };
 
-    // const handleChangeRowsPerPage = (event) => {
-    //     setRowsPerPage(parseInt(event.target.value, 10));
-    //     setPage(0);
-    // };
+    const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    };
 
     const saveCategory = () => {
         // const currentCategories = [...categoriesList];
@@ -70,20 +70,10 @@ const CategoriesList = () => {
         // })
     }
 
-    const removeCategory = (categoryId: number) => {
-        // const currentCategories = [...categoriesList];
-        // const categoryIndex = currentCategories.findIndex(category => category.category_id === categoryId);
-        // if(typeof categoryId !== 'string') {
-        //     CategoriesService.Remove(categoryId).then((response) => {
-        //         currentCategories.splice(categoryIndex, 1);
-        //         setCategoriesList(() => [...currentCategories]);
-        //         setAppMessage((oldMessage) => "Category Removed");
-        //     })
-        // } else {
-        //     currentCategories.splice(categoryIndex, 1);
-        //     setCategoriesList(() => [...currentCategories]);
-        // }
-    }
+    const removeCategory = useCallback(async(categoryId: number) => {
+        await removeCategoryAsync(categoryId);
+        setAppMessage(() => "Category Removed");
+    }, [])
 
     return (
         <Container>
@@ -103,19 +93,28 @@ const CategoriesList = () => {
                 <Button variant="text" onClick={() => saveCategory()}>Save</Button>
             </Box>
 
-            {/* <TableContainer component={Paper}>
-                <Table aria-label="simple table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell align="left">Category</TableCell>
-                            <TableCell align="right"></TableCell>
-                        </TableRow>
-                    </TableHead>
+            {categoryList.isError && 
+                <div>There is some problem!</div>
+            }
+
+            {categoryList.isLoading  &&
+                <div>Loading...</div>
+            }
+
+            {categoryList.data  &&
+                <TableContainer component={Paper}>
+                    <Table aria-label="simple table">
+                        <TableHead>
+                            <TableRow>
+                                <TableCell align="left">Category</TableCell>
+                                <TableCell align="right"></TableCell>
+                            </TableRow>
+                        </TableHead>
                     <TableBody>
                         {(rowsPerPage > 0
-                            ? categoriesList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : categoriesList
-                        ).map((category) => 
+                            ? categoryList.data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                            : categoryList.data
+                        ).map((category: Category) => 
                             <TableRow key={category.id}>
                                 <TableCell align="left">
                                     <Link to={`/categories/${category.id}`}>
@@ -123,7 +122,7 @@ const CategoriesList = () => {
                                     </Link>
                                 </TableCell>
                                 <TableCell align="right">
-                                    <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.id)}>
+                                    <IconButton edge="end" aria-label="delete" onClick={() => removeCategory(category.id as number)}>
                                         <DeleteIcon />
                                     </IconButton>
                                 </TableCell>
@@ -140,7 +139,7 @@ const CategoriesList = () => {
                             <TablePagination
                                 rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
                                 colSpan={3}
-                                count={categoriesList.length}
+                                count={categoryList.data.length}
                                 rowsPerPage={rowsPerPage}
                                 page={page}
                                 SelectProps={{
@@ -156,7 +155,8 @@ const CategoriesList = () => {
                         </TableRow>
                     </TableFooter>
                 </Table>
-            </TableContainer> */}
+            </TableContainer>
+            }
         </Container>
     )
 }

@@ -17,11 +17,12 @@ import {
 import MenuIcon from '@mui/icons-material/Menu';
 
 import SettingsIcon from '@mui/icons-material/Settings';
+import { MenuItem } from '../../../data/model/menu-item';
 
 const drawerWidth = 240;
 
 const drawerMenu = () => {
-  const links = [
+  const links:MenuItem[] = [
     {
       url: '/recipes',
       name: 'Recipes'
@@ -41,16 +42,12 @@ const drawerMenu = () => {
     {
       url: '/contacts',
       name: 'Contacts'
-    },
-    {
-      url: '/bloggers',
-      name: 'Bloggers'
     }
   ]
   
   return (
     <>
-      {links.map((link) =>
+      {links.map((link: MenuItem) =>
         <>
           <ListItem disablePadding>
             <ListItemButton href={link.url}>

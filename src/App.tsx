@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router-dom';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { Snackbar } from '@mui/material';
 
-//import { appMessageState } from './state'
 import Login from './presentation/login';
 import GuardedRoutes from './presentation/components/guarded-route';
 import RecipesList from './presentation/recipes-list';
@@ -15,16 +14,16 @@ import IngredientList from './presentation/ingredient-list';
 import IngredientEdit from './presentation/ingredient-edit';
 import SearchList from './presentation/search-list';
 import ContactList from './presentation/contact-list';
-
-const drawerWidth = 240;
+import { appMessageState } from './state/app';
+import { useCallback } from 'react';
 
 function App() {
-  // const currentAppMessage = useRecoilValue(appMessageState);
-  // const setAppMessage = useSetRecoilState(appMessageState)
+  const currentAppMessage = useRecoilValue(appMessageState);
+  const setAppMessage = useSetRecoilState(appMessageState)
 
-  const closeSnackBar = () => {
-    //setAppMessage((oldMessage) => "");
-  }
+  const closeSnackBar = useCallback(() => {
+    setAppMessage(() => "");
+  }, [currentAppMessage])
 
   return (
     <>
@@ -53,7 +52,7 @@ function App() {
             
           </Route>         */}
         </Routes>
-      {/* <Snackbar
+      <Snackbar
         anchorOrigin= {{
           vertical: 'top',
             horizontal: 'center',
@@ -61,7 +60,7 @@ function App() {
           open={currentAppMessage !== ""}
           onClose={closeSnackBar}
           message={currentAppMessage}
-      /> */}
+      />
     </>    
   );
 }
