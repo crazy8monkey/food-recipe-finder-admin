@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
+import { useSetRecoilState } from 'recoil';
 import {
     Container,
     Typography,
@@ -19,34 +19,39 @@ import {
     IconButton
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
+import { useGetIngredients } from '../../domain/use-case/use-get-ingredients';
+import { appMessageState } from '../../state/app';
+import { useRemoveIngedient } from '../../domain/use-case/use-remove-ingredient';
+import PaginationActions from '../components/pagination-actions';
 
 const IngredientList = () => {
 
-    // const nutritionListAtom = useRecoilValueLoadable(ingredientListAtom);
-    const [nutritionList, setNutritionList] = useState([]);
+    const ingredientAdapter = useMemo(() => {
+            return new IngredientAdapter(new IngredientClient());
+    }, [])
+
+    const nutritionList = useGetIngredients(ingredientAdapter)
+    const { mutateAsync: removeIngredientAsync } = useRemoveIngedient(ingredientAdapter)
+
     const [newNutrition, setNewNutrition] = useState("");
-    const [page, setPage] = useState(0);
-    const [rowsPerPage, setRowsPerPage] = useState(5);
-    // const setAppMessage = useSetRecoilState(appMessageState);
+    const [page, setPage] = useState<number>(0);
+    const [rowsPerPage, setRowsPerPage] = useState<number>(5);
+    const setAppMessage = useSetRecoilState(appMessageState);
 
-    // useEffect(() => {
-    //     if(nutritionListAtom.state === "hasValue") {
-    //         setNutritionList(nutritionListAtom.contents)
-    //     }
-    // }, [nutritionListAtom.state, nutritionListAtom.contents])
 
-    // const emptyRows =
-    //     page > 0 ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.length) : 0;
+    const emptyRows =
+        page > 0 && nutritionList.data ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.data.length) : 0;
 
-    // const handleChangePage = (event, newPage) => {
-    //     setPage(newPage);
-    // };
+    const handleChangePage = (event: unknown, newPage: number) => {
+        setPage(newPage);
+    };
 
-    // const handleChangeRowsPerPage = (event) => {
-    //     setRowsPerPage(parseInt(event.target.value, 10));
-    //     setPage(0);
-    // };
+    const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    };
 
     // const saveIntrution = () => {
     //     const currentIngredients = [...nutritionList];
@@ -66,15 +71,10 @@ const IngredientList = () => {
     //     })
     // }
 
-    // const removeNutrition = (nutrition_id) => {
-    //     const currentIngredients = [...nutritionList];
-    //     IngredientService.Remove(nutrition_id).then((response) => {
-    //         const ingredientIndex = currentIngredients.findIndex(nutrition => nutrition.id === nutrition_id);
-    //         currentIngredients.splice(ingredientIndex, 1);
-    //         setNutritionList(() => [...currentIngredients]);
-    //         setAppMessage((oldMessage) => "Ingredient Removed");
-    //     })
-    // }
+    const removeNutrition = useCallback(async(nutritionId: number) => {
+        await removeIngredientAsync(nutritionId);
+        setAppMessage(() => "Ingredient Removed");
+    }, [ingredientAdapter])
 
     return (
         <Container>
@@ -92,64 +92,77 @@ const IngredientList = () => {
                 />
              {/* <Button variant="text" onClick={() => saveIntrution()}>Save</Button> */}
             </Box>
-            <TableContainer component={Paper}>
-                <Table style={{ width: '100%' }} aria-label="simple table">
-                    <TableHead>
-                        <TableRow>
-                            <TableCell align="left">Ingredient</TableCell>
-                            <TableCell>Product Count</TableCell>
-                            <TableCell align="right"></TableCell>
-                        </TableRow>
-                    </TableHead>
-                    {/* <TableBody>
-                        {(rowsPerPage > 0
-                            ? nutritionList.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                            : nutritionList
-                        ).map((ingredient) => 
-                            <TableRow key={ingredient.id}>
-                                <TableCell align="left">
-                                    <Link to={`/ingredients/${ingredient.id}`}>
-                                        {ingredient.name}  
-                                    </Link>
-                                </TableCell>
-                                <TableCell align="left">
-                                    {ingredient.product_count}
-                                </TableCell>
-                                <TableCell align="right">
-                                    <IconButton edge="end" aria-label="delete">
-                                        <DeleteIcon onClick={() => removeNutrition(ingredient.id)} />
-                                    </IconButton>
-                                </TableCell>
+
+            {nutritionList.isError && 
+                <div>There is some problem!</div>
+            }
+
+            {nutritionList.isLoading  &&
+                <div>Loading...</div>
+            }
+
+            {nutritionList.data &&
+                <TableContainer component={Paper}>
+                    <Table style={{ width: '100%' }} aria-label="simple table">
+                        <TableHead>
+                            <TableRow>
+                                <TableCell align="left">Ingredient</TableCell>
+                                <TableCell>Product Count</TableCell>
+                                <TableCell align="right"></TableCell>
                             </TableRow>
-                        )}   
-                        {emptyRows > 0 && (
-                            <TableRow style={{ height: 53 * emptyRows }}>
-                                <TableCell colSpan={6} />
+                        </TableHead>
+                        <TableBody>
+                            {(rowsPerPage > 0
+                                ? nutritionList.data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                                : nutritionList.data
+                            ).map((ingredient) => 
+                                <TableRow key={ingredient.id}>
+                                    <TableCell align="left">
+                                        <Link to={`/ingredients/${ingredient.id}`}>
+                                            {ingredient.name}  
+                                        </Link>
+                                    </TableCell>
+                                    <TableCell align="left">
+                                        {ingredient.product_count}
+                                    </TableCell>
+                                    <TableCell align="right">
+                                        <IconButton edge="end" aria-label="delete">
+                                            <DeleteIcon onClick={() => removeNutrition(ingredient.id as number)} />
+                                        </IconButton>
+                                    </TableCell>
+                                </TableRow>
+                            )}   
+                            {emptyRows > 0 && (
+                                <TableRow style={{ height: 53 * emptyRows }}>
+                                    <TableCell colSpan={6} />
+                                </TableRow>
+                            )}
+                        </TableBody>
+                        <TableFooter>
+                            <TableRow>
+                                <TablePagination
+                                    rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                                    colSpan={3}
+                                    count={nutritionList.data.length}
+                                    rowsPerPage={rowsPerPage}
+                                    page={page}
+                                    SelectProps={{
+                                        inputProps: {
+                                            'aria-label': 'rows per page',
+                                        },
+                                        native: true,
+                                    }}
+                                    onPageChange={handleChangePage}
+                                    onRowsPerPageChange={handleChangeRowsPerPage}
+                                    ActionsComponent={PaginationActions}
+                                />
                             </TableRow>
-                        )}
-                    </TableBody> */}
-                    {/* <TableFooter>
-                        <TableRow>
-                            <TablePagination
-                                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                                colSpan={3}
-                                count={nutritionList.length}
-                                rowsPerPage={rowsPerPage}
-                                page={page}
-                                SelectProps={{
-                                    inputProps: {
-                                        'aria-label': 'rows per page',
-                                    },
-                                    native: true,
-                                }}
-                                onPageChange={handleChangePage}
-                                onRowsPerPageChange={handleChangeRowsPerPage}
-                                ActionsComponent={PaginationActions}
-                            />
-                        </TableRow>
-                    </TableFooter> */}
-                </Table>
-            </TableContainer>
+                        </TableFooter>
+                    </Table>
+                </TableContainer>
+            }
+
+            
         </Container>
     )
 }

@@ -101,7 +101,7 @@ const CategoriesList = () => {
                 <div>Loading...</div>
             }
 
-            {categoryList.data  &&
+            {categoryList.data &&
                 <TableContainer component={Paper}>
                     <Table aria-label="simple table">
                         <TableHead>
