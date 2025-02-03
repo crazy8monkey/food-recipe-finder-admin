@@ -1,5 +1,5 @@
 import IngredientClient from "../../api/ingredient-client";
-import { IIngredientRepository } from "../interface/ingredient-repository.interface";
+import { IIngredientRepository } from "../repository/ingredient-repository";
 
 export default class IngredientAdapter implements IIngredientRepository {
     private api: IngredientClient;

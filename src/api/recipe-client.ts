@@ -1,6 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { Login, TokenResponse } from "../data/model/login";
-import { Recipe } from "../data/model/recipe";
+import { Recipe } from "../domain/model/recipe";
 
 export default class RecipeClient extends BaseAPIClient<any> {
     constructor() {

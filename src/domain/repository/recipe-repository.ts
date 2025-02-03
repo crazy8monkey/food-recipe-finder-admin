@@ -1,4 +1,4 @@
-import { Recipe } from "../../data/model/recipe"
+import { Recipe } from "../model/recipe"
 
 export interface IRecipeRepository {
     getRecipes(): Promise<Recipe[]>;

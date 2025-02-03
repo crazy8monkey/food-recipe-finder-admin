@@ -1,5 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { Category } from "../data/model/category";
+import { Category } from "../domain/model/category";
 
 export default class CategoryClient extends BaseAPIClient<any> {
     constructor() {

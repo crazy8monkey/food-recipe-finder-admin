@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
-import { ICategoryRepository } from '../interface/category-repository.interface';
-import { Category } from '../../data/model/category';
+import { ICategoryRepository } from '../repository/category-repository';
+import { Category } from '../model/category';
 
 export const useRemoveCategory = (
     repository: ICategoryRepository

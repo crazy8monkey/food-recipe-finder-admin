@@ -1,4 +1,3 @@
-import { appMessageState } from './app.js'
 import { 
     ingredientListAtom,
     ingredientProducListAtom
@@ -11,12 +10,6 @@ import {
     recipeDescriptionAtom,
     associatedRecipesAtom
 } from './recipes.js'
-import {
-    categoriesListAtom,
-    viewCategoryAtom,
-    categoryIngredientsListAtom,
-    categoryTasteListAtom
-} from './categories.js'
 
 import {
     searchListAtom,
@@ -34,7 +27,6 @@ import {
 import { bloggerListAdam } from './blogger.js'
 
 export {
-    appMessageState,
     ingredientListAtom,
     viewRecipeAtom,
     recipeCategoriesListAtom,

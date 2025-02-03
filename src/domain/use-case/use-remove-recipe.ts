@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
-import { IRecipeRepository } from "../interface/recipe-repository.interface";
-import { Recipe } from '../../data/model/recipe';
+import { IRecipeRepository } from "../repository/recipe-repository";
+import { Recipe } from '../model/recipe';
 
 export const useRemoveRecipe = (
     repository: IRecipeRepository

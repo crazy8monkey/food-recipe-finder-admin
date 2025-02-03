@@ -1,5 +1,5 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { IIngredientRepository } from '../interface/ingredient-repository.interface';
+import { IIngredientRepository } from '../repository/ingredient-repository';
 
 export const useGetIngredients = (
     repository: IIngredientRepository

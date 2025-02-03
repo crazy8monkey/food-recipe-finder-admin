@@ -1,5 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { Ingredient } from "../data/model/ingredient";
+import { Ingredient } from "../domain/model/ingredient";
 
 export default class IngredientClient extends BaseAPIClient<any> {
     constructor() {

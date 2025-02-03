@@ -23,7 +23,7 @@ import CategoryClient from '../../api/category-client';
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { appMessageState } from '../../state/app';
-import { Category } from '../../data/model/category';
+import { Category } from '../../domain/model/category';
 import PaginationActions from '../components/pagination-actions';
 import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
 

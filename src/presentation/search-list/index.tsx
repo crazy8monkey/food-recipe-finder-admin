@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { useSetRecoilState, useRecoilValueLoadable } from 'recoil';
+import React, { useCallback, useMemo } from 'react';
+import { useSetRecoilState } from 'recoil';
 import {
     Container,
     Table,
@@ -15,83 +15,86 @@ import {
     Tab
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-// import { SearchResultsService } from '../../services';
-// import { appMessageState } from '../../state'
-// import { searchListAtom, searchKeywordsListAtom } from '../../state'
-// import { CustomTabPanel }  from '../../components';
+import { appMessageState } from '../../state/app';
+import SearchResultAdapter from '../../domain/adapter/search-result-adapter';
+import SearchResultClient from '../../api/search-result-client';
+import { useGetSearchResults } from '../../domain/use-case/use-get-search-results';
+import CustomTabPanel from '../components/tab-panel';
+import { SearchResult } from '../../domain/model/search-result';
+import { useRemoveSearchResult } from '../../domain/use-case/use-remove-search-result';
 
 const SearchList = () => {
 
-    // const setAppMessage = useSetRecoilState(appMessageState);
-    // const searchResultsAtom = useRecoilValueLoadable(searchListAtom);
+    const searchResultAdapter = useMemo(() => {
+        return new SearchResultAdapter(new SearchResultClient());
+    }, [])
+
+    const setAppMessage = useSetRecoilState(appMessageState);
+    const searchResultList = useGetSearchResults(searchResultAdapter);
+    const { mutateAsync: removeSearchResult } = useRemoveSearchResult(searchResultAdapter)
+
     // const searchKeywordsAtom = useRecoilValueLoadable(searchKeywordsListAtom);
     const [tabIndex, setTabIndex] = React.useState(0);
-    const [searchList, setSearchList] = React.useState([]);
-    const [keywordList, setKeywordList] = React.useState([]);
 
-    // useEffect(() => {
-    //     if(searchResultsAtom.state === "hasValue") {
-    //         setSearchList(searchResultsAtom.contents)
-    //     }
-    // }, [searchResultsAtom.state, searchResultsAtom.contents])
-
-
-    // useEffect(() => {
-    //     if(searchKeywordsAtom.state === "hasValue") {
-    //         setKeywordList(searchKeywordsAtom.contents)
-    //     }
-    // }, [searchKeywordsAtom.state, searchKeywordsAtom.contents])
+    const removeResult = useCallback(async(resultId: number) => {
+        await removeSearchResult(resultId);
+        setAppMessage(() => "Search Result Removed");
+    }, [searchResultAdapter])
     
-    // const removeResult = (id) => {
-    //     SearchResultsService.Remove(id).then((results) => {
-    //         const newSearchResults = [...searchList]
-    //         const searchResultIndex = newSearchResults.findIndex((result) => result.id === id);
-    //         newSearchResults.splice(searchResultIndex, 1);
-    //         setSearchList(prevSearchResults => ([...newSearchResults]));
-    //         setAppMessage((oldMessage) => "Search Result Removed");
-    //     });
-    // }
-
-    // const handleTabChange = (event, newValue) => {
-    //     setTabIndex(newValue);
-    // };
+    const handleTabChange = (event: unknown, newValue: number) => {
+        setTabIndex(newValue);
+    };
 
     return (
         <Container>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                {/* <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
                     <Tab label="Search Results"/>
                     <Tab label="Keywords"/>
-                </Tabs> */}
+                </Tabs>
             </Box>
-            {/* <CustomTabPanel value={tabIndex} index={0}>
-                <TableContainer component={Paper}>
-                    <Table aria-label="simple table">
-                        <TableHead>
-                            <TableRow>
-                                <TableCell align="left">Text</TableCell>
-                                <TableCell align="left">Result</TableCell>
-                                <TableCell align="right"></TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            {searchList.map((row) => (
-                                <TableRow key={row.id}>
-                                <TableCell align="left">
-                                    {row.text}
-                                </TableCell>
-                                <TableCell align="left">{row.result}</TableCell>
-                                <TableCell align="right">
-                                <IconButton edge="end" aria-label="delete" onClick={() => removeResult(row.id)}>
-                                    <DeleteIcon />
-                                </IconButton>
-                                </TableCell>
+            <CustomTabPanel value={tabIndex} index={0}>
+                {searchResultList.isError && 
+                    <div>There is some problem!</div>
+                }
+
+                {searchResultList.isLoading  &&
+                    <div>Loading...</div>
+                }
+
+                {searchResultList.data &&
+                    <TableContainer component={Paper}>
+                        <Table aria-label="simple table">
+                            <TableHead>
+                                <TableRow>
+                                    <TableCell align="left">Text</TableCell>
+                                    <TableCell align="left">Result</TableCell>
+                                    <TableCell align="right"></TableCell>
                                 </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </TableContainer>
+                            </TableHead>
+                            <TableBody>
+                                {searchResultList.data.map((searchResult: SearchResult) => (
+                                    <TableRow key={searchResult.id}>
+                                        <TableCell align="left">
+                                            {searchResult.text}
+                                        </TableCell>
+                                        <TableCell align="left">{searchResult.result}</TableCell>
+                                        <TableCell align="right">
+                                            <IconButton edge="end" aria-label="delete" onClick={() => removeResult(searchResult.id)}>
+                                                <DeleteIcon />
+                                            </IconButton>
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+                }
             </CustomTabPanel>
+                
+                
+
+            {/* 
             <CustomTabPanel value={tabIndex} index={1}>
                 <table>
                     <tr>

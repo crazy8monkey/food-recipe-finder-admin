@@ -1,6 +1,6 @@
 import LoginClient from "../../api/login-client";
-import { Login, TokenResponse } from "../../data/model/login";
-import { ILoginRepository } from "../interface/login-repository.interface";
+import { Login, TokenResponse } from "../model/login";
+import { ILoginRepository } from "../repository/login-repository";
 
 export default class LoginAdapter implements ILoginRepository {
     private api: LoginClient;

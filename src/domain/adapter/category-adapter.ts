@@ -1,6 +1,6 @@
 import CategoryClient from "../../api/category-client";
-import { Category } from "../../data/model/category";
-import { ICategoryRepository } from "../interface/category-repository.interface";
+import { Category } from "../model/category";
+import { ICategoryRepository } from "../repository/category-repository";
 
 export default class CategoryAdapter implements ICategoryRepository {
     private api: CategoryClient;

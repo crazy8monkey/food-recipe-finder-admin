@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { Recipe } from "../../data/model/recipe";
-import { IRecipeRepository } from "../interface/recipe-repository.interface";
+import { Recipe } from "../model/recipe";
+import { IRecipeRepository } from "../repository/recipe-repository";
 
 export const useGetRecipeList = (
     repository: IRecipeRepository

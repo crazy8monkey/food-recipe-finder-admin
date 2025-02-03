@@ -1,6 +1,6 @@
 import RecipeClient from "../../api/recipe-client";
-import { Recipe } from "../../data/model/recipe";
-import { IRecipeRepository } from "../interface/recipe-repository.interface";
+import { Recipe } from "../model/recipe";
+import { IRecipeRepository } from "../repository/recipe-repository";
 
 export default class RecipeAdapter implements IRecipeRepository {
     private api: RecipeClient;

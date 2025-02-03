@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { Login, TokenResponse } from "../../data/model/login";
-import { ILoginRepository } from "../interface/login-repository.interface";
+import { Login, TokenResponse } from "../model/login";
+import { ILoginRepository } from "../repository/login-repository";
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
 
 export const useLogin = (

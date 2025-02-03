@@ -1,4 +1,4 @@
-import { Category } from "../../data/model/category";
+import { Category } from "../model/category";
 
 export interface ICategoryRepository {
     getCategories(): Promise<Category[]>;

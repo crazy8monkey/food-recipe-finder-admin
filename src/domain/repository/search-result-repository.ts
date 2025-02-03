@@ -1,0 +1,6 @@
+import { SearchResult } from "../model/search-result";
+
+export interface ISearchResultRepository {
+    getList(): Promise<SearchResult[]>;
+    remove(id: number): Promise<void>
+}

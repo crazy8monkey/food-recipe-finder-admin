@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
-import { IIngredientRepository } from '../interface/ingredient-repository.interface';
-import { Ingredient } from '../../data/model/ingredient';
+import { IIngredientRepository } from '../repository/ingredient-repository';
+import { Ingredient } from '../model/ingredient';
 
 export const useRemoveIngedient = (
     repository: IIngredientRepository

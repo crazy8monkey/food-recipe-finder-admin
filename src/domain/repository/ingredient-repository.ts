@@ -1,4 +1,4 @@
-import { Ingredient } from "../../data/model/ingredient";
+import { Ingredient } from "../model/ingredient";
 
 export interface IIngredientRepository {
     getList(): Promise<Ingredient[]>;

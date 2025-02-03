@@ -24,7 +24,7 @@ import RecipeClient from '../../api/recipe-client';
 import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
 import PaginationActions from '../components/pagination-actions';
 import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
-import { Recipe } from '../../data/model/recipe';
+import { Recipe } from '../../domain/model/recipe';
 import { useSetRecoilState } from 'recoil';
 import { appMessageState } from '../../state/app';
 

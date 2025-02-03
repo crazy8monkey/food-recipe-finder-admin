@@ -1,0 +1,20 @@
+import SearchResultClient from "../../api/search-result-client";
+import { ISearchResultRepository } from "../repository/search-result-repository";
+import { SearchResult } from "../model/search-result";
+
+export default class SearchResultAdapter implements ISearchResultRepository {
+    private api: SearchResultClient;
+    
+    constructor(api: SearchResultClient) {
+        this.api = api;
+    }
+    
+    async getList(): Promise<SearchResult[]> {
+        return await this.api.getList();
+    }
+
+    async remove(id: number): Promise<void> {
+        return await this.api.remove(id);
+    }
+
+}

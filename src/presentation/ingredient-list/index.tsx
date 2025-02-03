@@ -25,11 +25,12 @@ import { useGetIngredients } from '../../domain/use-case/use-get-ingredients';
 import { appMessageState } from '../../state/app';
 import { useRemoveIngedient } from '../../domain/use-case/use-remove-ingredient';
 import PaginationActions from '../components/pagination-actions';
+import { Ingredient } from '../../domain/model/ingredient';
 
 const IngredientList = () => {
 
     const ingredientAdapter = useMemo(() => {
-            return new IngredientAdapter(new IngredientClient());
+        return new IngredientAdapter(new IngredientClient());
     }, [])
 
     const nutritionList = useGetIngredients(ingredientAdapter)
@@ -115,7 +116,7 @@ const IngredientList = () => {
                             {(rowsPerPage > 0
                                 ? nutritionList.data.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                                 : nutritionList.data
-                            ).map((ingredient) => 
+                            ).map((ingredient: Ingredient) => 
                                 <TableRow key={ingredient.id}>
                                     <TableCell align="left">
                                         <Link to={`/ingredients/${ingredient.id}`}>
