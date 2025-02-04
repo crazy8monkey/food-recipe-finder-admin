@@ -1,36 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, SyntheticEvent } from 'react';
 import './styles.scss'
 import {
     Autocomplete,
     Box,
     TextField,
   } from '@mui/material'
-import { 
-    useRecoilValueLoadable, 
-} from 'recoil';
-// import { 
-//     ingredientListAtom,
-// } from '../../../state'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Ingredient } from '../../domain/model/recipe';
-//{ingredient, index, selectIngredient, updateIngredient, deleteIngredient }
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
+import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
+import { Nutrition } from '../../domain/model/nutrition';
+//{ingredient, index, , updateIngredient, deleteIngredient }
 interface IngredientLineProperties {
     index: number;
     ingredient: Ingredient;
     deleteIngredient: (id: number) => void;
+    selectIngredient:(
+        evt: SyntheticEvent<Element, Event>, 
+        values: Nutrition | null, 
+        index: number
+    ) => void;
 }
 
 const IngredientLine = (props: IngredientLineProperties) => {
-    const { index, ingredient, deleteIngredient } = props;
-    // const ingredientListAtomValue = useRecoilValueLoadable(ingredientListAtom);
-    // const [ingredientList, setIngredientList] = useState([]);
-    
-    // useEffect(() => {
-    //     if(ingredientListAtomValue.state === "hasValue") {
-    //         setIngredientList(ingredientListAtomValue.contents)
-    //     }
-    // }, [ingredientListAtomValue.state, ingredientListAtomValue.contents])
+    const { index, ingredient, deleteIngredient, selectIngredient } = props;
 
+    const ingredientAdapter = useMemo(() => {
+        return new IngredientAdapter(new IngredientClient());
+    }, [])
+    
+    const nutritionList = useGetNutritionList(ingredientAdapter);
+
+    
     return (
         <Box className="ingredientLine">
             <Box>
@@ -44,22 +46,34 @@ const IngredientLine = (props: IngredientLineProperties) => {
                 />
             </Box>
             <Box sx={{ width: '200px', margin: '0px 10px'}}>
-                {/* <Autocomplete
-                    id="size-small-standard"
-                    size="small"
-                    options={ingredientList}
-                    value={ingredientList.find((option) => option.id === ingredient.ingredient_id) || null}
-                    getOptionLabel={(option) => option.name}  
-                    onChange={(evt, values) => selectIngredient(evt, values, index)}    
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            variant="standard"
-                            label="Ingredient"
-                            placeholder="Ingredient"
-                        />
-                    )}
-                /> */}
+            {nutritionList.isError && 
+                <div>There is some problem!</div>
+            }
+
+            {nutritionList.isLoading  &&
+                <div>Loading...</div>
+            }
+
+            {nutritionList.data &&
+                <Autocomplete
+                id="size-small-standard"
+                size="small"
+                options={nutritionList.data}
+                value={nutritionList.data.find((option) => option.id === ingredient.ingredient_id) || null}
+                getOptionLabel={(option) => option.name}  
+                onChange={(evt, values) => selectIngredient(evt, values, index)}    
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        variant="standard"
+                        label="Ingredient"
+                        placeholder="Ingredient"
+                    />
+                )}
+            />
+            }
+                
+                
             </Box>
             <Box sx={{ width: '300px'}}>
                 <TextField 

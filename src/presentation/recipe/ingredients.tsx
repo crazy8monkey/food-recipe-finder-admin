@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, SyntheticEvent } from 'react';
 import './styles.scss'
 import { 
     useSetRecoilState
@@ -19,6 +19,7 @@ import {
 import { Ingredient } from '../../domain/model/recipe';
 import IngredientLine from './ingredient-line';
 import AddButton from '../components/add-button';
+import { Nutrition } from '../../domain/model/nutrition';
 
 interface RecipeIngredientsProperties {
     ingredients: Ingredient[],
@@ -26,17 +27,10 @@ interface RecipeIngredientsProperties {
 }
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
-    const { ingredients, setIngredients } = props;
     
-
-    // useEffect(() => {
-    //     if(associatedRecipeListAtom.state === "hasValue") {
-    //         setAssociatedRecipes(associatedRecipeListAtom.contents)
-    //     }
-    // }, [associatedRecipeListAtom.state, associatedRecipeListAtom.contents])
+    const { ingredients, setIngredients } = props;
 
     const addIngredient = useCallback(() => {
-        console.log("ingredients => ", ingredients);
         const currentIngredients = [...ingredients];
         currentIngredients.push({
           measurement: '',
@@ -47,35 +41,34 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         setIngredients(currentIngredients);
     }, [ingredients]);
 
-    // const saveIngredients = e => {
-    //     const currentIngredients = [...ingredientsList]
-    //     RecipeService.UpdateIngredients(recipe_id, currentIngredients).then((response) => {
-    //       setAppMessage((oldMessage) => "Ingredients Updated");
-    //     });
-    // }
-
-    // const updateIngredient = (evt, index) => {
+    // const updateIngredient = useCallback((evt: React.ChangeEvent<HTMLInputElement>, index: number) => {
     //     const { value, name } = evt.target;
-    //     const currentIngredients = [...ingredientsList];
+    //     const currentIngredients = [...ingredients];
     //     const ingredientIndex = {...currentIngredients[index]} 
     //     ingredientIndex[name] = value;
     //     currentIngredients.splice(index, 1, ingredientIndex);
     //     setIngredientsList(() => [...currentIngredients]);
-    // }
+    // }, [ingredients])
 
     const deleteIngredient = useCallback((index: number) => {
-        // const currentIngredients = [...ingredientsList];
-        // currentIngredients.splice(index, 1);
-        // setIngredientsList(() => [...currentIngredients]);
-    }, [])
+        const currentIngredients = [...ingredients];
+        currentIngredients.splice(index, 1);
+        setIngredients(currentIngredients);
+    }, [ingredients])
 
-    // const selectIngredient = (evt, values, index) => {
-    //     const currentIngredients = [...ingredientsList];
-    //     const editingIngredient = {...currentIngredients[index]}
-    //     editingIngredient.ingredient_id = values.id;
-    //     currentIngredients.splice(index, 1, editingIngredient);
-    //     setIngredientsList(() => [...currentIngredients]);
-    // }
+    const selectIngredient = useCallback((
+        evt: SyntheticEvent<Element, Event>, 
+        values: Nutrition | null, 
+        index: number
+    ) => {
+        const currentIngredients = [...ingredients];
+        const editingIngredient = {...currentIngredients[index]}
+        if(values) {
+            editingIngredient.ingredient_id = values.id as number;
+            currentIngredients.splice(index, 1, editingIngredient);
+            setIngredients(currentIngredients);
+        }
+    }, [ingredients])
 
     // const UpdateAssociatedRecipes = () => {
     //     const currentAssociatedRecipes = [...associatedRecipes];
@@ -87,34 +80,12 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
 
     return (
         <>
-            {/* <Box style={{margin:'15px 0px'}}>
-                <Autocomplete
-                    multiple
-                    id="tags-outlined"
-                    options={recipeList.contents}
-                    value={[...associatedRecipes]}
-                    getOptionLabel={(option) => `${option.name}`}
-                    onChange={(evt, values) => setAssociatedRecipes(values)}
-                    filterSelectedOptions
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            variant="standard"
-                            label="Assocated Recipes"
-                            placeholder="Recipe"
-                        />
-                    )}
-                />
-            </Box>
-            <Box>
-                <Button variant="text" onClick={UpdateAssociatedRecipes}>Save</Button>
-            </Box> */}
             {ingredients?.map((ingredient: Ingredient, index) => (
                 <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
                     <IngredientLine 
                         ingredient={ingredient} 
                         index={index} 
-                        // selectIngredient={selectIngredient}
+                        selectIngredient={selectIngredient}
                         // updateIngredient={updateIngredient}
                         deleteIngredient={deleteIngredient}
                     />

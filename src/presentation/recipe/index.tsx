@@ -22,6 +22,9 @@ import { useGetRecipeInfo } from '../../domain/use-case/use-get-recipe';
 import { Ingredient, Recipe, RecipeDetail } from '../../domain/model/recipe';
 import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
+import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 // import { 
 //   appMessageState,
 //   viewRecipeAtom,
@@ -45,7 +48,7 @@ const ViewRecipe = () => {
   // const [associatedRecipes, setAssociatedRecipes] = useState([])
   
     const recipeAdapter = useMemo(() => {
-        return new RecipeAdapter(new RecipeClient());
+      return new RecipeAdapter(new RecipeClient());
     }, [])
 
     const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
@@ -112,6 +115,13 @@ const ViewRecipe = () => {
     //       setAppMessage((oldMessage) => "Instructions Updated");
     //     })
 
+    // const saveIngredients = e => {
+    //     const currentIngredients = [...ingredientsList]
+    //     RecipeService.UpdateIngredients(recipe_id, currentIngredients).then((response) => {
+    //       setAppMessage((oldMessage) => "Ingredients Updated");
+    //     });
+    // }
+
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
@@ -125,9 +135,9 @@ const ViewRecipe = () => {
           }
           
           {singleRecipe.isFetched &&
-              <>
-                {singleRecipe.recipe && 
-                  <>
+            <>
+              {singleRecipe.recipe && 
+                <>
                     <Box style={{margin: '15px 0px'}}>
                       <TextField 
                         label="Recipe Name" 
@@ -143,7 +153,7 @@ const ViewRecipe = () => {
                         }}
                         variant='outlined' />
                     </Box>
-                    <Box style={{margin: '15px 0px'}}>
+                  <Box style={{margin: '15px 0px'}}>
                       <TextField 
                         label="Recipe Image URL" 
                         name='recipe_image'
@@ -151,10 +161,34 @@ const ViewRecipe = () => {
                         value={singleRecipe.recipe.recipe_image}
                         //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
                         variant='outlined' />
-                    </Box>
-                  </>
-                }
-                {singleRecipe.ingredients && 
+                  </Box>
+                </>
+              }
+
+              {/* <Box style={{margin:'15px 0px'}}>
+                <Autocomplete
+                    multiple
+                    id="tags-outlined"
+                    options={recipeList.contents}
+                    value={[...associatedRecipes]}
+                    getOptionLabel={(option) => `${option.name}`}
+                    onChange={(evt, values) => setAssociatedRecipes(values)}
+                    filterSelectedOptions
+                    renderInput={(params) => (
+                        <TextField
+                            {...params}
+                            variant="standard"
+                            label="Assocated Recipes"
+                            placeholder="Recipe"
+                        />
+                    )}
+                />
+            </Box>
+            <Box>
+                <Button variant="text" onClick={UpdateAssociatedRecipes}>Save</Button>
+            </Box> */}
+
+              {singleRecipe.ingredients && 
                   <>
                     <div>Ingredients</div>
                     <RecipeIngredients 
@@ -162,17 +196,17 @@ const ViewRecipe = () => {
                       setIngredients={singleRecipe.setIngredients}  
                     />
                   </>
-                }
-                {singleRecipe.instructions && 
-                  <>
-                    <div>Instructions</div>
-                    <RecipeInstructions 
-                      instructions={singleRecipe.instructions} 
-                      setInstructions={singleRecipe.setInstructions}
-                    />
-                  </>
-                }
-              </>
+              }
+              {singleRecipe.instructions && 
+                <>
+                  <div>Instructions</div>
+                  <RecipeInstructions 
+                    instructions={singleRecipe.instructions} 
+                    setInstructions={singleRecipe.setInstructions}
+                  />
+                </>
+              }
+            </>
           }
 
         {/* <CustomTabPanel value={tabIndex} index={0}>

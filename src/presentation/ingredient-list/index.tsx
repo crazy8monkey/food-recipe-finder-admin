@@ -32,14 +32,13 @@ const IngredientList = () => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const nutritionList = useGetNutritionList(ingredientAdapter)
+    const nutritionList = useGetNutritionList(ingredientAdapter);
     const { mutateAsync: removeIngredientAsync } = useRemoveNutrition(ingredientAdapter)
 
     const [newNutrition, setNewNutrition] = useState("");
     const [page, setPage] = useState<number>(0);
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
     const setAppMessage = useSetRecoilState(appMessageState);
-
 
     const emptyRows =
         page > 0 && nutritionList.data ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.data.length) : 0;
