@@ -36,6 +36,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     // }, [associatedRecipeListAtom.state, associatedRecipeListAtom.contents])
 
     const addIngredient = useCallback(() => {
+        console.log("ingredients => ", ingredients);
         const currentIngredients = [...ingredients];
         currentIngredients.push({
           measurement: '',
@@ -44,7 +45,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
           ingredient_id: 0
         }); 
         setIngredients(currentIngredients);
-    }, []);
+    }, [ingredients]);
 
     // const saveIngredients = e => {
     //     const currentIngredients = [...ingredientsList]

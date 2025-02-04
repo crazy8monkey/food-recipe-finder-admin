@@ -108,6 +108,10 @@ const ViewRecipe = () => {
 //     setRecipe(currentRecipe)
 //   }
 
+//     RecipeService.UpdateInstructions(recipe_id, currentInstructions).then((response) => {
+    //       setAppMessage((oldMessage) => "Instructions Updated");
+    //     })
+
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
