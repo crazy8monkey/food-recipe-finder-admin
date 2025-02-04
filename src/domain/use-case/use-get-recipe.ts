@@ -11,15 +11,18 @@ export const useGetRecipeInfo = (
     const recipeIngredients = useGetRecipeIngredients(repository, id);
     const recipeInstructions = useGetRecipeInstructions(repository, id);
     const recipeDescription = useGetRecipeDescription(repository, id);
+    const relatedRecipes = useGetRelatedRecipes(repository, id);
+    
 
     const [recipe, setRecipe] = useState<Recipe>();
     const [ingredients, setIngredients] = useState<Ingredient[]>([])
     const [instructions, setInstructions] = useState<string[]>([])
     const [description, setDescription] = useState<string>('')
+    const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
     
-    const isError = recipeDetail.isError || recipeIngredients.isError || recipeInstructions.isError || recipeDescription.isError;
-    const isLoading = recipeDetail.isLoading || recipeIngredients.isLoading || recipeInstructions.isLoading || recipeDescription.isLoading;
-    const isFetched = recipeDetail.isFetched || recipeIngredients.isFetched || recipeInstructions.isFetched || recipeDescription.isFetched;
+    const isError = recipeDetail.isError || recipeIngredients.isError || recipeInstructions.isError || recipeDescription.isError || relatedRecipes.isError;
+    const isLoading = recipeDetail.isLoading || recipeIngredients.isLoading || recipeInstructions.isLoading || recipeDescription.isLoading || relatedRecipes.isLoading;
+    const isFetched = recipeDetail.isFetched || recipeIngredients.isFetched || recipeInstructions.isFetched || recipeDescription.isFetched || relatedRecipes.isFetched;
 
     useEffect(() => {
         if(recipeDetail.data) {
@@ -46,6 +49,12 @@ export const useGetRecipeInfo = (
         }
     }, [recipeDescription.data])
 
+    useEffect(() => {
+        if(relatedRecipes.data) {
+            setAssociatedRecipes(relatedRecipes.data);
+        }
+    }, [relatedRecipes.data])
+
     
     return {
         isError, 
@@ -53,6 +62,8 @@ export const useGetRecipeInfo = (
         isFetched,
         recipe,
         setRecipe,
+        associatedRecipes, 
+        setAssociatedRecipes,
         ingredients, 
         setIngredients,
         instructions, 
@@ -104,6 +115,17 @@ const useGetRecipeDescription = (
     return useQuery({
         queryKey:['recipe-description', id],
         queryFn:() => repository.getDescription(Number(id)),
+        enabled: !!id
+    })
+}
+
+const useGetRelatedRecipes = (
+    repository: IRecipeRepository,
+    id?: string
+): UseQueryResult<Recipe[]> => {
+    return useQuery({
+        queryKey:['related-recipes', id],
+        queryFn:() => repository.getRelatedRecipes(Number(id)),
         enabled: !!id
     })
 }

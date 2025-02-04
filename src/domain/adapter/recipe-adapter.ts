@@ -32,4 +32,8 @@ export default class RecipeAdapter implements IRecipeRepository {
     async getDescription(id: number): Promise<string> {
         return await this.api.getDescription(id);
     }
+
+    async getRelatedRecipes(id: number): Promise<Recipe[]> {
+        return await this.api.getRelatedRecipes(id);
+    }
 }

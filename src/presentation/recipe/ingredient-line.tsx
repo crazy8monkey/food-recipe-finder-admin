@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, SyntheticEvent } from 'react';
+import React, { useState, useEffect, useMemo, SyntheticEvent, ChangeEvent } from 'react';
 import './styles.scss'
 import {
     Autocomplete,
@@ -16,6 +16,10 @@ interface IngredientLineProperties {
     index: number;
     ingredient: Ingredient;
     deleteIngredient: (id: number) => void;
+    updateIngredient: (
+        evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, 
+        index: number
+    ) => void;
     selectIngredient:(
         evt: SyntheticEvent<Element, Event>, 
         values: Nutrition | null, 
@@ -24,7 +28,7 @@ interface IngredientLineProperties {
 }
 
 const IngredientLine = (props: IngredientLineProperties) => {
-    const { index, ingredient, deleteIngredient, selectIngredient } = props;
+    const { index, ingredient, deleteIngredient, updateIngredient, selectIngredient } = props;
 
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
@@ -41,7 +45,7 @@ const IngredientLine = (props: IngredientLineProperties) => {
                     name="measurement"
                     fullWidth
                     value={ingredient.measurement} 
-                    //onChange={(evt) => updateIngredient(evt, index)}
+                    onChange={(evt) => updateIngredient(evt, index)}
                     variant="standard"
                 />
             </Box>
@@ -80,8 +84,8 @@ const IngredientLine = (props: IngredientLineProperties) => {
                     label="Option" 
                     name="notes"
                     fullWidth
-                    //value={ingredient.notes}
-                    //onChange={(evt) => updateIngredient(evt, index)}
+                    value={ingredient.notes}
+                    onChange={(evt) => updateIngredient(evt, index)}
                     variant="standard" />
             </Box>
             <Box>

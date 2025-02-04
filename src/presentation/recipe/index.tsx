@@ -53,20 +53,7 @@ const ViewRecipe = () => {
 
     const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
 
-    const [tabIndex, setTabIndex] = useState<number>(0);
-    const [name, setName] = useState<string>('');
     
-
-    // useEffect(() => {
-    //   if(singleRecipe) {
-    //     if(singleRecipe.recipe) {
-    //       const recipe: Recipe = singleRecipe.data.recipe;
-    //       setName(recipe.name);
-    //     }
-        
-    //     // setRecipe(recipeAtom.contents)
-    //   }
-    // }, [singleRecipe.data])
 
 //   useEffect(() => {
 //     if(allBloggerListAtom.state === "hasValue") {
@@ -99,17 +86,6 @@ const ViewRecipe = () => {
 //     setRecipe(currentRecipe);
 //   };
 
-//   const handleChangeBlogger = (event) => {
-//     const currentRecipe = {...recipe};
-//     console.log("value => ", event.target.value);
-//     if (event.target.value === 0) {
-//       currentRecipe["blogger_id"] = null;
-//     } else {
-//       currentRecipe["blogger_id"] = event.target.value;
-//     }
-//     console.log("currentRecipe => ", currentRecipe)
-//     setRecipe(currentRecipe)
-//   }
 
 //     RecipeService.UpdateInstructions(recipe_id, currentInstructions).then((response) => {
     //       setAppMessage((oldMessage) => "Instructions Updated");
@@ -138,29 +114,43 @@ const ViewRecipe = () => {
             <>
               {singleRecipe.recipe && 
                 <>
-                    <Box style={{margin: '15px 0px'}}>
-                      <TextField 
-                        label="Recipe Name" 
-                        name='name'
-                        fullWidth
-                        value={singleRecipe.recipe.name}
-                        onChange={(evt) => {
-                          if(singleRecipe.recipe) {
-                            const currentRecipe = {...singleRecipe.recipe};
-                            currentRecipe.name = evt.target.value;
-                            singleRecipe.setRecipe(currentRecipe)
-                          }
-                        }}
-                        variant='outlined' />
-                    </Box>
                   <Box style={{margin: '15px 0px'}}>
-                      <TextField 
-                        label="Recipe Image URL" 
-                        name='recipe_image'
-                        fullWidth
-                        value={singleRecipe.recipe.recipe_image}
-                        //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
-                        variant='outlined' />
+                    <TextField 
+                      label="Recipe Name" 
+                      name='name'
+                      fullWidth
+                      value={singleRecipe.recipe.name}
+                      onChange={(evt) => {
+                        if(singleRecipe.recipe) {
+                          const currentRecipe = {...singleRecipe.recipe};
+                          currentRecipe.name = evt.target.value;
+                          singleRecipe.setRecipe(currentRecipe)
+                        }
+                      }}
+                      variant='outlined' 
+                    />
+                  </Box>
+                  {/* <Box style={{margin: '15px 0px'}}>
+                    <TextField 
+                      label="Recipe Image URL" 
+                      name='recipe_image'
+                      fullWidth
+                      value={singleRecipe.recipe.recipe_image}
+                      //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
+                      variant='outlined' 
+                    />
+                  </Box> */}
+                  <Box style={{margin: '15px 0px'}}>
+                    <Checkbox
+                      checked={singleRecipe.recipe.visible}
+                      onChange={(evt) => {
+                        if(singleRecipe.recipe) {
+                          const currentRecipe = {...singleRecipe.recipe}
+                          currentRecipe.visible = evt.target.checked ? true : false
+                          singleRecipe.setRecipe(currentRecipe);
+                        }
+                      }}
+                    /> Show Recipe
                   </Box>
                 </>
               }
@@ -189,13 +179,13 @@ const ViewRecipe = () => {
             </Box> */}
 
               {singleRecipe.ingredients && 
-                  <>
-                    <div>Ingredients</div>
-                    <RecipeIngredients 
-                      ingredients={singleRecipe.ingredients} 
-                      setIngredients={singleRecipe.setIngredients}  
-                    />
-                  </>
+                <>
+                  <div>Ingredients</div>
+                  <RecipeIngredients 
+                    ingredients={singleRecipe.ingredients} 
+                    setIngredients={singleRecipe.setIngredients}  
+                  />
+                </>
               }
               {singleRecipe.instructions && 
                 <>
@@ -208,28 +198,10 @@ const ViewRecipe = () => {
               }
             </>
           }
+          {/* <Button onClick={submitRecipe} variant="text">Save</Button> */}
 
-        {/* <CustomTabPanel value={tabIndex} index={0}>
-          
-          
-
-          
-          <Box style={{margin: '15px 0px'}}>
-            <Checkbox
-              checked={recipe.visible}
-              onChange={handleVisibility}
-            /> Show Recipe
-          </Box>
-          <Box>
-            <Button onClick={submitRecipe} variant="text">Save</Button>
-          </Box>
-        </CustomTabPanel>
-        <CustomTabPanel value={tabIndex} index={1}>
-          
-        </CustomTabPanel>
-        <CustomTabPanel value={tabIndex} index={2}>
-          <RecipeInstructions recipe_id={params.id} />
-        </CustomTabPanel>       
+        {/* 
+        
         <CustomTabPanel value={tabIndex} index={3}>
           <RecipeCategories recipe_id={params.id} />
         </CustomTabPanel>

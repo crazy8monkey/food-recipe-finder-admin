@@ -7,4 +7,5 @@ export interface IRecipeRepository {
     getIngredientsList(id: number): Promise<Ingredient[]>;
     getInstructions(id: number): Promise<string[]>;
     getDescription(id: number): Promise<string>;
+    getRelatedRecipes(id: number): Promise<Recipe[]>
 }

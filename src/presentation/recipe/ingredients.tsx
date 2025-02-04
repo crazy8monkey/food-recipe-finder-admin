@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, SyntheticEvent } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, SyntheticEvent, ChangeEvent } from 'react';
 import './styles.scss'
 import { 
     useSetRecoilState
@@ -41,14 +41,20 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         setIngredients(currentIngredients);
     }, [ingredients]);
 
-    // const updateIngredient = useCallback((evt: React.ChangeEvent<HTMLInputElement>, index: number) => {
-    //     const { value, name } = evt.target;
-    //     const currentIngredients = [...ingredients];
-    //     const ingredientIndex = {...currentIngredients[index]} 
-    //     ingredientIndex[name] = value;
-    //     currentIngredients.splice(index, 1, ingredientIndex);
-    //     setIngredientsList(() => [...currentIngredients]);
-    // }, [ingredients])
+    const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
+        const { value, name } = evt.target;
+        const currentIngredients = [...ingredients];
+        const currentIngredient: Ingredient = {...currentIngredients[index]} 
+        if(name == "notes") {
+            currentIngredient.notes = value;
+        }
+        if(name == "measurement") {
+            currentIngredient.measurement = value;
+        }
+        
+        currentIngredients.splice(index, 1, currentIngredient);
+        setIngredients(currentIngredients);
+    }, [ingredients])
 
     const deleteIngredient = useCallback((index: number) => {
         const currentIngredients = [...ingredients];
@@ -86,7 +92,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                         ingredient={ingredient} 
                         index={index} 
                         selectIngredient={selectIngredient}
-                        // updateIngredient={updateIngredient}
+                        updateIngredient={updateIngredient}
                         deleteIngredient={deleteIngredient}
                     />
                 </div>    
