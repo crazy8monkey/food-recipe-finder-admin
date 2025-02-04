@@ -6,9 +6,6 @@ class RecipeService {
   Update(id, data) {
     return api.put(`${apiUrl}/${id}`, data).then((resp) => resp.data)
   }
-  IngredientsList(id) {
-    return api.get(`${apiUrl}/${id}/ingredients`).then((resp) => resp.data);
-  }
   UpdateIngredients(id, data) {
     return api.post(`${apiUrl}/${id}/ingredients`, data).then((resp) => resp.data)
   }
@@ -17,9 +14,6 @@ class RecipeService {
   }
   UpdateCategories(id, data) {
     return api.post(`${apiUrl}/${id}/categories`, data).then((resp) => resp.data)
-  }
-  InstructionsList(id) {
-    return api.get(`${apiUrl}/${id}/instructions`).then((resp) => resp.data);
   }
   UpdateInstructions(id, data) {
     return api.post(`${apiUrl}/${id}/instructions`, data).then((resp) => resp.data)

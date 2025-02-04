@@ -7,7 +7,7 @@ import Login from './presentation/login';
 import GuardedRoutes from './presentation/components/guarded-route';
 import RecipesList from './presentation/recipes-list';
 import Header from './presentation/components/header';
-import Recipe from './presentation/recipe';
+import ViewRecipe from './presentation/recipe';
 import CategoriesList from './presentation/categories-list';
 import CategoriesEdit from './presentation/categories-edit';
 import IngredientList from './presentation/ingredient-list';
@@ -33,8 +33,8 @@ function App() {
        <Routes>
           <Route index element={<Login />} />
           <Route path="/recipes" element={<RecipesList />} />
-          <Route path="/recipes/add" element={<Recipe />} />
-          <Route path="/recipes/edit/:id" element={<Recipe />} />
+          <Route path="/recipes/add" element={<ViewRecipe />} />
+          <Route path="/recipes/edit/:id" element={<ViewRecipe />} />
           <Route path="/categories" element={<CategoriesList />} />
           <Route path="/categories/:category_id" element={<CategoriesEdit />} />
           <Route path="/ingredients" element={<IngredientList />} />

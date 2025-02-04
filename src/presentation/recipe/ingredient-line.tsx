@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import '../../recipes-edit/styles.scss'
+import './styles.scss'
 import {
     Autocomplete,
     Box,
@@ -8,21 +8,28 @@ import {
 import { 
     useRecoilValueLoadable, 
 } from 'recoil';
-import { 
-    ingredientListAtom,
-} from '../../../state'
+// import { 
+//     ingredientListAtom,
+// } from '../../../state'
 import DeleteIcon from '@mui/icons-material/Delete';
+import { Ingredient } from '../../domain/model/recipe';
+//{ingredient, index, selectIngredient, updateIngredient, deleteIngredient }
+interface IngredientLineProperties {
+    index: number;
+    ingredient: Ingredient;
+    deleteIngredient: (id: number) => void;
+}
 
-const IngredientLine = ({ingredient, index, selectIngredient, updateIngredient, deleteIngredient }) => {
+const IngredientLine = (props: IngredientLineProperties) => {
+    const { index, ingredient, deleteIngredient } = props;
+    // const ingredientListAtomValue = useRecoilValueLoadable(ingredientListAtom);
+    // const [ingredientList, setIngredientList] = useState([]);
     
-    const ingredientListAtomValue = useRecoilValueLoadable(ingredientListAtom);
-    const [ingredientList, setIngredientList] = useState([]);
-    
-    useEffect(() => {
-        if(ingredientListAtomValue.state === "hasValue") {
-            setIngredientList(ingredientListAtomValue.contents)
-        }
-    }, [ingredientListAtomValue.state, ingredientListAtomValue.contents])
+    // useEffect(() => {
+    //     if(ingredientListAtomValue.state === "hasValue") {
+    //         setIngredientList(ingredientListAtomValue.contents)
+    //     }
+    // }, [ingredientListAtomValue.state, ingredientListAtomValue.contents])
 
     return (
         <Box className="ingredientLine">
@@ -32,12 +39,12 @@ const IngredientLine = ({ingredient, index, selectIngredient, updateIngredient, 
                     name="measurement"
                     fullWidth
                     value={ingredient.measurement} 
-                    onChange={(evt) => updateIngredient(evt, index)}
+                    //onChange={(evt) => updateIngredient(evt, index)}
                     variant="standard"
                 />
             </Box>
             <Box sx={{ width: '200px', margin: '0px 10px'}}>
-                <Autocomplete
+                {/* <Autocomplete
                     id="size-small-standard"
                     size="small"
                     options={ingredientList}
@@ -52,15 +59,15 @@ const IngredientLine = ({ingredient, index, selectIngredient, updateIngredient, 
                             placeholder="Ingredient"
                         />
                     )}
-                />
+                /> */}
             </Box>
             <Box sx={{ width: '300px'}}>
                 <TextField 
                     label="Option" 
                     name="notes"
                     fullWidth
-                    value={ingredient.notes}
-                    onChange={(evt) => updateIngredient(evt, index)}
+                    //value={ingredient.notes}
+                    //onChange={(evt) => updateIngredient(evt, index)}
                     variant="standard" />
             </Box>
             <Box>

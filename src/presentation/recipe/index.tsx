@@ -19,7 +19,9 @@ import {
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import { useGetRecipeInfo } from '../../domain/use-case/use-get-recipe';
-import { RecipeDetail } from '../../domain/model/recipe';
+import { Ingredient, Recipe, RecipeDetail } from '../../domain/model/recipe';
+import RecipeIngredients from './ingredients';
+import RecipeInstructions from './instructions';
 // import { 
 //   appMessageState,
 //   viewRecipeAtom,
@@ -32,32 +34,36 @@ import { RecipeDetail } from '../../domain/model/recipe';
 
 
 
-const Recipe = () => {
+const ViewRecipe = () => {
 
   const params = useParams()
   //const recipeAtom = useRecoilValueLoadable(viewRecipeAtom(params.id));
   //const setAppMessage = useSetRecoilState(appMessageState);
+
+  // const associatedRecipeListAtom = useRecoilValueLoadable(associatedRecipesAtom(recipe_id));
+  // const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
+  // const [associatedRecipes, setAssociatedRecipes] = useState([])
   
     const recipeAdapter = useMemo(() => {
         return new RecipeAdapter(new RecipeClient());
     }, [])
 
-    const singleRecipe: RecipeDetail = useGetRecipeInfo(recipeAdapter, params.id)
+    const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
 
     const [tabIndex, setTabIndex] = useState<number>(0);
-    const [recipe, setRecipe] = React.useState({
-        name: '',
-        url: '',
-        visible: false,
-        recipe_image: '',
-        blogger_id: 0
-    });
+    const [name, setName] = useState<string>('');
+    
 
-//   useEffect(() => {
-//     if(recipeAtom.state === "hasValue") {
-//       setRecipe(recipeAtom.contents)
-//     }
-//   }, [recipeAtom.state, recipeAtom.contents])
+    // useEffect(() => {
+    //   if(singleRecipe) {
+    //     if(singleRecipe.recipe) {
+    //       const recipe: Recipe = singleRecipe.data.recipe;
+    //       setName(recipe.name);
+    //     }
+        
+    //     // setRecipe(recipeAtom.contents)
+    //   }
+    // }, [singleRecipe.data])
 
 //   useEffect(() => {
 //     if(allBloggerListAtom.state === "hasValue") {
@@ -105,29 +111,65 @@ const Recipe = () => {
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
-      <Box style={{padding:'20px 0px 0px 0px'}}>
-        {singleRecipe.isFetched && singleRecipe.data &&
-            <>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                label="Recipe Name" 
-                name='name'
-                fullWidth
-                //value={singleRecipe.data.name}
-                //onChange={(evt) => handleRecipeChange(evt.target.value, 'name')}
-                variant='outlined' />
-            </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                label="Recipe Image URL" 
-                name='recipe_image'
-                fullWidth
-                value={recipe.recipe_image}
-                //onChange={(evt) => handleRecipeChange(evt.target.value, 'recipe_image')}
-                variant='outlined' />
-            </Box>
-            </>
-        }
+        <Box style={{padding:'20px 0px 0px 0px'}}>
+          {singleRecipe.isError && 
+            <div>There is some problem!</div>
+          }
+
+          {singleRecipe.isLoading  &&
+            <div>Loading...</div>
+          }
+          
+          {singleRecipe.isFetched &&
+              <>
+                {singleRecipe.recipe && 
+                  <>
+                    <Box style={{margin: '15px 0px'}}>
+                      <TextField 
+                        label="Recipe Name" 
+                        name='name'
+                        fullWidth
+                        value={singleRecipe.recipe.name}
+                        onChange={(evt) => {
+                          if(singleRecipe.recipe) {
+                            const currentRecipe = {...singleRecipe.recipe};
+                            currentRecipe.name = evt.target.value;
+                            singleRecipe.setRecipe(currentRecipe)
+                          }
+                        }}
+                        variant='outlined' />
+                    </Box>
+                    <Box style={{margin: '15px 0px'}}>
+                      <TextField 
+                        label="Recipe Image URL" 
+                        name='recipe_image'
+                        fullWidth
+                        value={singleRecipe.recipe.recipe_image}
+                        //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
+                        variant='outlined' />
+                    </Box>
+                  </>
+                }
+                {singleRecipe.ingredients && 
+                  <>
+                    <div>Ingredients</div>
+                    <RecipeIngredients 
+                      ingredients={singleRecipe.ingredients} 
+                      setIngredients={singleRecipe.setIngredients}  
+                    />
+                  </>
+                }
+                {singleRecipe.instructions && 
+                  <>
+                    <div>Instructions</div>
+                    <RecipeInstructions 
+                      instructions={singleRecipe.instructions} 
+                      setInstructions={singleRecipe.setInstructions}
+                    />
+                  </>
+                }
+              </>
+          }
 
         {/* <CustomTabPanel value={tabIndex} index={0}>
           
@@ -145,7 +187,7 @@ const Recipe = () => {
           </Box>
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={1}>
-          <RecipeIngredients recipe_id={params.id} />
+          
         </CustomTabPanel>
         <CustomTabPanel value={tabIndex} index={2}>
           <RecipeInstructions recipe_id={params.id} />
@@ -163,4 +205,4 @@ const Recipe = () => {
   )
 } 
 
-export default Recipe;
+export default ViewRecipe;
