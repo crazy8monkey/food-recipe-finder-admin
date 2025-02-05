@@ -5,7 +5,6 @@ export interface RecipeDetail {
   recipe: Recipe;
 }
 
-
 export interface Recipe {
   id?: number;
   name: string; 
@@ -24,4 +23,16 @@ export interface Ingredient {
   notes: string;
   recipe_id?: number;
   name?:string;
+}
+
+export interface SaveRecipe {
+    id?:number;
+    recipe: Recipe;
+    categorIds: number[];
+    description: string;
+    ingredients: Ingredient[]
+}
+
+export interface UpdateDescription {
+  text: string;
 }

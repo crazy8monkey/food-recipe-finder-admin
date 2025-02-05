@@ -23,9 +23,9 @@ export const useGetRecipeInfo = (
     const [description, setDescription] = useState<string>('')
     const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
     
-    const isError = recipeDetail.isError || recipeIngredients.isError || recipeInstructions.isError || recipeDescription.isError || relatedRecipes.isError;
-    const isLoading = recipeDetail.isLoading || recipeIngredients.isLoading || recipeInstructions.isLoading || recipeDescription.isLoading || relatedRecipes.isLoading;
-    const isFetched = recipeDetail.isFetched || recipeIngredients.isFetched || recipeInstructions.isFetched || recipeDescription.isFetched || relatedRecipes.isFetched;
+    const isError = recipeDetail.isError || recipeIngredients.isError || recipeInstructions.isError || recipeDescription.isError || relatedRecipes.isError || categories.isError;
+    const isLoading = recipeDetail.isLoading || recipeIngredients.isLoading || recipeInstructions.isLoading || recipeDescription.isLoading || relatedRecipes.isLoading || categories.isError;
+    const isFetched = recipeDetail.isFetched || recipeIngredients.isFetched || recipeInstructions.isFetched || recipeDescription.isFetched || relatedRecipes.isFetched || categories.isFetched;
 
     useEffect(() => {
         if(recipeDetail.data) {

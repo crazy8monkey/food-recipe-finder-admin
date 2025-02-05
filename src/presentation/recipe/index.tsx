@@ -1,5 +1,5 @@
 import './styles.scss'
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { 
   useSetRecoilState, 
@@ -26,6 +26,10 @@ import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import CategoryClient from '../../api/category-client';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
+import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
+import { appMessageState } from '../../state/app';
+import { SaveRecipe } from '../../domain/model/recipe';
+import { Category } from '../../domain/model/category';
 // import { 
 //   appMessageState,
 //   viewRecipeAtom,
@@ -41,37 +45,40 @@ import { useGetCategories } from '../../domain/use-case/use-get-categories';
 const ViewRecipe = () => {
 
   const params = useParams()
-  //const setAppMessage = useSetRecoilState(appMessageState);
+  const setAppMessage = useSetRecoilState(appMessageState);
 
-  // const associatedRecipeListAtom = useRecoilValueLoadable(associatedRecipesAtom(recipe_id));
-  // const [recipeList, setRecipeList] = useRecoilStateLoadable(recipeListAtom);
-  // const [associatedRecipes, setAssociatedRecipes] = useState([])
   
-    const recipeAdapter = useMemo(() => {
-      return new RecipeAdapter(new RecipeClient());
-    }, [])
+  const recipeAdapter = useMemo(() => {
+    return new RecipeAdapter(new RecipeClient());
+  }, [])
 
-    const categoryAdapter = useMemo(() => {
-      return new CategoryAdapter(new CategoryClient());
-    }, [])
+  const categoryAdapter = useMemo(() => {
+    return new CategoryAdapter(new CategoryClient());
+  }, [])
 
-    const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
-    const recipeList = useGetRecipeList(recipeAdapter);
-    const categoryList = useGetCategories(categoryAdapter)
+  const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
+  const recipeList = useGetRecipeList(recipeAdapter);
+  const categoryList = useGetCategories(categoryAdapter)
+
+  const { mutateAsync: saveRecipeAsync } = useSaveRecipe(recipeAdapter)
+  
+  const submitRecipe = useCallback(async() => {
     
+    if(params.id && singleRecipe.recipe && singleRecipe.recipeCategories) {
+      const recipeData:SaveRecipe = {
+        id:Number(params.id),
+        recipe:singleRecipe.recipe,
+        categorIds: singleRecipe.recipeCategories.map((category: Category) => category.id as number),
+        description: singleRecipe.description,
+        ingredients: singleRecipe.ingredients
+      };
+      
+      await saveRecipeAsync(recipeData);
+    }
+    
+    setAppMessage("Recipe Updated");
+  }, [singleRecipe, params])
 
-//   const submitRecipe = e => {
-//     const updateRecipe = {
-//       "name": recipe.name,
-//       "url": recipe.url,
-//       "visible": recipe.visible,
-//       "recipe_image": recipe.recipe_image ? recipe.recipe_image : '',
-//       "blogger_id": recipe.blogger_id,
-//     }
-//     RecipeService.Update(params.id, updateRecipe).then((response) => {
-//       setAppMessage((oldMessage) => "Recipe Updated");
-//     });
-//   }
 
 //   const handleRecipeChange = (value, type) => {
 //     const currentRecipe = {...recipe};
@@ -224,7 +231,7 @@ const ViewRecipe = () => {
             }
           </>
         }
-          {/* <Button onClick={submitRecipe} variant="text">Save</Button> */}        
+        <Button onClick={submitRecipe} variant="text">Save</Button>        
       </Box>
     </Container>
   )
