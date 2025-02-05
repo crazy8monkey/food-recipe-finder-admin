@@ -33,4 +33,8 @@ export default class RecipeClient extends BaseAPIClient<any> {
     async getRelatedRecipes(id: number): Promise<Recipe[]> {
         return await this.get<Recipe[]>(`/${id}/additions`).then((response) => response.data);
     }
+
+    async getCategories(id: number): Promise<Recipe[]> {
+        return await this.get<Recipe[]>(`/${id}/categories`).then((response) => response.data);
+    }
 }

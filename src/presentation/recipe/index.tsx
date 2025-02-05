@@ -13,18 +13,19 @@ import {
   Box,
   TextField,
   Button,
-  Checkbox
+  Checkbox,
+  Autocomplete
 } from '@mui/material'
 
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import { useGetRecipeInfo } from '../../domain/use-case/use-get-recipe';
-import { Ingredient, Recipe, RecipeDetail } from '../../domain/model/recipe';
 import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
-import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
+import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
+import CategoryAdapter from '../../domain/adapter/category-adapter';
+import CategoryClient from '../../api/category-client';
+import { useGetCategories } from '../../domain/use-case/use-get-categories';
 // import { 
 //   appMessageState,
 //   viewRecipeAtom,
@@ -40,7 +41,6 @@ import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 const ViewRecipe = () => {
 
   const params = useParams()
-  //const recipeAtom = useRecoilValueLoadable(viewRecipeAtom(params.id));
   //const setAppMessage = useSetRecoilState(appMessageState);
 
   // const associatedRecipeListAtom = useRecoilValueLoadable(associatedRecipesAtom(recipe_id));
@@ -51,15 +51,14 @@ const ViewRecipe = () => {
       return new RecipeAdapter(new RecipeClient());
     }, [])
 
+    const categoryAdapter = useMemo(() => {
+      return new CategoryAdapter(new CategoryClient());
+    }, [])
+
     const singleRecipe = useGetRecipeInfo(recipeAdapter, params.id)
-
+    const recipeList = useGetRecipeList(recipeAdapter);
+    const categoryList = useGetCategories(categoryAdapter)
     
-
-//   useEffect(() => {
-//     if(allBloggerListAtom.state === "hasValue") {
-//         setBloggerList(allBloggerListAtom.contents)
-//     }
-//   }, [allBloggerListAtom.state, allBloggerListAtom.contents])
 
 //   const submitRecipe = e => {
 //     const updateRecipe = {
@@ -80,11 +79,6 @@ const ViewRecipe = () => {
 //     setRecipe(currentRecipe)
 //   }
 
-//   const handleVisibility = (event) => {
-//     const currentRecipe = {...recipe}
-//     currentRecipe.visible = event.target.checked
-//     setRecipe(currentRecipe);
-//   };
 
 
 //     RecipeService.UpdateInstructions(recipe_id, currentInstructions).then((response) => {
@@ -101,36 +95,36 @@ const ViewRecipe = () => {
   return(
     <Container>
       <Typography variant='h2'>Edit Recipe</Typography>
-        <Box style={{padding:'20px 0px 0px 0px'}}>
-          {singleRecipe.isError && 
+      <Box style={{padding:'20px 0px 0px 0px'}}>
+        {singleRecipe.isError && 
             <div>There is some problem!</div>
-          }
+        }
 
-          {singleRecipe.isLoading  &&
+        {singleRecipe.isLoading  &&
             <div>Loading...</div>
-          }
+        }
           
-          {singleRecipe.isFetched &&
-            <>
-              {singleRecipe.recipe && 
-                <>
-                  <Box style={{margin: '15px 0px'}}>
-                    <TextField 
-                      label="Recipe Name" 
-                      name='name'
-                      fullWidth
-                      value={singleRecipe.recipe.name}
-                      onChange={(evt) => {
-                        if(singleRecipe.recipe) {
-                          const currentRecipe = {...singleRecipe.recipe};
-                          currentRecipe.name = evt.target.value;
-                          singleRecipe.setRecipe(currentRecipe)
-                        }
-                      }}
-                      variant='outlined' 
-                    />
-                  </Box>
-                  {/* <Box style={{margin: '15px 0px'}}>
+        {singleRecipe.isFetched &&
+          <>
+            {singleRecipe.recipe && 
+              <>
+                <Box style={{margin: '15px 0px'}}>
+                  <TextField 
+                    label="Recipe Name" 
+                    name='name'
+                    fullWidth
+                    value={singleRecipe.recipe.name}
+                    onChange={(evt) => {
+                      if(singleRecipe.recipe) {
+                        const currentRecipe = {...singleRecipe.recipe};
+                        currentRecipe.name = evt.target.value;
+                        singleRecipe.setRecipe(currentRecipe)
+                      }
+                    }}
+                    variant='outlined' 
+                  />
+                </Box>
+                {/* <Box style={{margin: '15px 0px'}}>
                     <TextField 
                       label="Recipe Image URL" 
                       name='recipe_image'
@@ -139,77 +133,98 @@ const ViewRecipe = () => {
                       //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
                       variant='outlined' 
                     />
-                  </Box> */}
-                  <Box style={{margin: '15px 0px'}}>
-                    <Checkbox
-                      checked={singleRecipe.recipe.visible}
-                      onChange={(evt) => {
-                        if(singleRecipe.recipe) {
-                          const currentRecipe = {...singleRecipe.recipe}
-                          currentRecipe.visible = evt.target.checked ? true : false
-                          singleRecipe.setRecipe(currentRecipe);
-                        }
-                      }}
-                    /> Show Recipe
-                  </Box>
-                </>
-              }
+                </Box> */}
+                <Box style={{margin: '15px 0px'}}>
+                  <Checkbox
+                    checked={singleRecipe.recipe.visible}
+                    onChange={(evt) => {
+                      if(singleRecipe.recipe) {
+                        const currentRecipe = {...singleRecipe.recipe}
+                        currentRecipe.visible = evt.target.checked ? true : false
+                        singleRecipe.setRecipe(currentRecipe);
+                      }
+                    }}
+                  /> Show Recipe
+                </Box>
+              </>
+            }
 
-              {/* <Box style={{margin:'15px 0px'}}>
+            {singleRecipe.recipeCategories && categoryList.data && 
+              <Box style={{margin:'15px 0px'}}>
                 <Autocomplete
-                    multiple
-                    id="tags-outlined"
-                    options={recipeList.contents}
-                    value={[...associatedRecipes]}
-                    getOptionLabel={(option) => `${option.name}`}
-                    onChange={(evt, values) => setAssociatedRecipes(values)}
-                    filterSelectedOptions
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            variant="standard"
-                            label="Assocated Recipes"
-                            placeholder="Recipe"
-                        />
+                  multiple
+                  id="tags-outlined"
+                  options={categoryList.data}
+                  value={[...singleRecipe.recipeCategories]}
+                  getOptionLabel={(option) => `${option.name}`}
+                  onChange={(evt, values) => singleRecipe.setRecipeCategories(values)}
+                  filterSelectedOptions
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      variant="standard"
+                      label="Categories"
+                      placeholder="Categories"
+                    />
                     )}
                 />
-            </Box>
-            <Box>
-                <Button variant="text" onClick={UpdateAssociatedRecipes}>Save</Button>
-            </Box> */}
+              </Box>
+            }
 
-              {singleRecipe.ingredients && 
-                <>
-                  <div>Ingredients</div>
-                  <RecipeIngredients 
-                    ingredients={singleRecipe.ingredients} 
-                    setIngredients={singleRecipe.setIngredients}  
-                  />
-                </>
-              }
-              {singleRecipe.instructions && 
-                <>
-                  <div>Instructions</div>
-                  <RecipeInstructions 
-                    instructions={singleRecipe.instructions} 
-                    setInstructions={singleRecipe.setInstructions}
-                  />
-                </>
-              }
-            </>
-          }
-          {/* <Button onClick={submitRecipe} variant="text">Save</Button> */}
+            {singleRecipe.description &&
+              <textarea
+                style={{width: '100%'}}
+                rows={4}
+                placeholder="Add a comment"
+                value={singleRecipe.description}
+                onChange={(e) => singleRecipe.setDescription(e.target.value)} 
+              />
+            }
 
-        {/* 
-        
-        <CustomTabPanel value={tabIndex} index={3}>
-          <RecipeCategories recipe_id={params.id} />
-        </CustomTabPanel>
-        <CustomTabPanel value={tabIndex} index={4}>
-          <RecipeDescription recipe_id={params.id} />
-        </CustomTabPanel> */}
+            {singleRecipe.associatedRecipes && recipeList.data &&
+              <Box style={{margin:'15px 0px'}}>
+                <Autocomplete
+                  multiple
+                  id="tags-outlined"
+                  options={recipeList.data}
+                  value={[...singleRecipe.associatedRecipes]}
+                  getOptionLabel={(option) => `${option.name}`}
+                  onChange={(evt, values) => singleRecipe.setAssociatedRecipes(values)}
+                  filterSelectedOptions
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      variant="standard"
+                      label="Assocated Recipes"
+                      placeholder="Recipe"
+                    />
+                  )}
+                />
+              </Box>
+            }
+              
+            {singleRecipe.ingredients && 
+              <>
+                <div>Ingredients</div>
+                <RecipeIngredients 
+                  ingredients={singleRecipe.ingredients} 
+                  setIngredients={singleRecipe.setIngredients}  
+                />
+              </>
+            }
 
-        
+            {singleRecipe.instructions && 
+              <>
+                <div>Instructions</div>
+                <RecipeInstructions 
+                  instructions={singleRecipe.instructions} 
+                  setInstructions={singleRecipe.setInstructions}
+                />
+              </>
+            }
+          </>
+        }
+          {/* <Button onClick={submitRecipe} variant="text">Save</Button> */}        
       </Box>
     </Container>
   )

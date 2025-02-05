@@ -2,6 +2,7 @@ import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { Recipe, RecipeDetail, Ingredient } from "../model/recipe";
 import { IRecipeRepository } from "../repository/recipe-repository";
 import { useEffect, useState } from 'react';
+import { Category } from '../model/category';
 
 export const useGetRecipeInfo = (
     repository: IRecipeRepository,
@@ -12,9 +13,11 @@ export const useGetRecipeInfo = (
     const recipeInstructions = useGetRecipeInstructions(repository, id);
     const recipeDescription = useGetRecipeDescription(repository, id);
     const relatedRecipes = useGetRelatedRecipes(repository, id);
+    const categories = useGetRecipeCategories(repository, id)
     
 
     const [recipe, setRecipe] = useState<Recipe>();
+    const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
     const [ingredients, setIngredients] = useState<Ingredient[]>([])
     const [instructions, setInstructions] = useState<string[]>([])
     const [description, setDescription] = useState<string>('')
@@ -55,6 +58,15 @@ export const useGetRecipeInfo = (
         }
     }, [relatedRecipes.data])
 
+    useEffect(() => {
+        if(categories.data) {
+            setRecipeCategories(categories.data);
+        }
+    }, [categories.data])
+
+
+    
+
     
     return {
         isError, 
@@ -62,6 +74,8 @@ export const useGetRecipeInfo = (
         isFetched,
         recipe,
         setRecipe,
+        recipeCategories, 
+        setRecipeCategories,
         associatedRecipes, 
         setAssociatedRecipes,
         ingredients, 
@@ -126,6 +140,17 @@ const useGetRelatedRecipes = (
     return useQuery({
         queryKey:['related-recipes', id],
         queryFn:() => repository.getRelatedRecipes(Number(id)),
+        enabled: !!id
+    })
+}
+
+const useGetRecipeCategories = (
+    repository: IRecipeRepository,
+    id?: string
+): UseQueryResult<Category[]> => {
+    return useQuery({
+        queryKey:['recipe-categories', id],
+        queryFn:() => repository.getCategories(Number(id)),
         enabled: !!id
     })
 }
