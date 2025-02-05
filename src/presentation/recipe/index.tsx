@@ -1,9 +1,8 @@
 import './styles.scss'
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { 
   useSetRecoilState, 
-  useRecoilValueLoadable 
 } from 'recoil';
 import {
   Container,
@@ -28,19 +27,8 @@ import CategoryClient from '../../api/category-client';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
 import { appMessageState } from '../../state/app';
-import { SaveRecipe } from '../../domain/model/recipe';
+import { Recipe, SaveRecipe } from '../../domain/model/recipe';
 import { Category } from '../../domain/model/category';
-// import { 
-//   appMessageState,
-//   viewRecipeAtom,
-//   bloggerListAdam
-//  } from '../../state'
-// import RecipeIngredients from './ingredients'
-// import RecipeInstructions from './instructions'
-// import RecipeCategories from './categories'
-// import RecipeDescription from './description'
-
-
 
 const ViewRecipe = () => {
 
@@ -64,44 +52,30 @@ const ViewRecipe = () => {
   
   const submitRecipe = useCallback(async() => {
     
-    if(params.id && singleRecipe.recipe && singleRecipe.recipeCategories) {
-      const recipeData:SaveRecipe = {
-        id:Number(params.id),
-        recipe:singleRecipe.recipe,
-        categorIds: singleRecipe.recipeCategories.map((category: Category) => category.id as number),
-        description: singleRecipe.description,
-        ingredients: singleRecipe.ingredients
-      };
-      
-      await saveRecipeAsync(recipeData);
+    const recipeData:SaveRecipe = {
+      recipe:singleRecipe.recipe as Recipe,
+      categorIds: singleRecipe.recipeCategories.map((category: Category) => category.id as number),
+      description: singleRecipe.description,
+      ingredients: singleRecipe.ingredients,
+      instructions: singleRecipe.instructions,
+      relatedRecipes: singleRecipe.associatedRecipes.map((recipe: Recipe) => recipe.id as number)
+    };
+
+    if(params.id) {
+      recipeData.id = Number(params.id)
     }
+
+    await saveRecipeAsync(recipeData);
     
     setAppMessage("Recipe Updated");
   }, [singleRecipe, params])
 
-
-//   const handleRecipeChange = (value, type) => {
-//     const currentRecipe = {...recipe};
-//     currentRecipe[type] = value;
-//     setRecipe(currentRecipe)
-//   }
-
-
-
-//     RecipeService.UpdateInstructions(recipe_id, currentInstructions).then((response) => {
-    //       setAppMessage((oldMessage) => "Instructions Updated");
-    //     })
-
-    // const saveIngredients = e => {
-    //     const currentIngredients = [...ingredientsList]
-    //     RecipeService.UpdateIngredients(recipe_id, currentIngredients).then((response) => {
-    //       setAppMessage((oldMessage) => "Ingredients Updated");
-    //     });
-    // }
+  console.log("singleRecipe => ", singleRecipe);
+  console.log("params => ", params);
 
   return(
     <Container>
-      <Typography variant='h2'>Edit Recipe</Typography>
+      <Typography variant='h2'>{params.id ? "Edit" : "Add"} Recipe</Typography>
       <Box style={{padding:'20px 0px 0px 0px'}}>
         {singleRecipe.isError && 
             <div>There is some problem!</div>
@@ -113,14 +87,12 @@ const ViewRecipe = () => {
           
         {singleRecipe.isFetched &&
           <>
-            {singleRecipe.recipe && 
-              <>
-                <Box style={{margin: '15px 0px'}}>
-                  <TextField 
-                    label="Recipe Name" 
+            <Box style={{margin: '15px 0px'}}>
+              <TextField 
+                label="Recipe Name" 
                     name='name'
                     fullWidth
-                    value={singleRecipe.recipe.name}
+                    value={singleRecipe.recipe ? singleRecipe.recipe.name : ""}
                     onChange={(evt) => {
                       if(singleRecipe.recipe) {
                         const currentRecipe = {...singleRecipe.recipe};
@@ -130,8 +102,11 @@ const ViewRecipe = () => {
                     }}
                     variant='outlined' 
                   />
-                </Box>
-                {/* <Box style={{margin: '15px 0px'}}>
+            </Box>
+            {singleRecipe.recipe && 
+              <>
+                
+                <Box style={{margin: '15px 0px'}}>
                     <TextField 
                       label="Recipe Image URL" 
                       name='recipe_image'
@@ -140,7 +115,7 @@ const ViewRecipe = () => {
                       //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
                       variant='outlined' 
                     />
-                </Box> */}
+                </Box>
                 <Box style={{margin: '15px 0px'}}>
                   <Checkbox
                     checked={singleRecipe.recipe.visible}

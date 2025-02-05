@@ -30,9 +30,15 @@ export interface SaveRecipe {
     recipe: Recipe;
     categorIds: number[];
     description: string;
-    ingredients: Ingredient[]
+    ingredients: Ingredient[];
+    instructions: string[];
+    relatedRecipes: number[];
 }
 
 export interface UpdateDescription {
   text: string;
+}
+
+export interface NewRecipe {
+  id: number;
 }

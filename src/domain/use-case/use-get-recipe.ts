@@ -8,66 +8,94 @@ export const useGetRecipeInfo = (
     repository: IRecipeRepository,
     id?: string
 ) => {
-    const recipeDetail = useGetRecipe(repository, id);
-    const recipeIngredients = useGetRecipeIngredients(repository, id);
-    const recipeInstructions = useGetRecipeInstructions(repository, id);
-    const recipeDescription = useGetRecipeDescription(repository, id);
-    const relatedRecipes = useGetRelatedRecipes(repository, id);
-    const categories = useGetRecipeCategories(repository, id)
-    
-
-    const [recipe, setRecipe] = useState<Recipe>();
+    const [recipe, setRecipe] = useState<Recipe>({
+        name: "",
+        url: "",
+        visible: false, 
+        page_id: 0,
+        recipe_image: "",
+        blogger_id: 0
+    });
     const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
     const [ingredients, setIngredients] = useState<Ingredient[]>([])
     const [instructions, setInstructions] = useState<string[]>([])
     const [description, setDescription] = useState<string>('')
     const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
     
-    const isError = recipeDetail.isError || recipeIngredients.isError || recipeInstructions.isError || recipeDescription.isError || relatedRecipes.isError || categories.isError;
-    const isLoading = recipeDetail.isLoading || recipeIngredients.isLoading || recipeInstructions.isLoading || recipeDescription.isLoading || relatedRecipes.isLoading || categories.isError;
-    const isFetched = recipeDetail.isFetched || recipeIngredients.isFetched || recipeInstructions.isFetched || recipeDescription.isFetched || relatedRecipes.isFetched || categories.isFetched;
-
-    useEffect(() => {
-        if(recipeDetail.data) {
-            const recipe: Recipe = recipeDetail.data;
-            setRecipe(recipe)
-        }
-    }, [recipeDetail.data])
-
-    useEffect(() => {
-        if(recipeIngredients.data) {
-            setIngredients(recipeIngredients.data);
-        }
-    }, [recipeIngredients.data])
-
-    useEffect(() => {
-        if(recipeInstructions.data) {
-            setInstructions(recipeInstructions.data);
-        }
-    }, [recipeInstructions.data])
-
-    useEffect(() => {
-        if(recipeDescription.data) {
-            setDescription(recipeDescription.data);
-        }
-    }, [recipeDescription.data])
-
-    useEffect(() => {
-        if(relatedRecipes.data) {
-            setAssociatedRecipes(relatedRecipes.data);
-        }
-    }, [relatedRecipes.data])
-
-    useEffect(() => {
-        if(categories.data) {
-            setRecipeCategories(categories.data);
-        }
-    }, [categories.data])
-
-
+    const [isError, setIsError] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isFetched, setIsFetched] = useState<boolean>(false);
     
 
+    const recipeDetail = useGetRecipe(repository, id);
+    const recipeIngredients = useGetRecipeIngredients(repository, id);
+    const recipeInstructions = useGetRecipeInstructions(repository, id);
+    const recipeDescription = useGetRecipeDescription(repository, id);
+    const relatedRecipes = useGetRelatedRecipes(repository, id);
+    const categories = useGetRecipeCategories(repository, id);
+
+    useEffect(() => {
+        if(id) {
+            if(recipeDetail.data) {
+                const recipe: Recipe = recipeDetail.data;
+                setRecipe(recipe)
+            }
+            if(recipeIngredients.data) {
+                setIngredients(recipeIngredients.data);
+            }
+            if(recipeInstructions.data) {
+                setInstructions(recipeInstructions.data);
+            }
+            if(recipeDescription.data) {
+                setDescription(recipeDescription.data);
+            }
+            if(relatedRecipes.data) {
+                setAssociatedRecipes(relatedRecipes.data);
+            }
+            if(categories.data) {
+                setRecipeCategories(categories.data);
+            }
+            setIsError(
+                recipeDetail.isError || 
+                recipeIngredients.isError || 
+                recipeInstructions.isError || 
+                recipeDescription.isError || 
+                relatedRecipes.isError || 
+                categories.isError
+            );
     
+            setIsLoading(
+                recipeDetail.isLoading || 
+                recipeIngredients.isLoading || 
+                recipeInstructions.isLoading || 
+                recipeDescription.isLoading || 
+                relatedRecipes.isLoading || 
+                categories.isLoading
+            );
+    
+            setIsFetched(
+                recipeDetail.isFetched || 
+                recipeIngredients.isFetched || 
+                recipeInstructions.isFetched || 
+                recipeDescription.isFetched || 
+                relatedRecipes.isFetched || 
+                categories.isFetched
+            )
+        } else {
+            setIsError(false);
+            setIsLoading(false);
+            setIsFetched(true);
+        }
+    }, [
+        recipeDetail, 
+        recipeIngredients, 
+        recipeInstructions, 
+        recipeDescription, 
+        relatedRecipes, 
+        categories,
+        id
+    ]);
+
     return {
         isError, 
         isLoading,

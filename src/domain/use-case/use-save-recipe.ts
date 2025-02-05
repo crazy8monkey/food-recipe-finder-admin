@@ -13,10 +13,15 @@ export const useSaveRecipe = (
                 await repository.updateCategories(data.id, data.categorIds);
                 await repository.updateDescription(data.id, {text: data.description});
                 await repository.updateIngredients(data.id, data.ingredients);
+                await repository.updateInstructions(data.id, data.instructions);
+                await repository.updatedRelatedRecipes(data.id, data.relatedRecipes);
+            } else {
+                const newRecipeResponse = await repository.newRecipe(data.recipe);
+                if(newRecipeResponse) {
+                    //need to update logic here
+                }
             }
         },
-        // onSuccess: (id, data) => {
-        //     queryClient.setQueryData(['category', id], data)
-        // },
+        
     });
 }

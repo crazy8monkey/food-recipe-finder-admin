@@ -8,9 +8,7 @@ export const useRemoveRecipe = (
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn:(id:number): Promise<void> => repository.remove(id),
-        onSuccess: (data, id) => {
-            
-            //queryClient.invalidateQueries("recipe-list");
+        onSuccess: (data, id) => {            
             queryClient.setQueryData(['recipe-list'], (oldData: Recipe[]) => {
                 return oldData.filter(item => item.id !== id);
             });

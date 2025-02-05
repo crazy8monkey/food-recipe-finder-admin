@@ -1,5 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { Ingredient, Recipe, UpdateDescription } from "../domain/model/recipe";
+import { Ingredient, NewRecipe, Recipe, UpdateDescription } from "../domain/model/recipe";
 
 export default class RecipeClient extends BaseAPIClient<any> {
     constructor() {
@@ -12,6 +12,10 @@ export default class RecipeClient extends BaseAPIClient<any> {
     
     async getRecipe(id: number): Promise<Recipe> {
         return await this.get<Recipe>(`/${id}`).then((response) => response.data);
+    }
+
+    async newRecipe(data: Recipe): Promise<NewRecipe> {
+        return await this.post<NewRecipe>('', data).then((response) => response.data);
     }
 
     async updateRecipe(id: number, data: Recipe): Promise<Recipe> {
@@ -34,9 +38,9 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<string[]>(`/${id}/instructions`).then((response) => response.data);
     }
 
-    // UpdateInstructions(id, data) {
-    //     return api.post(`${apiUrl}/${id}/instructions`, data).then((resp) => resp.data)
-    //   }
+    async updateInstructions(id: number, data: string[]): Promise<any> {
+        return await this.post(`/${id}/instructions`, data).then((response) => response.data);
+    }
 
     async getDescription(id: number): Promise<string> {
         return await this.get<string>(`/${id}/description`).then((response) => response.data);
@@ -48,6 +52,10 @@ export default class RecipeClient extends BaseAPIClient<any> {
 
     async getRelatedRecipes(id: number): Promise<Recipe[]> {
         return await this.get<Recipe[]>(`/${id}/associated`).then((response) => response.data);
+    }
+
+    async updatedRelatedRecipes(id: number, data: number[]): Promise<void> {
+        return await this.post<void>(`/${id}/associated`, data).then((response) => response.data);
     }
 
     async getCategories(id: number): Promise<Recipe[]> {
