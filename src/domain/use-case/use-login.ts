@@ -9,7 +9,7 @@ export const useLogin = (
     const navigate = useNavigate();
 
     return useMutation({
-        mutationFn:(data:Login): Promise<TokenResponse> => repository.login(data),
+        mutationFn:(data:Login): Promise<TokenResponse> => repository.login(data, 'admin'),
         onSuccess: (data: TokenResponse) => {
             localStorage.setItem("admin_token", data.token);
             navigate(`/recipes`)

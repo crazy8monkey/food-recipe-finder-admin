@@ -1,6 +1,5 @@
 import './styles.scss';
 import React, { useCallback, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
     Container,
     TextField,
@@ -18,14 +17,14 @@ const Login = () => {
         return new LoginAdapter(new LoginClient());
     }, [])
 
-    const { mutateAsync: loginUser} = useLogin(loginAdapter)
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+    const { mutateAsync: loginUser } = useLogin(loginAdapter)
+    const [email, setEmail] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
 
     const handleSubmit = useCallback(async(evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
-        loginUser({ email, password })
-    }, [])
+        await loginUser({ email, password })
+    }, [email, password])
     
 
     return (

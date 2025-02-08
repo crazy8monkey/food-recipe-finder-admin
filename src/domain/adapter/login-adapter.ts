@@ -9,8 +9,8 @@ export default class LoginAdapter implements ILoginRepository {
         this.api = api;
     }
     
-    async login(data: Login): Promise<TokenResponse> {
-        return await this.api.login(data);
+    async login(data: Login, type: string): Promise<TokenResponse> {
+        return await this.api.login(data, type);
     }
     
 }

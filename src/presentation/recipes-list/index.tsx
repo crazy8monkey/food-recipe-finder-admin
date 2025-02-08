@@ -1,5 +1,5 @@
 import './styles.scss';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo, useState } from 'react';
 import { Link } from "react-router-dom";
 
 import {
@@ -25,8 +25,7 @@ import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
 import PaginationActions from '../components/pagination-actions';
 import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
 import { Recipe } from '../../domain/model/recipe';
-import { useSetRecoilState } from 'recoil';
-import { appMessageState } from '../../state/app';
+import { SnackBarContext } from '../../context/snackbar';
 
 
 const RecipesList = () => {
@@ -37,7 +36,7 @@ const RecipesList = () => {
 
   const [page, setPage] = useState<number>(0);
   const [rowsPerPage, setRowsPerPage] = useState<number>(5);
-  const setAppMessage = useSetRecoilState(appMessageState);
+  const { setMessage } = useContext(SnackBarContext);
 
   const recipeList = useGetRecipeList(recipeAdapter);
   const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter)
@@ -45,7 +44,7 @@ const RecipesList = () => {
   
   const removeRecipe = useCallback(async(id: number) => {
     await removeRecipeAsync(id);     
-    setAppMessage(() => "Recipe Removed");
+    setMessage("Recipe Removed");
   }, [recipeAdapter])
 
   const emptyRows =

@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosResponse } from "axios";
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 
 export default class BaseAPIClient<U> {
     private client: AxiosInstance;
@@ -18,8 +18,8 @@ export default class BaseAPIClient<U> {
         return this.client.get(url);
     }
 
-    async post<T>(url: string, data: U): Promise<AxiosResponse<T>> {
-        return this.client.post(url, data);
+    async post<T>(url: string, data: U, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
+        return this.client.post(url, data, config);
     }
 
     async put<T>(url: string, data: U): Promise<AxiosResponse<T>> {

@@ -1,10 +1,9 @@
 import './App.css';
 import { Route, Routes } from 'react-router-dom';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { Snackbar } from '@mui/material';
 
 import Login from './presentation/login';
-import GuardedRoutes from './presentation/components/guarded-route';
+//import GuardedRoutes from './presentation/components/guarded-route';
 import RecipesList from './presentation/recipes-list';
 import Header from './presentation/components/header';
 import ViewRecipe from './presentation/recipe';
@@ -14,16 +13,17 @@ import IngredientList from './presentation/ingredient-list';
 import IngredientEdit from './presentation/ingredient-edit';
 import SearchList from './presentation/search-list';
 import ContactList from './presentation/contact-list';
-import { appMessageState } from './state/app';
-import { useCallback } from 'react';
+import { useCallback, useContext } from 'react';
+import { SnackBarContext } from './context/snackbar';
 
 function App() {
-  const currentAppMessage = useRecoilValue(appMessageState);
-  const setAppMessage = useSetRecoilState(appMessageState)
-
+  const { message, setMessage } = useContext(SnackBarContext);
+  
   const closeSnackBar = useCallback(() => {
-    setAppMessage(() => "");
-  }, [currentAppMessage])
+    setMessage("");
+  }, [message])
+
+  console.log("message test => ", message);
 
   return (
     <>
@@ -31,7 +31,7 @@ function App() {
         <Header />
       }
        <Routes>
-          <Route index element={<Login />} />
+          <Route path= "/" element={<Login />} />
           <Route path="/recipes" element={<RecipesList />} />
           <Route path="/recipes/add" element={<ViewRecipe />} />
           <Route path="/recipes/edit/:id" element={<ViewRecipe />} />
@@ -41,25 +41,15 @@ function App() {
           <Route path="/ingredients/:id" element={<IngredientEdit />} />    
           <Route path="/search-results" element={<SearchList />} />
           <Route path="/contacts" element={<ContactList />} />
-          {/* <Route element={ <GuardedRoutes /> }>
-            
-            
-            
-            
-            
-            
-            
-            
-          </Route>         */}
         </Routes>
       <Snackbar
         anchorOrigin= {{
           vertical: 'top',
             horizontal: 'center',
           }}
-          open={currentAppMessage !== ""}
+          open={message !== ""}
           onClose={closeSnackBar}
-          message={currentAppMessage}
+          message={message}
       />
     </>    
   );
