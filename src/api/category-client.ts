@@ -10,6 +10,10 @@ export default class CategoryClient extends BaseAPIClient<any> {
         return await this.get<Category[]>('').then((response) => response.data);
     }
 
+    async createCategory(data: Category): Promise<Category> {
+        return await this.post<Category>(``, data).then((response) => response.data);
+    }
+
     async getCategory(id: number): Promise<Category> {
         return await this.get<Category>(`/${id}`).then((response) => response.data);
     }

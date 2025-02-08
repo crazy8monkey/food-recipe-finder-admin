@@ -1,6 +1,5 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo, useState } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState } from 'recoil';
 import {
     Container,
     Typography,
@@ -22,23 +21,26 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import CategoryClient from '../../api/category-client';
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
-import { appMessageState } from '../../state/app';
 import { Category } from '../../domain/model/category';
 import PaginationActions from '../components/pagination-actions';
 import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
+import { SnackBarContext } from '../../context/snackbar';
+import { useCreateCategory } from '../../domain/use-case/use-create-category';
 
 const CategoriesList = () => {
+
+    const { setMessage } = useContext(SnackBarContext)
 
     const categoryAdapter = useMemo(() => {
         return new CategoryAdapter(new CategoryClient());
     }, [])
 
-    const setAppMessage = useSetRecoilState(appMessageState);
     const [page, setPage] = useState<number>(0);
     const [newCategory, setNewCategory] = useState<string>("");
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 
     const categoryList = useGetCategories(categoryAdapter)
+    const { mutateAsync: saveNewCategory} = useCreateCategory(categoryAdapter)
     const { mutateAsync: removeCategoryAsync } = useRemoveCategory(categoryAdapter)
 
     const emptyRows =
@@ -53,27 +55,16 @@ const CategoriesList = () => {
         setPage(0);
     };
 
-    const saveCategory = () => {
-        // const currentCategories = [...categoriesList];
-        // const categoryPersist = { name: newCategory, analyze_category: 0 }
-        // CategoriesService.Add(categoryPersist).then((response) => {
-            
-        //     currentCategories.push({
-        //         id: response.id,
-        //         name: newCategory,
-        //         analyze_category: false
-        //     });
-
-        //     setNewCategory("");
-        //     setCategoriesList(() => [...currentCategories]);
-        //     setAppMessage((oldMessage) => "Category Added");
-        // })
-    }
+    const saveCategory = useCallback(async() => {
+        await saveNewCategory({ name: newCategory, analyze_category: false });
+        setMessage("Category Added");
+    }, [newCategory, saveNewCategory])
 
     const removeCategory = useCallback(async(categoryId: number) => {
         await removeCategoryAsync(categoryId);
-        setAppMessage(() => "Category Removed");
-    }, [])
+        setMessage("Category Removed");
+        setNewCategory('');
+    }, [removeCategoryAsync, setMessage, setNewCategory])
 
     return (
         <Container>

@@ -13,21 +13,24 @@ import IngredientList from './presentation/ingredient-list';
 import IngredientEdit from './presentation/ingredient-edit';
 import SearchList from './presentation/search-list';
 import ContactList from './presentation/contact-list';
-import { useCallback, useContext } from 'react';
-import { SnackBarContext } from './context/snackbar';
+import { useCallback, useContext, useState } from 'react';
+//import { SnackBarContext } from './context/snackbar';
 import GuardedRoute from './presentation/components/guarded-route';
+import { SnackBarContext } from './context/snackbar';
 
 function App() {
-  const { message, setMessage } = useContext(SnackBarContext);
+  const [message, setMessage] = useState<string>("");
+  // const { message, setMessage } = useContext(SnackBarContext);
   
   const closeSnackBar = useCallback(() => {
+    console.log("message test => ", message);
     setMessage("");
-  }, [message, setMessage])
+  }, [setMessage])
 
-  console.log("message test => ", message);
+  
 
   return (
-    <>
+    <SnackBarContext.Provider value= {{ message, setMessage }}>
       {localStorage.getItem("admin_token") !== null &&  
         <Header />
       }
@@ -88,7 +91,7 @@ function App() {
           onClose={closeSnackBar}
           message={message}
       />
-    </>    
+    </SnackBarContext.Provider>    
   );
 }
 

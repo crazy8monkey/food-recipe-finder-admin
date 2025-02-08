@@ -12,6 +12,10 @@ export default class CategoryAdapter implements ICategoryRepository {
     async getCategory(id: number): Promise<Category> {
         return await this.api.getCategory(id);
     }
+
+    async createCategory(data: Category): Promise<Category> {
+        return await this.api.createCategory(data);
+    }
     
     async getCategories(): Promise<Category[]> {
         return await this.api.getCategories();
