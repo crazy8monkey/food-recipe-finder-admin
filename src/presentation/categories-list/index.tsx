@@ -58,12 +58,13 @@ const CategoriesList = () => {
     const saveCategory = useCallback(async() => {
         await saveNewCategory({ name: newCategory, analyze_category: false });
         setMessage("Category Added");
-    }, [newCategory, saveNewCategory])
+        setNewCategory('');
+    }, [newCategory, setMessage, saveNewCategory])
 
     const removeCategory = useCallback(async(categoryId: number) => {
         await removeCategoryAsync(categoryId);
-        setMessage("Category Removed");
         setNewCategory('');
+        setMessage("Category Removed");
     }, [removeCategoryAsync, setMessage, setNewCategory])
 
     return (
