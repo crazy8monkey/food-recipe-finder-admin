@@ -15,13 +15,14 @@ import SearchList from './presentation/search-list';
 import ContactList from './presentation/contact-list';
 import { useCallback, useContext } from 'react';
 import { SnackBarContext } from './context/snackbar';
+import GuardedRoute from './presentation/components/guarded-route';
 
 function App() {
   const { message, setMessage } = useContext(SnackBarContext);
   
   const closeSnackBar = useCallback(() => {
     setMessage("");
-  }, [message])
+  }, [message, setMessage])
 
   console.log("message test => ", message);
 
@@ -30,18 +31,54 @@ function App() {
       {localStorage.getItem("admin_token") !== null &&  
         <Header />
       }
-       <Routes>
-          <Route path= "/" element={<Login />} />
-          <Route path="/recipes" element={<RecipesList />} />
-          <Route path="/recipes/add" element={<ViewRecipe />} />
-          <Route path="/recipes/edit/:id" element={<ViewRecipe />} />
-          <Route path="/categories" element={<CategoriesList />} />
-          <Route path="/categories/:category_id" element={<CategoriesEdit />} />
-          <Route path="/ingredients" element={<IngredientList />} />
-          <Route path="/ingredients/:id" element={<IngredientEdit />} />    
-          <Route path="/search-results" element={<SearchList />} />
-          <Route path="/contacts" element={<ContactList />} />
-        </Routes>
+      <Routes>
+        <Route path= "/" element={<Login />} />
+        <Route path="/recipes" element={
+          <GuardedRoute>
+            <RecipesList />
+          </GuardedRoute>
+        }/>
+        <Route path="/recipes/add" element={
+          <GuardedRoute>
+            <ViewRecipe />
+          </GuardedRoute>
+        }/>
+        <Route path="/recipes/edit/:id" element={
+          <GuardedRoute>
+            <ViewRecipe />
+          </GuardedRoute>
+        }/>
+        <Route path="/categories" element={
+          <GuardedRoute>
+            <CategoriesList />  
+          </GuardedRoute>
+        }/>
+        <Route path="/categories/:category_id" element={
+          <GuardedRoute>
+            <CategoriesEdit />
+          </GuardedRoute>
+        }/>
+        <Route path="/ingredients" element={
+          <GuardedRoute>
+            <IngredientList />
+          </GuardedRoute>
+        }/>
+        <Route path="/ingredients/:id" element={
+          <GuardedRoute>
+            <IngredientEdit />
+          </GuardedRoute>
+        }/>    
+        <Route path="/search-results" element={
+          <GuardedRoute>
+            <SearchList />
+          </GuardedRoute>
+        }/>
+        <Route path="/contacts" element={
+          <GuardedRoute>
+            <ContactList />
+          </GuardedRoute>
+        }/>
+      </Routes>
       <Snackbar
         anchorOrigin= {{
           vertical: 'top',

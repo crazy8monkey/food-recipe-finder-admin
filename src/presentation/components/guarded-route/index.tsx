@@ -1,9 +1,17 @@
-import { Outlet, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Navigate } from 'react-router-dom';
 
-const GuardedRoutes = () => {
-    const navigate = useNavigate();
+interface GuardedRouteInterface {
+    children: React.ReactNode;
+  }
 
-    return localStorage.getItem("admin_token") != null ? <Outlet/> : navigate('/')
+const GuardedRoute: React.FC<GuardedRouteInterface> = ({ children }) => {
+    
+    if (localStorage.getItem("admin_token") == null) {
+        return <Navigate to='/' />;
+    }
+    
+    return <>{children}</>;
 };
 
-export default GuardedRoutes;
+export default GuardedRoute;
