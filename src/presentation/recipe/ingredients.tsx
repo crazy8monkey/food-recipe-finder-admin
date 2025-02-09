@@ -1,14 +1,5 @@
-import React, { useState, useEffect, useCallback, useMemo, SyntheticEvent, ChangeEvent } from 'react';
+import React, { useCallback, SyntheticEvent, ChangeEvent } from 'react';
 import './styles.scss'
-import { 
-    useSetRecoilState
-} from 'recoil';
-import {
-    Box,
-    Button,
-    Autocomplete,
-    TextField
-} from '@mui/material'
 // import { 
 //     appMessageState,
 //     recipeIngredientsAtom,
@@ -39,16 +30,16 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
           ingredient_id: 0
         }); 
         setIngredients(currentIngredients);
-    }, [ingredients]);
+    }, [ingredients, setIngredients]);
 
     const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
         const { value, name } = evt.target;
         const currentIngredients = [...ingredients];
         const currentIngredient: Ingredient = {...currentIngredients[index]} 
-        if(name == "notes") {
+        if(name === "notes") {
             currentIngredient.notes = value;
         }
-        if(name == "measurement") {
+        if(name === "measurement") {
             currentIngredient.measurement = value;
         }
         

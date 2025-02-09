@@ -17,6 +17,10 @@ export default class IngredientAdapter implements IIngredientRepository {
         return await this.api.getItem(id)
     }
 
+    async creatItem(data: Nutrition): Promise<Nutrition> {
+        return await this.api.createItem(data);
+    }
+
     async updateItem(id: number, data: Nutrition): Promise<Nutrition> {
         return await this.api.updateItem(id, data);
     }

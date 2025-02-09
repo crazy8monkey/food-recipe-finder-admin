@@ -1,9 +1,8 @@
 import './App.css';
+import { useCallback, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Snackbar } from '@mui/material';
-
 import Login from './presentation/login';
-//import GuardedRoutes from './presentation/components/guarded-route';
 import RecipesList from './presentation/recipes-list';
 import Header from './presentation/components/header';
 import ViewRecipe from './presentation/recipe';
@@ -13,22 +12,18 @@ import IngredientList from './presentation/ingredient-list';
 import IngredientEdit from './presentation/ingredient-edit';
 import SearchList from './presentation/search-list';
 import ContactList from './presentation/contact-list';
-import { useCallback, useContext, useState } from 'react';
-//import { SnackBarContext } from './context/snackbar';
+
 import GuardedRoute from './presentation/components/guarded-route';
 import { SnackBarContext } from './context/snackbar';
 
 function App() {
   const [message, setMessage] = useState<string>("");
-  // const { message, setMessage } = useContext(SnackBarContext);
   
   const closeSnackBar = useCallback(() => {
-    console.log("message test => ", message);
     setMessage("");
   }, [setMessage])
 
   
-
   return (
     <SnackBarContext.Provider value= {{ message, setMessage }}>
       {localStorage.getItem("admin_token") !== null &&  

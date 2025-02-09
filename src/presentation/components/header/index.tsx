@@ -19,8 +19,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import SettingsIcon from '@mui/icons-material/Settings';
 import { MenuItem } from '../../../domain/model/menu-item';
 
-const drawerWidth = 240;
-
 const drawerMenu = () => {
   const links:MenuItem[] = [
     {

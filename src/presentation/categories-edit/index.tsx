@@ -2,13 +2,13 @@ import {
     useState, 
     useEffect, 
     useMemo,
-    useCallback
+    useCallback,
+    useContext
 } from 'react'
 import { 
     Link, 
     useParams 
 } from "react-router-dom";
-
 import {
     Box,
     TextField,
@@ -21,12 +21,14 @@ import {
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import CategoryClient from '../../api/category-client';
 import { useGetCategory } from '../../domain/use-case/use-get-category';
-import { useSetRecoilState } from 'recoil';
-import { appMessageState } from '../../state/app';
 import { useSaveCategory } from '../../domain/use-case/use-save-category';
+import { SnackBarContext } from '../../context/snackbar';
 
 const CategoriesEdit = () => {
+    
     const params = useParams()
+
+    const { setMessage } = useContext(SnackBarContext)
 
     const categoryAdapter = useMemo(() => {
         return new CategoryAdapter(new CategoryClient());
@@ -35,7 +37,6 @@ const CategoriesEdit = () => {
     const currentCategory = useGetCategory(categoryAdapter, params.category_id);
     const { mutateAsync: updateCategory} = useSaveCategory(categoryAdapter)
 
-    const setAppMessage = useSetRecoilState(appMessageState);
     const [name, setName] = useState<string>('');
 
     useEffect(() => {
@@ -53,10 +54,10 @@ const CategoriesEdit = () => {
                     analyze_category: false,
                 }
             });
-            setAppMessage(() => "Category Updated");
+            setMessage("Category Updated");
         }
         
-    }, [params.category_id, name]); 
+    }, [params.category_id, name, updateCategory, setMessage]); 
 
     return (
         <Container>

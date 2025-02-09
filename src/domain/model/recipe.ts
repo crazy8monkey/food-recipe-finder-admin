@@ -1,10 +1,3 @@
-export interface RecipeDetail {
-  isError: boolean;
-  isLoading: boolean;
-  isFetched: boolean;
-  recipe: Recipe;
-}
-
 export interface Recipe {
   id?: number;
   name: string; 

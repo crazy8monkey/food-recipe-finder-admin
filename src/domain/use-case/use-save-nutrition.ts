@@ -1,19 +1,29 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
 import { IIngredientRepository } from '../repository/ingredient-repository';
-import { Nutrition } from '../model/nutrition';
+import { Nutrition, SaveNutrition } from '../model/nutrition';
 
 export const useSaveNutrition = (
     repository: IIngredientRepository
-): UseMutationResult<Nutrition, Error, { id:number, data: Nutrition }, unknown> => {
+): UseMutationResult<Nutrition| void, Error, SaveNutrition, unknown> => {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:({ 
-            id, data 
-        }: { 
-            id:number, data: Nutrition 
-        }): Promise<Nutrition> => repository.updateItem(id, data),
-        onSuccess: (id, data) => {
-            queryClient.setQueryData(['ingredient', id], data)
+        mutationFn:async(data: SaveNutrition): Promise<Nutrition| void> => {
+            if(data.id) {
+                queryClient.setQueryData(['ingredient', data.id], data.nutrition)
+                return await repository.updateItem(data.id, data.nutrition);                    
+            } else {
+                const response = await repository.creatItem(data.nutrition);
+                const newNutrition = {
+                    id: response.id,
+                    ...data.nutrition
+                }
+                
+                queryClient.setQueryData(['nutrition-list'], (oldData: Nutrition[]) => {
+                    const newData = [...oldData];
+                    newData.push(newNutrition)
+                    return newData;
+                });
+            }
         },
     });
 }

@@ -1,5 +1,5 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { Recipe, RecipeDetail, Ingredient } from "../model/recipe";
+import { Recipe, Ingredient } from "../model/recipe";
 import { IRecipeRepository } from "../repository/recipe-repository";
 import { useEffect, useState } from 'react';
 import { Category } from '../model/category';

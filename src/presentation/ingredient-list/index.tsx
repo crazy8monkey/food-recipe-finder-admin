@@ -1,6 +1,5 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useContext } from 'react';
 import { Link } from "react-router-dom";
-import { useSetRecoilState } from 'recoil';
 import {
     Container,
     Typography,
@@ -15,18 +14,22 @@ import {
     TableRow,
     TableFooter,
     TablePagination,
-    IconButton
+    IconButton,
+    Button
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
-import { appMessageState } from '../../state/app';
 import { useRemoveNutrition } from '../../domain/use-case/use-remove-nutrition';
 import PaginationActions from '../components/pagination-actions';
 import { Nutrition } from '../../domain/model/nutrition';
+import { SnackBarContext } from '../../context/snackbar';
+import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
 
 const IngredientList = () => {
+
+    const { setMessage } = useContext(SnackBarContext)
 
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
@@ -34,12 +37,12 @@ const IngredientList = () => {
 
     const nutritionList = useGetNutritionList(ingredientAdapter);
     const { mutateAsync: removeIngredientAsync } = useRemoveNutrition(ingredientAdapter)
+    const { mutateAsync: saveNutritionAsync} = useSaveNutrition(ingredientAdapter)
 
     const [newNutrition, setNewNutrition] = useState("");
     const [page, setPage] = useState<number>(0);
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
-    const setAppMessage = useSetRecoilState(appMessageState);
-
+    
     const emptyRows =
         page > 0 && nutritionList.data ? Math.max(0, (1 + page) * rowsPerPage - nutritionList.data.length) : 0;
 
@@ -52,28 +55,21 @@ const IngredientList = () => {
         setPage(0);
     };
 
-    // const saveIntrution = () => {
-    //     const currentIngredients = [...nutritionList];
-    //     const nutritionPersist = { 
-    //         name: newNutrition, 
-    //         nutrition: ''
-    //     }
-    //     IngredientService.Add(nutritionPersist).then((response) => {
-    //         currentIngredients.push({
-    //             id: response.id,
-    //             ...nutritionPersist
-    //         });
-
-    //         setNewNutrition("");
-    //         setNutritionList(() => [...currentIngredients]);
-    //         setAppMessage((oldMessage) => "Ingredient Added");
-    //     })
-    // }
+    const saveIntrution = useCallback(async() => {
+        await saveNutritionAsync({ 
+            nutrition: {
+                name: newNutrition, 
+                nutrition: ''
+            }
+        });
+        setMessage("Ingredient Added");
+        setNewNutrition('');
+    }, [newNutrition, saveNutritionAsync, setMessage, setNewNutrition]);
 
     const removeNutrition = useCallback(async(nutritionId: number) => {
         await removeIngredientAsync(nutritionId);
-        setAppMessage(() => "Ingredient Removed");
-    }, [ingredientAdapter])
+        setMessage("Ingredient Removed");
+    }, [setMessage, removeIngredientAsync])
 
     return (
         <Container>
@@ -89,7 +85,7 @@ const IngredientList = () => {
                     value={newNutrition}
                     onChange={(evt) => setNewNutrition(evt.target.value)}
                 />
-             {/* <Button variant="text" onClick={() => saveIntrution()}>Save</Button> */}
+             <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
             </Box>
 
             {nutritionList.isError && 

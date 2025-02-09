@@ -67,7 +67,7 @@ const IngredientEdit = () => {
         if(params.id && ingredient.data && ingredient.data.nutrition) {
             await updateIngredientInfo({
                 id: Number(params.id),
-                data: {
+                nutrition: {
                     name,
                     nutrition: ingredient.data.nutrition
                 }

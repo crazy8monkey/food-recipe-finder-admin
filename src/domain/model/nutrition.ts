@@ -4,3 +4,8 @@ export interface Nutrition {
     product_count?:number;
     nutrition?:string;
 }
+
+export interface SaveNutrition {
+    id?:number;
+    nutrition: Nutrition
+}

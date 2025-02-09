@@ -24,7 +24,7 @@ const Login = () => {
     const handleSubmit = useCallback(async(evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
         await loginUser({ email, password })
-    }, [email, password])
+    }, [email, password, loginUser])
     
 
     return (

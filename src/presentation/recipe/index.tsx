@@ -7,15 +7,12 @@ import {
 import {
   Container,
   Typography,
-  Tabs,
-  Tab,
   Box,
   TextField,
   Button,
   Checkbox,
   Autocomplete
 } from '@mui/material'
-
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import { useGetRecipeInfo } from '../../domain/use-case/use-get-recipe';
@@ -28,7 +25,7 @@ import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
 import { appMessageState } from '../../state/app';
 import { Recipe, SaveRecipe } from '../../domain/model/recipe';
-import { Category } from '../../domain/model/category';
+import { getCategoryIds } from '../../domain/services/get-category-ids';
 
 const ViewRecipe = () => {
 
@@ -54,7 +51,7 @@ const ViewRecipe = () => {
     
     const recipeData:SaveRecipe = {
       recipe:singleRecipe.recipe as Recipe,
-      categorIds: singleRecipe.recipeCategories.map((category: Category) => category.id as number),
+      categorIds: getCategoryIds(singleRecipe.recipeCategories),
       description: singleRecipe.description,
       ingredients: singleRecipe.ingredients,
       instructions: singleRecipe.instructions,
@@ -69,9 +66,6 @@ const ViewRecipe = () => {
     
     setAppMessage("Recipe Updated");
   }, [singleRecipe, params])
-
-  console.log("singleRecipe => ", singleRecipe);
-  console.log("params => ", params);
 
   return(
     <Container>

@@ -1,11 +1,10 @@
-import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
+import { useMutation, UseMutationResult } from '@tanstack/react-query';
 import { SaveRecipe } from '../model/recipe';
 import { IRecipeRepository } from '../repository/recipe-repository';
 
 export const useSaveRecipe = (
     repository: IRecipeRepository
 ): UseMutationResult<void, Error, SaveRecipe, unknown> => {
-    const queryClient = useQueryClient()
     return useMutation({
         mutationFn:async(data: SaveRecipe): Promise<void> => {
             if(data.id) {
@@ -19,6 +18,9 @@ export const useSaveRecipe = (
                 const newRecipeResponse = await repository.newRecipe(data.recipe);
                 if(newRecipeResponse) {
                     //need to update logic here
+                    if(data.ingredients) {
+                        await repository.updateIngredients(newRecipeResponse.id, data.ingredients);
+                    }
                 }
             }
         },
