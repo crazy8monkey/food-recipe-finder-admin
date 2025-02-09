@@ -1,12 +1,5 @@
 import React, { useCallback, SyntheticEvent, ChangeEvent } from 'react';
 import './styles.scss'
-// import { 
-//     appMessageState,
-//     recipeIngredientsAtom,
-// } from '../../../state'
-// import { recipeListAtom, associatedRecipesAtom } from '../../../state/recipes'
-// import { RecipeService, saveAssociatedRecipes } from '../../services';
-// import { AddButton }  from '../../../components';
 import { Ingredient } from '../../domain/model/recipe';
 import IngredientLine from './ingredient-line';
 import AddButton from '../components/add-button';
@@ -70,19 +63,23 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
 
     return (
         <>
-            <div>Ingredients</div>
-            {ingredients?.map((ingredient: Ingredient, index) => (
-                <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
-                    <IngredientLine 
-                        ingredient={ingredient} 
-                        index={index} 
-                        selectIngredient={selectIngredient}
-                        updateIngredient={updateIngredient}
-                        deleteIngredient={deleteIngredient}
-                    />
-                </div>    
-            ))}
-            <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
+            <h3 style={{ marginTop:'30px' }}>Ingredients</h3>
+            <div style={{ marginLeft: '430px'}}>
+                {ingredients?.map((ingredient: Ingredient, index) => (
+                    <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
+                        <IngredientLine 
+                            ingredient={ingredient} 
+                            index={index} 
+                            selectIngredient={selectIngredient}
+                            updateIngredient={updateIngredient}
+                            deleteIngredient={deleteIngredient}
+                        />
+                    </div>    
+                ))}
+                <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
+
+            </div>
+            
         </>
     )
 }

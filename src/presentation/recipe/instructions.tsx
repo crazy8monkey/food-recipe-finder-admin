@@ -22,48 +22,52 @@ const RecipeInstructions = (props:InstructionsProperties) => {
         const { value } = evt.target;
         currentInstructions[index] = value;
         setInstructions(currentInstructions);
-    }, [instructions])
+    }, [instructions, setInstructions])
 
     const removeInstruction = useCallback((index: number) => {
         const currentInstructions = [...instructions];
         currentInstructions.splice(index, 1);
         setInstructions(currentInstructions);
-    }, [instructions])
+    }, [instructions, setInstructions])
 
     const addInstructions = useCallback(() => {
         const currentInstructions = [...instructions];
         currentInstructions.push('');
         setInstructions(currentInstructions);
-    }, [instructions]);
+    }, [instructions, setInstructions]);
         
     return (
         <>
-            {instructions.map((instructions: string, index: number) => (
-                <Grid container key={index} style={{margin:'15px 0px'}}>
-                    <TextField 
-                        label={`Step ${index + 1}`}
-                        name={index.toString()}
-                        fullWidth
-                        multiline
-                        value={instructions.toString()}
-                        onChange={(evt) => updateInstructions(evt, index)} 
-                        variant="outlined" 
-                        InputProps={{
-                            endAdornment: (
-                                <InputAdornment position="end">
-                                    <IconButton
-                                        aria-label="toggle password visibility"
-                                        onClick={() => removeInstruction(index)}
-                                    >
-                                        <DeleteIcon />
-                                    </IconButton>
-                                </InputAdornment>
-                            ),
-                        }}
-                    />
-                </Grid>
-            ))}
-            <AddButton onClick={() => addInstructions()} text="ADD INSTRUCTION" /> 
+            <h3 style={{ marginTop:'30px' }}>Instructions</h3>
+            <div style={{ marginLeft: '430px'}}>
+                {instructions.map((instructions: string, index: number) => (
+                    <Grid container key={index} style={{margin:'15px 0px'}}>
+                        <TextField 
+                            label={`Step ${index + 1}`}
+                            name={index.toString()}
+                            fullWidth
+                            multiline
+                            value={instructions.toString()}
+                            onChange={(evt) => updateInstructions(evt, index)} 
+                            variant="outlined" 
+                            InputProps={{
+                                endAdornment: (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            aria-label="toggle password visibility"
+                                            onClick={() => removeInstruction(index)}
+                                        >
+                                            <DeleteIcon />
+                                        </IconButton>
+                                    </InputAdornment>
+                                ),
+                            }}
+                        />
+                    </Grid>
+                ))}
+                <AddButton onClick={() => addInstructions()} text="ADD INSTRUCTION" /> 
+            </div>
+            
         </>
     )
 }

@@ -116,7 +116,7 @@ const ViewRecipe = () => {
     await saveRecipeAsync(recipeData);
     
     setMessage("Recipe Updated");
-  }, [params, recipe, recipeCategories, setMessage, saveRecipeAsync, associatedRecipes, description, instructions, ingredients])
+  }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, description, instructions, ingredients])
 
   return(
     <Container>
@@ -177,13 +177,10 @@ const ViewRecipe = () => {
         ) : getInstructions.isLoading ? (
           <div>Loading...</div>
         ): getInstructions.isFetched && getInstructions.data && (
-          <>
-            <div>Instructions</div>
-            <RecipeInstructions 
-              instructions={instructions} 
-              setInstructions={setInstructions}
-            />
-          </>
+          <RecipeInstructions 
+            instructions={instructions} 
+            setInstructions={setInstructions}
+          />
         )}
         <Button onClick={submitRecipe} variant="text">Save</Button>        
       </Box>
