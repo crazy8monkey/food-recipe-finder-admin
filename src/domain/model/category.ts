@@ -3,3 +3,8 @@ export interface Category {
     name: string;
     analyze_category: boolean;
 }
+
+export interface SaveCategory {
+    id?:number;
+    category: Category
+}

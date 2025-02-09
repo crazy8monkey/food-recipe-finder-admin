@@ -25,7 +25,7 @@ import { Category } from '../../domain/model/category';
 import PaginationActions from '../components/pagination-actions';
 import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
 import { SnackBarContext } from '../../context/snackbar';
-import { useCreateCategory } from '../../domain/use-case/use-create-category';
+import { useSaveCategory } from '../../domain/use-case/use-save-category';
 
 const CategoriesList = () => {
 
@@ -40,7 +40,7 @@ const CategoriesList = () => {
     const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 
     const categoryList = useGetCategories(categoryAdapter)
-    const { mutateAsync: saveNewCategory} = useCreateCategory(categoryAdapter)
+    const { mutateAsync: saveNewCategory} = useSaveCategory(categoryAdapter)
     const { mutateAsync: removeCategoryAsync } = useRemoveCategory(categoryAdapter)
 
     const emptyRows =
@@ -56,7 +56,7 @@ const CategoriesList = () => {
     };
 
     const saveCategory = useCallback(async() => {
-        await saveNewCategory({ name: newCategory, analyze_category: false });
+        await saveNewCategory({ category: { name: newCategory, analyze_category: false} });
         setMessage("Category Added");
         setNewCategory('');
     }, [newCategory, setMessage, saveNewCategory])

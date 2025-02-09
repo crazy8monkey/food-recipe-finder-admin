@@ -49,7 +49,7 @@ const CategoriesEdit = () => {
         if(params.category_id) {
             await updateCategory({
                 id: Number(params.category_id),
-                data: {
+                category: {
                     name,
                     analyze_category: false,
                 }
