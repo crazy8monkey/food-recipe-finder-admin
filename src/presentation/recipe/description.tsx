@@ -17,7 +17,6 @@ const Description = (props: DescriptionProperties) => {
                 onChange={(e) => setDescription(e.target.value)} 
             />
         </>
-        
     )
 }
 

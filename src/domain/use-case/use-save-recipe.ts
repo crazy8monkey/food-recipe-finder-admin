@@ -15,11 +15,23 @@ export const useSaveRecipe = (
                 await repository.updateInstructions(data.id, data.instructions);
                 await repository.updatedRelatedRecipes(data.id, data.relatedRecipes);
             } else {
-                const newRecipeResponse = await repository.newRecipe(data.recipe);
-                if(newRecipeResponse) {
+                const newRecipe = await repository.newRecipe(data.recipe);
+                if(newRecipe) {
                     //need to update logic here
-                    if(data.ingredients) {
-                        await repository.updateIngredients(newRecipeResponse.id, data.ingredients);
+                    if(data.categorIds) {
+                        await repository.updateCategories(newRecipe.id, data.categorIds);
+                    }
+                    if(data.description !== '') {
+                        await repository.updateDescription(newRecipe.id, {text: data.description});
+                    }
+                    if(data.ingredients.length > 0) {
+                        await repository.updateIngredients(newRecipe.id, data.ingredients);
+                    }
+                    if(data.instructions.length > 0) {
+                        await repository.updateInstructions(newRecipe.id, data.instructions);
+                    }
+                    if(data.relatedRecipes.length > 0) {
+                        await repository.updatedRelatedRecipes(newRecipe.id, data.relatedRecipes);
                     }
                 }
             }

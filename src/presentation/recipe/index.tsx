@@ -12,7 +12,7 @@ import RecipeClient from '../../api/recipe-client';
 import { useGetRecipe } from '../../domain/use-case/use-get-recipe';
 import RecipeIngredients from './ingredients';
 import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
-import { Ingredient, Recipe } from '../../domain/model/recipe';
+import { Ingredient, Recipe, SaveRecipe } from '../../domain/model/recipe';
 import { SnackBarContext } from '../../context/snackbar';
 import { useGetRecipeIngredients } from '../../domain/use-case/use-get-recipe-ingredients';
 import { useGetRecipeCategories } from '../../domain/use-case/use-get-recipe-categories';
@@ -25,6 +25,8 @@ import RelatedRecipes from './related-recipes';
 import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
 import RecipeInstructions from './instructions';
 import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
+import { getCategoryIds } from '../../domain/services/get-category-ids';
+import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 
 const ViewRecipe = () => {
 
@@ -98,23 +100,23 @@ const ViewRecipe = () => {
   
   const submitRecipe = useCallback(async() => {
     
-    // const recipeData:SaveRecipe = {
-    //   recipe:singleRecipe.recipe as Recipe,
-    //   categorIds: getCategoryIds(singleRecipe.recipeCategories),
-    //   description: singleRecipe.description,
-    //   ingredients: singleRecipe.ingredients,
-    //   instructions: singleRecipe.instructions,
-    //   relatedRecipes: singleRecipe.associatedRecipes.map((recipe: Recipe) => recipe.id as number)
-    // };
+    const recipeData:SaveRecipe = {
+      recipe:recipe as Recipe,
+      categorIds: getCategoryIds(recipeCategories),
+      description,
+      ingredients,
+      instructions,
+      relatedRecipes: getRecipeIds(associatedRecipes)
+    };
 
-    // if(params.id) {
-    //   recipeData.id = Number(params.id)
-    // }
+    if(params.id) {
+      recipeData.id = Number(params.id)
+    }
 
-    // await saveRecipeAsync(recipeData);
+    await saveRecipeAsync(recipeData);
     
     setMessage("Recipe Updated");
-  }, [params, setMessage])
+  }, [params, recipe, recipeCategories, setMessage, saveRecipeAsync, associatedRecipes, description, instructions, ingredients])
 
   return(
     <Container>
