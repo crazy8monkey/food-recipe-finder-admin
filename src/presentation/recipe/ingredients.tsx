@@ -45,13 +45,13 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         
         currentIngredients.splice(index, 1, currentIngredient);
         setIngredients(currentIngredients);
-    }, [ingredients])
+    }, [ingredients, setIngredients])
 
     const deleteIngredient = useCallback((index: number) => {
         const currentIngredients = [...ingredients];
         currentIngredients.splice(index, 1);
         setIngredients(currentIngredients);
-    }, [ingredients])
+    }, [ingredients, setIngredients])
 
     const selectIngredient = useCallback((
         evt: SyntheticEvent<Element, Event>, 
@@ -65,11 +65,12 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             currentIngredients.splice(index, 1, editingIngredient);
             setIngredients(currentIngredients);
         }
-    }, [ingredients])
+    }, [ingredients, setIngredients])
 
 
     return (
         <>
+            <div>Ingredients</div>
             {ingredients?.map((ingredient: Ingredient, index) => (
                 <div style={{ width: '100%', margin: '0px 0px 11px 0px' }} key={index}>
                     <IngredientLine 
