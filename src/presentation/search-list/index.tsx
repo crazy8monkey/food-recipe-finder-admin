@@ -1,5 +1,4 @@
-import React, { useCallback, useMemo } from 'react';
-import { useSetRecoilState } from 'recoil';
+import React, { useCallback, useContext, useMemo } from 'react';
 import {
     Container,
     Table,
@@ -15,7 +14,6 @@ import {
     Tab
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { appMessageState } from '../../state/app';
 import SearchResultAdapter from '../../domain/adapter/search-result-adapter';
 import SearchResultClient from '../../api/search-result-client';
 import { useGetSearchResults } from '../../domain/use-case/use-get-search-results';
@@ -24,6 +22,7 @@ import { SearchResult } from '../../domain/model/search-result';
 import { useRemoveSearchResult } from '../../domain/use-case/use-remove-search-result';
 import { useGetKeyWords } from '../../domain/use-case/use-get-key-words';
 import { KeyWord } from '../../domain/model/key-word';
+import { SnackBarContext } from '../../context/snackbar';
 
 const SearchList = () => {
 
@@ -31,7 +30,7 @@ const SearchList = () => {
         return new SearchResultAdapter(new SearchResultClient());
     }, [])
 
-    const setAppMessage = useSetRecoilState(appMessageState);
+    const { setMessage } = useContext(SnackBarContext);
     const searchResultList = useGetSearchResults(searchResultAdapter);
     const keyWordList = useGetKeyWords(searchResultAdapter);
     const { mutateAsync: removeSearchResult } = useRemoveSearchResult(searchResultAdapter)
@@ -40,8 +39,8 @@ const SearchList = () => {
 
     const removeResult = useCallback(async(resultId: number) => {
         await removeSearchResult(resultId);
-        setAppMessage(() => "Search Result Removed");
-    }, [removeSearchResult, setAppMessage])
+        setMessage("Search Result Removed");
+    }, [removeSearchResult, setMessage])
     
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);

@@ -1,7 +1,6 @@
 import './styles.scss';
 import React, { useState, useEffect, useMemo, useCallback, useContext } from 'react';
 import { Link, useParams } from "react-router-dom";
-import { useSetRecoilState } from 'recoil';
 import {
     Container,
     TextField,
@@ -19,14 +18,13 @@ import IngredientClient from '../../api/ingredient-client';
 import { useGetNutrition } from '../../domain/use-case/use-get-ingredient';
 import CustomTabPanel from '../components/tab-panel';
 import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
-import { appMessageState } from '../../state/app';
 import { SnackBarContext } from '../../context/snackbar';
 
 const IngredientEdit = () => {
     
     const params = useParams()
 
-    const { setMessage } = useContext(SnackBarContext)
+    const { setMessage } = useContext(SnackBarContext);
 
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
@@ -35,7 +33,6 @@ const IngredientEdit = () => {
     const ingredient = useGetNutrition(ingredientAdapter, params.id)
     const { mutateAsync: updateIngredientInfo } = useSaveNutrition(ingredientAdapter)
 
-    const setAppMessage = useSetRecoilState(appMessageState);
     const [tabIndex, setTabIndex] = useState(0);
     const [name, setName] = useState<string>('');
     const [nutritionFacts, setNutritionFacts] = useState([
@@ -81,7 +78,7 @@ const IngredientEdit = () => {
             })
             setMessage("Nutrition Info Updated");
         }
-    }, [params.id, name, ingredient.data, setAppMessage, setMessage]);
+    }, [params.id, name, ingredient.data, setMessage]);
 
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);

@@ -1,9 +1,6 @@
 import './styles.scss'
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useContext, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { 
-  useSetRecoilState, 
-} from 'recoil';
 import {
   Container,
   Typography,
@@ -23,16 +20,16 @@ import CategoryAdapter from '../../domain/adapter/category-adapter';
 import CategoryClient from '../../api/category-client';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
-import { appMessageState } from '../../state/app';
 import { Recipe, SaveRecipe } from '../../domain/model/recipe';
 import { getCategoryIds } from '../../domain/services/get-category-ids';
+import { SnackBarContext } from '../../context/snackbar';
 
 const ViewRecipe = () => {
 
-  const params = useParams()
-  const setAppMessage = useSetRecoilState(appMessageState);
+  const params = useParams();
 
-  
+  const { setMessage } = useContext(SnackBarContext);
+
   const recipeAdapter = useMemo(() => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
@@ -64,8 +61,8 @@ const ViewRecipe = () => {
 
     await saveRecipeAsync(recipeData);
     
-    setAppMessage("Recipe Updated");
-  }, [singleRecipe, params])
+    setMessage("Recipe Updated");
+  }, [singleRecipe, params, setMessage])
 
   return(
     <Container>

@@ -67,13 +67,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         }
     }, [ingredients])
 
-    // const UpdateAssociatedRecipes = () => {
-    //     const currentAssociatedRecipes = [...associatedRecipes];
-    //     const recipeIds = currentAssociatedRecipes.map((recipe) => recipe.id)
-    //     saveAssociatedRecipes(recipe_id, recipeIds).then((response) => {
-    //       setAppMessage((oldMessage) => "Associated Recipes Saved");
-    //     })
-    //   }
 
     return (
         <>
@@ -89,7 +82,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                 </div>    
             ))}
             <AddButton onClick={() => addIngredient()} text="ADD INGREDIENT" />
-            
         </>
     )
 }
