@@ -14,21 +14,21 @@ export const useSaveCategory = (
                 return repository.createCategory(data.category)
             }            
         },
-        onSettled(data, error, variables) {
+        onSuccess(data, variables) {
+            console.log("on success => ", data, variables);
             if(variables.id) {
                 queryClient.setQueryData(['category', variables.id], variables.category)
             } else {
-                const newCategory = {
-                    id: variables.id,
-                    ...variables.category
-                }
                 queryClient.setQueryData(['category-list'], (oldData: Category[]) => {
                     const newData = [...oldData];
-                    newData.push(newCategory)
+                    newData.push({
+                        id: variables.id,
+                        ...variables.category
+                    })
                     return newData;
                 });
             }
-        },
+        }
     });
 }
 

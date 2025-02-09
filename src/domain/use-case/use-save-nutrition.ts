@@ -7,24 +7,27 @@ export const useSaveNutrition = (
 ): UseMutationResult<Nutrition| void, Error, SaveNutrition, unknown> => {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:async(data: SaveNutrition): Promise<Nutrition| void> => {
+        mutationFn:(data: SaveNutrition): Promise<Nutrition| void> => {
             if(data.id) {
-                queryClient.setQueryData(['ingredient', data.id], data.nutrition)
-                return await repository.updateItem(data.id, data.nutrition);                    
+                return repository.updateItem(data.id, data.nutrition);                    
             } else {
-                const response = await repository.creatItem(data.nutrition);
-                const newNutrition = {
-                    id: response.id,
-                    ...data.nutrition
-                }
-                
+                return repository.creatItem(data.nutrition);
+            }
+        },
+        onSuccess(data, variables) {
+            if(variables.id) {
+                queryClient.setQueryData(['ingredient', variables.id], variables.nutrition)
+            } else {
                 queryClient.setQueryData(['nutrition-list'], (oldData: Nutrition[]) => {
                     const newData = [...oldData];
-                    newData.push(newNutrition)
+                    newData.push({
+                        id: variables.id,
+                        ...variables.nutrition
+                    })
                     return newData;
                 });
             }
-        },
+        }
     });
 }
 
