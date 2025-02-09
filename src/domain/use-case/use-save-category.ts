@@ -15,7 +15,6 @@ export const useSaveCategory = (
             }            
         },
         onSuccess(data, variables) {
-            console.log("on success => ", data, variables);
             if(variables.id) {
                 queryClient.setQueryData(['category', variables.id], variables.category)
             } else {
