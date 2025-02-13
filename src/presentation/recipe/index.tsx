@@ -50,7 +50,7 @@ const ViewRecipe = () => {
     url: "",
     visible: false, 
     page_id: 0,
-    recipe_image: "",
+    recipe_image: " ",
     blogger_id: 0
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
