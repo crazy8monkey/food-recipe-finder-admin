@@ -31,7 +31,11 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     name='recipe_image'
                     fullWidth
                     value={recipe.recipe_image}
-                    //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
+                    onChange={(evt) => {
+                        const currentRecipe = {...recipe};
+                        currentRecipe.recipe_image = evt.target.value;
+                        setRecipe(currentRecipe)
+                    }}
                     variant='outlined' 
                 />
             </Box>
