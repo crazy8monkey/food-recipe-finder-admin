@@ -1,10 +1,12 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
 import { SaveRecipe } from '../model/recipe';
 import { IRecipeRepository } from '../repository/recipe-repository';
+import { useNavigate } from 'react-router-dom';
 
 export const useSaveRecipe = (
     repository: IRecipeRepository
 ): UseMutationResult<void, Error, SaveRecipe, unknown> => {
+    const navigate = useNavigate();
     return useMutation({
         mutationFn:async(data: SaveRecipe): Promise<void> => {
             if(data.id) {
@@ -33,6 +35,7 @@ export const useSaveRecipe = (
                     if(data.relatedRecipes.length > 0) {
                         await repository.updatedRelatedRecipes(newRecipe.id, data.relatedRecipes);
                     }
+                    navigate(`/recipes/edit/${newRecipe.id}`);
                 }
             }
         },

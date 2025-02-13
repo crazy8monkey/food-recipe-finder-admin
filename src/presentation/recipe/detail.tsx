@@ -25,7 +25,7 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     variant='outlined' 
                 />
             </Box>
-            <Box style={{margin: '15px 0px'}}>
+            {/* <Box style={{margin: '15px 0px'}}>
                 <TextField 
                     label="Recipe Image URL" 
                     name='recipe_image'
@@ -34,7 +34,7 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     //onChange={(evt) => singleRecipe.recipe.setImageUrl(evt.target.value)}
                     variant='outlined' 
                 />
-            </Box>
+            </Box> */}
             <Box style={{margin: '15px 0px'}}>
                 <Checkbox
                     checked={recipe.visible}
