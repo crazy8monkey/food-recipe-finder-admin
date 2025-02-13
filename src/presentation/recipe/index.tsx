@@ -37,7 +37,6 @@ const ViewRecipe = () => {
   const recipeAdapter = useMemo(() => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
-
   
   const getRecipe = useGetRecipe(recipeAdapter, params.id);
   const getIngredients = useGetRecipeIngredients(recipeAdapter, params.id);
@@ -62,7 +61,7 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
-      setRecipe(getRecipe.data)
+      setRecipe(getRecipe.data);
     } 
   }, [getRecipe.data])
 
@@ -118,70 +117,43 @@ const ViewRecipe = () => {
     setMessage("Recipe Updated");
   }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, description, instructions, ingredients])
 
+  console.log(getRecipe)
+
   return(
     <Container>
       <Typography variant='h2'>{params.id ? "Edit" : "Add"} Recipe</Typography>
       <Box style={{padding:'20px 0px 0px 0px'}}>
-        {getRecipe.isError ? (
-          <div>There is some problem!</div>
-        ) : getRecipe.isLoading ? (
-          <div>Loading...</div>
-        ) :  getRecipe.isFetched && getRecipe.data && (
-          <RecipeDetail 
-            recipe={recipe} 
-            setRecipe={setRecipe} 
-          />
-        )}
+        
+        <RecipeDetail 
+          recipe={recipe} 
+          setRecipe={setRecipe} 
+        />
 
         <Description 
           description={description} 
           setDescription={setDescription} 
         />
 
-        {getCategories.isError ? (
-          <div>There is some problem!</div>
-        ) : getCategories.isLoading ? (
-          <div>Loading...</div>
-        ) : getCategories.isFetched && getCategories.data && (
-          <Categories 
-            recipeCategories={recipeCategories} 
-            setRecipeCategories={setRecipeCategories} 
-          />
-        )}
+        <Categories 
+          recipeCategories={recipeCategories} 
+          setRecipeCategories={setRecipeCategories} 
+        />
 
-        {getRelatedRecipes.isError ? (
-          <div>There is some problem!</div>
-        ) : getRelatedRecipes.isLoading ? (
-          <div>Loading...</div>
-        ) : getRelatedRecipes.isFetched && getRelatedRecipes.data && (
-          <RelatedRecipes 
-            recipeAdapter={recipeAdapter} 
-            associatedRecipes={associatedRecipes} 
-            setAssociatedRecipes={setAssociatedRecipes} 
-          />
-        )}
+        <RelatedRecipes 
+          recipeAdapter={recipeAdapter} 
+          associatedRecipes={associatedRecipes} 
+          setAssociatedRecipes={setAssociatedRecipes} 
+        />
 
-        {getIngredients.isError ? (
-          <div>There is some problem!</div>
-        ) : getIngredients.isLoading ? (
-          <div>Loading...</div>
-        ): getIngredients.isFetched && getIngredients.data && (
-          <RecipeIngredients 
-            ingredients={ingredients} 
-            setIngredients={setIngredients}  
-          />
-        )}
+        <RecipeIngredients 
+          ingredients={ingredients} 
+          setIngredients={setIngredients}  
+        />
 
-        {getInstructions.isError ? (
-          <div>There is some problem!</div>
-        ) : getInstructions.isLoading ? (
-          <div>Loading...</div>
-        ): getInstructions.isFetched && getInstructions.data && (
-          <RecipeInstructions 
-            instructions={instructions} 
-            setInstructions={setInstructions}
-          />
-        )}
+        <RecipeInstructions 
+          instructions={instructions} 
+          setInstructions={setInstructions}
+        />
         <Button onClick={submitRecipe} variant="text">Save</Button>        
       </Box>
     </Container>
