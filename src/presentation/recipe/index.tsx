@@ -50,7 +50,7 @@ const ViewRecipe = () => {
     url: "",
     visible: false, 
     page_id: 0,
-    recipe_image: " ",
+    recipe_image: "",
     blogger_id: 0
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
@@ -61,7 +61,9 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
-      setRecipe(getRecipe.data);
+      const currentRecipe = {...getRecipe.data}
+      currentRecipe.recipe_image = "";
+      setRecipe(currentRecipe);
     } 
   }, [getRecipe.data])
 
