@@ -6,7 +6,7 @@ export interface Recipe {
   visible: boolean; 
   page_id: number;
   recipe_image: string
-  blogger_id: number;
+  blogger_id: number | string;
 }
 
 export interface Ingredient {

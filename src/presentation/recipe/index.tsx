@@ -101,8 +101,13 @@ const ViewRecipe = () => {
   
   const submitRecipe = useCallback(async() => {
     
+    const currentRecipe = recipe;
+    if(currentRecipe.blogger_id == "None") {
+      currentRecipe.blogger_id = 0
+    }
+
     const recipeData:SaveRecipe = {
-      recipe:recipe as Recipe,
+      recipe:currentRecipe,
       categorIds: getCategoryIds(recipeCategories),
       description,
       ingredients,
