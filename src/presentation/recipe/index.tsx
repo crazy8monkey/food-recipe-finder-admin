@@ -102,7 +102,7 @@ const ViewRecipe = () => {
   const submitRecipe = useCallback(async() => {
     
     const currentRecipe = recipe;
-    if(currentRecipe.blogger_id == "None") {
+    if(currentRecipe.blogger_id === "None") {
       currentRecipe.blogger_id = 0
     }
 

@@ -19,6 +19,7 @@ import { useGetNutrition } from '../../domain/use-case/use-get-ingredient';
 import CustomTabPanel from '../components/tab-panel';
 import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
 import { SnackBarContext } from '../../context/snackbar';
+import Products from './products';
 
 const IngredientEdit = () => {
     
@@ -78,7 +79,7 @@ const IngredientEdit = () => {
             })
             setMessage("Nutrition Info Updated");
         }
-    }, [params.id, name, ingredient.data, setMessage]);
+    }, [params.id, name, ingredient.data, updateIngredientInfo, setMessage]);
 
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);
@@ -93,6 +94,7 @@ const IngredientEdit = () => {
                 <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
                     <Tab label="Detail"/>
                     <Tab label="Data"/>
+                    <Tab label="Products"/>
                 </Tabs>
             </Box>
             <CustomTabPanel value={tabIndex} index={0}>
@@ -123,7 +125,10 @@ const IngredientEdit = () => {
                         </FormControl>
                     </div>
                 )}
-            </CustomTabPanel>     
+            </CustomTabPanel> 
+            <CustomTabPanel value={tabIndex} index={2}>
+                <Products ingredient_id={Number(params.id)} />
+            </CustomTabPanel>    
             <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
         </Container>
     );

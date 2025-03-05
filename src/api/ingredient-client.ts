@@ -1,5 +1,6 @@
 import BaseAPIClient from "./base-client";
 import { Nutrition } from "../domain/model/nutrition";
+import { Product } from "../domain/model/product";
 
 export default class IngredientClient extends BaseAPIClient<any> {
     constructor() {
@@ -26,4 +27,11 @@ export default class IngredientClient extends BaseAPIClient<any> {
         return await this.delete(`/${id}`)
     }
 
+    async getIngredienProducts(id: number): Promise<Product[]> {
+        return await this.get<Product[]>(`/${id}/products`).then((response) => response.data)
+    }
+
+    async saveProducts(id: number, data: Product[]): Promise<Product[]> {
+        return await this.post<Product[]>(`/${id}/products`, data).then((resp) => resp.data);
+    }
 }
