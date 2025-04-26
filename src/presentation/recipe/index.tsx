@@ -19,8 +19,6 @@ import { useGetRecipeCategories } from '../../domain/use-case/use-get-recipe-cat
 import { Category } from '../../domain/model/category';
 import RecipeDetail from './detail';
 import Categories from './categories';
-import Description from './description';
-import { useGetRecipeDescription } from '../../domain/use-case/use-get-recipe-description';
 import RelatedRecipes from './related-recipes';
 import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
 import RecipeInstructions from './instructions';
@@ -41,7 +39,6 @@ const ViewRecipe = () => {
   const getRecipe = useGetRecipe(recipeAdapter, params.id);
   const getIngredients = useGetRecipeIngredients(recipeAdapter, params.id);
   const getCategories = useGetRecipeCategories(recipeAdapter, params.id);
-  const getDescription = useGetRecipeDescription(recipeAdapter, params.id);
   const getInstructions = useGetRecipeInstructions(recipeAdapter, params.id);
   const getRelatedRecipes = useGetRelatedRecipes(recipeAdapter, params.id);
   
@@ -51,11 +48,10 @@ const ViewRecipe = () => {
     visible: false, 
     page_id: 0,
     recipe_image: "",
-    blogger_id: 0
+    description: ""
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
-  const [description, setDescription] = useState<string>('');
   const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
   const [instructions, setInstructions] = useState<string[]>([])
 
@@ -72,12 +68,6 @@ const ViewRecipe = () => {
       setRecipeCategories(getCategories.data)
     } 
   }, [getCategories.data])
-
-  useEffect(() => {
-    if(getDescription.data) {
-      setDescription(getDescription.data)
-    } 
-  }, [getDescription.data])
 
   useEffect(() => {
     if(getRelatedRecipes.data) {
@@ -102,14 +92,10 @@ const ViewRecipe = () => {
   const submitRecipe = useCallback(async() => {
     
     const currentRecipe = recipe;
-    if(currentRecipe.blogger_id === "None") {
-      currentRecipe.blogger_id = 0
-    }
 
     const recipeData:SaveRecipe = {
       recipe:currentRecipe,
       categorIds: getCategoryIds(recipeCategories),
-      description,
       ingredients,
       instructions,
       relatedRecipes: getRecipeIds(associatedRecipes)
@@ -122,7 +108,7 @@ const ViewRecipe = () => {
     await saveRecipeAsync(recipeData);
     
     setMessage("Recipe Updated");
-  }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, description, instructions, ingredients])
+  }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, instructions, ingredients])
 
   console.log(getRecipe)
 
@@ -134,11 +120,6 @@ const ViewRecipe = () => {
         <RecipeDetail 
           recipe={recipe} 
           setRecipe={setRecipe} 
-        />
-
-        <Description 
-          description={description} 
-          setDescription={setDescription} 
         />
 
         <Categories 

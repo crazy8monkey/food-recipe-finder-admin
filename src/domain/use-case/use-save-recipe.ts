@@ -12,7 +12,6 @@ export const useSaveRecipe = (
             if(data.id) {
                 await repository.updateRecipe(data.id, data.recipe);
                 await repository.updateCategories(data.id, data.categorIds);
-                await repository.updateDescription(data.id, {text: data.description});
                 await repository.updateIngredients(data.id, data.ingredients);
                 await repository.updateInstructions(data.id, data.instructions);
                 await repository.updatedRelatedRecipes(data.id, data.relatedRecipes);
@@ -22,9 +21,6 @@ export const useSaveRecipe = (
                     //need to update logic here
                     if(data.categorIds) {
                         await repository.updateCategories(newRecipe.id, data.categorIds);
-                    }
-                    if(data.description !== '') {
-                        await repository.updateDescription(newRecipe.id, {text: data.description});
                     }
                     if(data.ingredients.length > 0) {
                         await repository.updateIngredients(newRecipe.id, data.ingredients);

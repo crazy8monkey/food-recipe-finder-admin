@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, SyntheticEvent, ChangeEvent } from 'react';
+import React, { useMemo, SyntheticEvent, ChangeEvent } from 'react';
 import './styles.scss'
 import {
     Autocomplete,
@@ -11,7 +11,7 @@ import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 import { Nutrition } from '../../domain/model/nutrition';
-//{ingredient, index, , updateIngredient, deleteIngredient }
+
 interface IngredientLineProperties {
     index: number;
     ingredient: Ingredient;
