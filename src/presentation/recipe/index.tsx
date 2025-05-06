@@ -58,7 +58,6 @@ const ViewRecipe = () => {
   useEffect(() => {
     if(getRecipe.data) {
       const currentRecipe = {...getRecipe.data}
-      currentRecipe.recipe_image = "";
       setRecipe(currentRecipe);
     } 
   }, [getRecipe.data])
