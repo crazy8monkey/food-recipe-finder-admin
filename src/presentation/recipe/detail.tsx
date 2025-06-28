@@ -12,6 +12,24 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
     return (
         <>
             <Box style={{margin: '15px 0px'}}>
+                <Checkbox
+                    checked={recipe.visible}
+                    onChange={(evt) => {
+                        const currentRecipe = {...recipe}
+                        currentRecipe.visible = evt.target.checked ? true : false
+                        setRecipe(currentRecipe);
+                    }}
+                /> Visible
+                <Checkbox
+                    checked={recipe.show_case}
+                    onChange={(evt) => {
+                        const currentRecipe = {...recipe}
+                        currentRecipe.show_case = evt.target.checked ? true : false
+                        setRecipe(currentRecipe);
+                    }}
+                />Show Case
+            </Box>
+            <Box style={{margin: '15px 0px'}}>
                 <TextField 
                     label="Recipe Name" 
                     name='name'
@@ -39,16 +57,39 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     variant='outlined' 
                 />
             </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <Checkbox
-                    checked={recipe.visible}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe}
-                        currentRecipe.visible = evt.target.checked ? true : false
-                        setRecipe(currentRecipe);
-                    }}
-                /> Show Recipe
-            </Box>
+            {recipe.show_case && 
+                <>
+                    <Box style={{margin: '15px 0px'}}>
+                        <TextField 
+                            label="Recipe URL" 
+                            name='url'
+                            fullWidth
+                            value={recipe.url}
+                            onChange={(evt) => {
+                                const currentRecipe = {...recipe};
+                                currentRecipe.url = evt.target.value;
+                                setRecipe(currentRecipe)
+                            }}
+                            variant='outlined' 
+                        />
+                    </Box>
+                    <Box style={{margin: '15px 0px'}}>
+                        <TextField 
+                            label="Attribution" 
+                            name='attribution'
+                            fullWidth
+                            value={recipe.attribution}
+                            onChange={(evt) => {
+                                const currentRecipe = {...recipe};
+                                currentRecipe.attribution = evt.target.value;
+                                setRecipe(currentRecipe)
+                            }}
+                            variant='outlined' 
+                        />
+                    </Box>
+                </>
+            }
+            
             <div>Description</div>
             <textarea
                 style={{width: '100%'}}

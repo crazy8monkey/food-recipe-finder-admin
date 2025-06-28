@@ -4,9 +4,10 @@ export interface Recipe {
   categories?:string[]
   url: string; 
   visible: boolean; 
-  page_id: number;
+  show_case: boolean;
   recipe_image: string;
   description: string;
+  attribution: string;
 }
 
 export interface Ingredient {

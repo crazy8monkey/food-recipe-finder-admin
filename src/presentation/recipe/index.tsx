@@ -46,9 +46,10 @@ const ViewRecipe = () => {
     name: "",
     url: "",
     visible: false, 
-    page_id: 0,
+    show_case: false,
     recipe_image: "",
-    description: ""
+    description: "",
+    attribution: ""
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
@@ -57,7 +58,9 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
+      console.log("getRecipe", getRecipe.data)
       const currentRecipe = {...getRecipe.data}
+      console.log("currentRecipe", currentRecipe)
       setRecipe(currentRecipe);
     } 
   }, [getRecipe.data])
@@ -109,8 +112,6 @@ const ViewRecipe = () => {
     setMessage("Recipe Updated");
   }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, instructions, ingredients])
 
-  console.log(getRecipe)
-
   return(
     <Container>
       <Typography variant='h2'>{params.id ? "Edit" : "Add"} Recipe</Typography>
@@ -126,21 +127,26 @@ const ViewRecipe = () => {
           setRecipeCategories={setRecipeCategories} 
         />
 
-        <RelatedRecipes 
-          recipeAdapter={recipeAdapter} 
-          associatedRecipes={associatedRecipes} 
-          setAssociatedRecipes={setAssociatedRecipes} 
-        />
-
+        {!recipe.show_case && 
+          <RelatedRecipes 
+            recipeAdapter={recipeAdapter} 
+            associatedRecipes={associatedRecipes} 
+            setAssociatedRecipes={setAssociatedRecipes} 
+          />
+        }
+        
         <RecipeIngredients 
           ingredients={ingredients} 
           setIngredients={setIngredients}  
         />
 
-        <RecipeInstructions 
-          instructions={instructions} 
-          setInstructions={setInstructions}
-        />
+        {!recipe.show_case && 
+          <RecipeInstructions 
+            instructions={instructions} 
+            setInstructions={setInstructions}
+          />
+        }
+        
         <Button onClick={submitRecipe} variant="text">Save</Button>        
       </Box>
     </Container>
