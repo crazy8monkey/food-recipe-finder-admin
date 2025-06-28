@@ -15,6 +15,7 @@ import ContactList from './presentation/contact-list';
 
 import GuardedRoute from './presentation/components/guarded-route';
 import { SnackBarContext } from './context/snackbar';
+import Settings from './presentation/settings';
 
 function App() {
   const [message, setMessage] = useState<string>("");
@@ -74,6 +75,11 @@ function App() {
         <Route path="/contacts" element={
           <GuardedRoute>
             <ContactList />
+          </GuardedRoute>
+        }/>
+        <Route path="/settings" element={
+          <GuardedRoute>
+            <Settings />
           </GuardedRoute>
         }/>
       </Routes>
