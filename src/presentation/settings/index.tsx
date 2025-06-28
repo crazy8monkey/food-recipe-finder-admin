@@ -12,6 +12,7 @@ import { useGetRequests } from '../../domain/use-case/use-get-requests';
 import { RecipeRequest } from '../../domain/model/recipe-request';
 import { useRemoveRecipeRequest } from '../../domain/use-case/use-remove-request';
 import { SnackBarContext } from '../../context/snackbar';
+import { useSaveRecipeRequest } from '../../domain/use-case/use-save-recipe-request';
 
 const Settings = () => {
 
@@ -21,12 +22,18 @@ const Settings = () => {
 
     const { setMessage } = useContext(SnackBarContext);
     const recipeRequestsList = useGetRequests(recipeRequestAdapter);
-    const { mutateAsync: removeRecipqRequestAsync } = useRemoveRecipeRequest(recipeRequestAdapter)
+    const { mutateAsync: removeRecipeRequestAsync } = useRemoveRecipeRequest(recipeRequestAdapter);
+    const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter)
 
-     const removeRequest = useCallback(async(request_id: number) => {
-            await removeRecipqRequestAsync(request_id);
-            setMessage("Request Removed");
-        }, [removeRecipqRequestAsync, setMessage])
+    const removeRequest = useCallback(async(request_id: number) => {
+        await removeRecipeRequestAsync(request_id);
+        setMessage("Request Removed");
+    }, [removeRecipeRequestAsync, setMessage])
+
+    const acceptRequest = useCallback(async(request_id: number) => {
+        await acceptRecipeRequestAsync(request_id);
+        setMessage("Request Accepted");
+    }, [acceptRecipeRequestAsync, setMessage])
 
 
     return (
@@ -36,10 +43,13 @@ const Settings = () => {
                     {recipeRequestsList.data.map((request: RecipeRequest) => (
                         <Card key={request.id}>
                             <CardContent>
-                                <CardActions>
-                                    <Button onClick={() => removeRequest(request.id as number)} size="small">Remove</Button>
-                                </CardActions>
+                                <div><h2>{request.recipe}</h2></div>
+                                By {request.attribution}
                             </CardContent>
+                            <CardActions>
+                                <Button onClick={() => acceptRequest(request.recipe_id)} size="small">Accept Removal</Button>
+                                <Button onClick={() => removeRequest(request.id as number)} size="small">Remove</Button>
+                            </CardActions>
                         </Card>
                     ))}
                 </>

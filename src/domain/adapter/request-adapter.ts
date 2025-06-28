@@ -17,6 +17,9 @@ export default class RecipeRequestAdapter implements IRequestRepository {
         return this.api.removeRequest(id);
     }
 
+    async acceptRequest(recipe_id: number): Promise<void> {
+        return this.api.acceptRequest(recipe_id);
+    }
 
 
 }

@@ -14,4 +14,8 @@ export default class RecipeRequestClient extends BaseAPIClient<any> {
         return await this.delete(`/${id}`);
     }
 
+    async acceptRequest(recipe_id: number): Promise<void> {
+        return await this.post<void>(`/${recipe_id}`, null).then((response) => response.data);
+    }
+
 }
