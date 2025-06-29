@@ -23,11 +23,19 @@ const Categories = (props: CategoriesProperites) => {
         <Box style={{margin:'15px 0px'}}>
             <Autocomplete
                 multiple
+                freeSolo
                 id="tags-outlined"
                 options={categoryList.data}
                 value={[...recipeCategories]}
-                getOptionLabel={(option) => `${option.name}`}
-                onChange={(evt, values) => setRecipeCategories(values)}
+                getOptionLabel={(option) =>
+                    typeof option === 'string' ? option : option.name
+                }
+                onChange={(event, newValue) => {
+                    const mapped = newValue.map((item) =>
+                        typeof item === 'string' ? { id: 0, name: item, analyze_category: false } : item
+                    );
+                    setRecipeCategories(mapped);
+                }}
                 filterSelectedOptions
                 renderInput={(params) => (
                     <TextField
