@@ -23,8 +23,10 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                 <Checkbox
                     checked={recipe.show_case}
                     onChange={(evt) => {
+                        console.log("recipe => ", recipe)
+                        console.log("evt => ", evt.target.checked)
                         const currentRecipe = {...recipe}
-                        currentRecipe.show_case = evt.target.checked ? true : false
+                        currentRecipe.show_case = evt.target.checked ? true : false;
                         setRecipe(currentRecipe);
                     }}
                 />Show Case

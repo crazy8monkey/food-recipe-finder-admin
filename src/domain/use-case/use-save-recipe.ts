@@ -7,33 +7,47 @@ export const useSaveRecipe = (
     repository: IRecipeRepository
 ): UseMutationResult<void, Error, SaveRecipe, unknown> => {
     const navigate = useNavigate();
+
+    const updateAssociations = async (
+        recipeId: number,
+        {
+            categorIds = [],
+            ingredients = [],
+            instructions = [],
+            relatedRecipes = [],
+        }: SaveRecipe
+    ) => {
+        const tasks: Promise<void>[] = [];
+
+        if (categorIds.length > 0) {
+            tasks.push(repository.updateCategories(recipeId, categorIds));
+        }
+        if (ingredients.length > 0) {
+            tasks.push(repository.updateIngredients(recipeId, ingredients));
+        }
+        if (instructions.length > 0) {
+            tasks.push(repository.updateInstructions(recipeId, instructions));
+        }
+        if (relatedRecipes.length > 0) {
+            tasks.push(repository.updatedRelatedRecipes(recipeId, relatedRecipes));
+        }
+
+        await Promise.all(tasks);
+    };
+
     return useMutation({
-        mutationFn:async(data: SaveRecipe): Promise<void> => {
-            if(data.id) {
-                await repository.updateRecipe(data.id, data.recipe);
-                await repository.updateCategories(data.id, data.categorIds);
-                await repository.updateIngredients(data.id, data.ingredients);
-                await repository.updateInstructions(data.id, data.instructions);
-                await repository.updatedRelatedRecipes(data.id, data.relatedRecipes);
+        mutationFn: async (data: SaveRecipe): Promise<void> => {
+            const { id, recipe } = data;
+
+            if (id) {
+                await repository.updateRecipe(id, recipe);
+                await updateAssociations(id, data);
             } else {
-                const newRecipe = await repository.newRecipe(data.recipe);
-                if(newRecipe) {
-                    //need to update logic here
-                    if(data.categorIds) {
-                        await repository.updateCategories(newRecipe.id, data.categorIds);
-                    }
-                    if(data.ingredients.length > 0) {
-                        await repository.updateIngredients(newRecipe.id, data.ingredients);
-                    }
-                    if(data.instructions.length > 0) {
-                        await repository.updateInstructions(newRecipe.id, data.instructions);
-                    }
-                    if(data.relatedRecipes.length > 0) {
-                        await repository.updatedRelatedRecipes(newRecipe.id, data.relatedRecipes);
-                    }
-                    navigate(`/recipes/edit/${newRecipe.id}`);
-                }
+                const newRecipe = await repository.newRecipe(recipe);
+                if (!newRecipe) return;
+                await updateAssociations(newRecipe.id, data);
+                navigate(`/recipes/edit/${newRecipe.id}`);
             }
         },
     });
-}
+};

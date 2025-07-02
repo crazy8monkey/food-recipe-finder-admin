@@ -58,10 +58,8 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
-      console.log("getRecipe", getRecipe.data)
-      const currentRecipe = {...getRecipe.data}
-      console.log("currentRecipe", currentRecipe)
-      setRecipe(currentRecipe);
+      console.log("setting recipe => ", getRecipe.data);
+      setRecipe(getRecipe.data);
     } 
   }, [getRecipe.data])
 
@@ -93,10 +91,10 @@ const ViewRecipe = () => {
   
   const submitRecipe = useCallback(async() => {
     
-    const currentRecipe = recipe;
+    //const currentRecipe = recipe;
 
     const recipeData:SaveRecipe = {
-      recipe:currentRecipe,
+      recipe,
       categorIds: getCategoryIds(recipeCategories),
       ingredients,
       instructions,
@@ -106,6 +104,8 @@ const ViewRecipe = () => {
     if(params.id) {
       recipeData.id = Number(params.id)
     }
+
+    console.log("recipe => ", recipe);
 
     await saveRecipeAsync(recipeData);
     
