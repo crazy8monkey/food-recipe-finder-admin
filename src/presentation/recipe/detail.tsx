@@ -1,5 +1,6 @@
 import { Box, Checkbox, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
+import { useState } from "react";
 
 interface RecipeDetailProperties {
     recipe: Recipe;
@@ -8,7 +9,7 @@ interface RecipeDetailProperties {
 
 const RecipeDetail = (props: RecipeDetailProperties) => {
     const { recipe, setRecipe } = props;
-    
+
     return (
         <>
             <Box style={{margin: '15px 0px'}}>
@@ -20,16 +21,19 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                         setRecipe(currentRecipe);
                     }}
                 /> Visible
-                <Checkbox
-                    checked={recipe.show_case}
-                    onChange={(evt) => {
-                        console.log("recipe => ", recipe)
-                        console.log("evt => ", evt.target.checked)
-                        const currentRecipe = {...recipe}
-                        currentRecipe.show_case = evt.target.checked ? true : false;
-                        setRecipe(currentRecipe);
-                    }}
-                />Show Case
+                {!recipe.show_case && 
+                    <>
+                        <Checkbox
+                            checked={recipe.exclusive}
+                            onChange={(evt) => {
+                                const currentRecipe = {...recipe}
+                                currentRecipe.exclusive = evt.target.checked ? true : false;
+                                setRecipe(currentRecipe);
+                            }}
+                        /> Exclusive
+                    </>
+                }
+                
             </Box>
             <Box style={{margin: '15px 0px'}}>
                 <TextField 

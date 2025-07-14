@@ -1,31 +1,21 @@
 import './styles.scss';
-import React, { useCallback, useContext, useMemo, useState } from 'react';
-import { Link } from "react-router-dom";
+import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import {
-  IconButton,
   Container,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  Checkbox,
   Box,
   Button,
-  TableFooter,
-  TablePagination
+  Tabs,
+  Tab
 } from '@mui/material'
-import DeleteIcon from '@mui/icons-material/Delete';
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
-import PaginationActions from '../components/pagination-actions';
 import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
-import { Recipe } from '../../domain/model/recipe';
 import { SnackBarContext } from '../../context/snackbar';
+import CustomTabPanel from '../components/tab-panel';
+import { getRecipes } from '../../domain/services/get-recipes';
+import RecipeListContainer from './recipe-list-container';
 
 
 const RecipesList = () => {
@@ -34,123 +24,75 @@ const RecipesList = () => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
 
-  const [page, setPage] = useState<number>(0);
-  const [rowsPerPage, setRowsPerPage] = useState<number>(5);
+  const [tabIndex, setTabIndex] = useState<number>(0);
+
   const { setMessage } = useContext(SnackBarContext);
 
   const recipeList = useGetRecipeList(recipeAdapter);
-  const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter)
-
+  const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter);
   
   const removeRecipe = useCallback(async(id: number) => {
     await removeRecipeAsync(id);     
     setMessage("Recipe Removed");
   }, [recipeAdapter])
 
-  const emptyRows =
-    page > 0 && recipeList.data ? Math.max(0, (1 + page) * rowsPerPage - recipeList?.data.length) : 0;
 
-  
-  const handleChangePage = (event: unknown, newPage: number) => {
-    setPage(newPage);
-  };
+  const handleTabChange = useCallback((event: unknown, newValue: number) => {
+    setTabIndex(newValue);
+  }, [setTabIndex]);
 
-  const handleChangeRowsPerPage = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+  const mainRecipes = useMemo(() => {
+    if (recipeList.data) {
+      return getRecipes(recipeList.data, false);
+    }
+    return [];
+  }, [recipeList.data]);
+
+  const showCaseRecipes = useMemo(() => {
+    if (recipeList.data) {
+      return getRecipes(recipeList.data, true);
+    }
+    return [];
+  }, [recipeList.data]);
 
   return (
-      <Container>
-        <Box>
-          <Button href="/recipes/add" variant="text">ADD RECIPE</Button>
-        </Box>
+    <Container>
+      <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+        <Tab label="Your Recipes"/>
+        <Tab label="Show Case Recipes"/>
+      </Tabs>
+      {recipeList.isError && 
+        <div>There is some problem!</div>
+      }
 
-        {recipeList.isError && 
-          <div>There is some problem!</div>
-        }
-
-        {recipeList.isLoading  &&
+      {recipeList.isLoading  &&
           <div>Loading...</div>
-        }
+      }
 
-        {recipeList.data  &&
-          <TableContainer component={Paper}>
-            <Table aria-label="simple table">
-              <TableHead>
-                <TableRow>
-                  <TableCell align="left">Recipe</TableCell>
-                  <TableCell align="left">Categories</TableCell>
-                  <TableCell align="left">Visibility</TableCell>
-                  <TableCell align="right"></TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {(rowsPerPage > 0
-                    ? recipeList.data?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                    : recipeList.data
-                  ).map((recipe: Recipe) =>  
-                    <TableRow key={recipe.id}>
-                      <TableCell align="left">
-                        <Link to={`/recipes/edit/${recipe.id}`}>
-                          {recipe.name}  
-                        </Link>
-                          
-                      </TableCell>
-                      <TableCell align="left">
-                        {recipe.categories && 
-                          <>
-                            {recipe.categories.map((category:string) => 
-                              <div key={category}>{category}</div>
-                            )}
-                          </>
-                        }
-                      </TableCell>
-                      <TableCell align="left">
-                        {recipe.visible ? (
-                          <Checkbox disabled checked />
-                        ) : (
-                          <Checkbox disabled />
-                        )}
-                      </TableCell>
-                      <TableCell align="right">
-                        <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.id as number)}>
-                            <DeleteIcon />
-                          </IconButton>
-                      </TableCell>
-                    </TableRow>
-                  )}   
-                  {emptyRows > 0 && (
-                    <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-              </TableBody>
-              <TableFooter>
-                  <TableRow>
-                    <TablePagination
-                      rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                      colSpan={3}
-                      count={recipeList.data.length}
-                      rowsPerPage={rowsPerPage}
-                      page={page}
-                      SelectProps={{
-                        inputProps: {
-                          'aria-label': 'rows per page',
-                        },
-                        native: true,
-                      }}
-                      onPageChange={handleChangePage}
-                      onRowsPerPageChange={handleChangeRowsPerPage}
-                      ActionsComponent={PaginationActions}
-                    />
-                  </TableRow>
-                </TableFooter>
-            </Table>
-          </TableContainer>
-        }
-      </Container>
-    );
+      {recipeList.data  &&
+        <>
+          <CustomTabPanel value={tabIndex} index={0}>
+            <Box>
+              <Button href="/recipes/add?show_case=false" variant="text">ADD RECIPE</Button>
+            </Box>
+            <RecipeListContainer 
+              currentRecipes={mainRecipes} 
+              removeRecipe={removeRecipe} 
+            />
+          </CustomTabPanel>
+          <CustomTabPanel value={tabIndex} index={1}>
+            <Box>
+              <Button href="/recipes/add?show_case=true" variant="text">ADD RECIPE</Button>
+            </Box>
+            <RecipeListContainer 
+              currentRecipes={showCaseRecipes} 
+              removeRecipe={removeRecipe} 
+            />
+          </CustomTabPanel>
+        </>      
+      }
+    </Container>
+  );
 }
 
 

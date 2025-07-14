@@ -8,6 +8,7 @@ export interface Recipe {
   recipe_image: string;
   description: string;
   attribution: string;
+  exclusive: boolean;
 }
 
 export interface Ingredient {

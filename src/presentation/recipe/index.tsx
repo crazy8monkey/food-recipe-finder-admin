@@ -1,6 +1,6 @@
 import './styles.scss'
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import {
   Container,
   Typography,
@@ -27,6 +27,11 @@ import { getCategoryIds } from '../../domain/services/get-category-ids';
 import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 
 const ViewRecipe = () => {
+  const location = useLocation();
+
+  // Parse query parameters
+  const queryParams = new URLSearchParams(location.search);
+  const myParam = queryParams.get('show_case'); // Replace 'myParam' with your key
 
   const params = useParams();
 
@@ -46,15 +51,18 @@ const ViewRecipe = () => {
     name: "",
     url: "",
     visible: false, 
-    show_case: false,
+    show_case: myParam === 'true',
     recipe_image: "",
     description: "",
-    attribution: ""
+    attribution: "",
+    exclusive: false
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
   const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
   const [instructions, setInstructions] = useState<string[]>([])
+
+  console.log(myParam)
 
   useEffect(() => {
     if(getRecipe.data) {
@@ -113,7 +121,7 @@ const ViewRecipe = () => {
       <Box style={{padding:'20px 0px 0px 0px'}}>
         
         <RecipeDetail 
-          recipe={recipe} 
+          recipe={recipe}
           setRecipe={setRecipe} 
         />
 
