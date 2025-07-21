@@ -22,7 +22,7 @@ export function PaginationContainer<TData extends { id: string | number }>({
     
     const { data, isLoading, isError } = queryResult;
     const [page, setPage] = useState(0);
-    const [rowsPerPage, setRowsPerPage] = useState(0);
+    const [rowsPerPage, setRowsPerPage] = useState<number>(5);
 
     const paginatedRows = useMemo(() => {
         if(data) {
@@ -42,53 +42,57 @@ export function PaginationContainer<TData extends { id: string | number }>({
         <Container>
             {isLoading &&  <CircularProgress /> }
             {isError &&  <Typography color="error">Failed to load data.</Typography> }
-            {!data || data.length === 0 &&  <Typography>No data available.</Typography>}
-
-            <TableContainer component={Paper}>
-                <Table>
-                    <TableHead>
-                        <TableRow>
-                            {columns.map(col => (
-                                <TableCell key={col.key}>{col.label}</TableCell>
-                            ))}
-                        </TableRow>
-                    </TableHead>
-                    <TableBody>
-                        {paginatedRows.map((row) => (
-                            <TableRow key={row.id}>
-                                {columns.map((col) => (
-                                    <TableCell key={String(col.key)}>
-                                        {col.render
-                                        ? col.render(row)
-                                        : String(row[col.key as keyof TData])}
-                                    </TableCell>
+            {!data ? (
+                <Typography>No data available.</Typography>
+            ): (
+                <TableContainer component={Paper}>
+                    <Table>
+                        <TableHead>
+                            <TableRow>
+                                {columns.map(col => (
+                                    <TableCell key={col.key}>{col.label}</TableCell>
                                 ))}
                             </TableRow>
-                        ))}
-                        {emptyRows > 0 && (
-                            <TableRow style={{ height: 53 * emptyRows }}>
-                                <TableCell colSpan={6} />
+                        </TableHead>
+                        <TableBody>
+                            {paginatedRows.map((row) => (
+                                <TableRow key={row.id}>
+                                    {columns.map((col) => (
+                                        <TableCell key={String(col.key)}>
+                                            {col.render
+                                            ? col.render(row)
+                                            : String(row[col.key as keyof TData])}
+                                        </TableCell>
+                                    ))}
+                                </TableRow>
+                            ))}
+                            {emptyRows > 0 && (
+                                <TableRow style={{ height: 53 * emptyRows }}>
+                                    <TableCell colSpan={6} />
+                                </TableRow>
+                            )}
+                        </TableBody>
+                        <TableFooter>
+                            <TableRow>
+                                <TablePagination
+                                    rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
+                                    count={data.length}
+                                    page={page}
+                                    rowsPerPage={rowsPerPage}
+                                    onPageChange={(_, newPage) => setPage(newPage)}
+                                    onRowsPerPageChange={e => {
+                                        setRowsPerPage(parseInt(e.target.value, 10));
+                                        setPage(0);
+                                    }}
+                                    ActionsComponent={PaginationActions}
+                                />
                             </TableRow>
-                        )}
-                    </TableBody>
-                    <TableFooter>
-                        <TableRow>
-                            <TablePagination
-                                count={data.length}
-                                page={page}
-                                rowsPerPage={rowsPerPage}
-                                onPageChange={(_, newPage) => setPage(newPage)}
-                                onRowsPerPageChange={e => {
-                                    setRowsPerPage(parseInt(e.target.value, 10));
-                                    setPage(0);
-                                }}
-                                rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
-                                ActionsComponent={PaginationActions}
-                            />
-                        </TableRow>
-                    </TableFooter>
-                </Table>
-            </TableContainer>
+                        </TableFooter>
+                    </Table>
+                </TableContainer>
+            )}
+
+            
         </Container>
     );
 }
