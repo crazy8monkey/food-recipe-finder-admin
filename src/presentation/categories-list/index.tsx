@@ -22,7 +22,7 @@ import CategoryClient from '../../api/category-client';
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { Category } from '../../domain/model/category';
-import PaginationActions from '../components/pagination-actions';
+import PaginationActions from '../components/pagination-container/actions';
 import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
 import { SnackBarContext } from '../../context/snackbar';
 import { useSaveCategory } from '../../domain/use-case/use-save-category';

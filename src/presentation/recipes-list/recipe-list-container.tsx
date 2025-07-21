@@ -3,7 +3,7 @@ import { Recipe } from "../../domain/model/recipe";
 import { Checkbox, IconButton, Paper, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TableRow } from "@mui/material";
 import { Link } from "react-router-dom";
 import DeleteIcon from '@mui/icons-material/Delete';
-import PaginationActions from "../components/pagination-actions";
+import PaginationActions from "../components/pagination-container/actions";
 
 interface MainRecipesProps {
     currentRecipes: Recipe[],

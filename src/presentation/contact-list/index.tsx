@@ -20,7 +20,7 @@ import ContactAdapter from '../../domain/adapter/contact-adapter';
 import ContactClient from '../../api/contact-client';
 import { useGetContactList } from '../../domain/use-case/use-get-contact-list';
 import { Contact } from '../../domain/model/contact';
-import PaginationActions from '../components/pagination-actions';
+import PaginationActions from '../components/pagination-container/actions';
 
 const ContactList = () => {
 

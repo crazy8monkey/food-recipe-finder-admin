@@ -22,7 +22,7 @@ import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 import { useRemoveNutrition } from '../../domain/use-case/use-remove-nutrition';
-import PaginationActions from '../components/pagination-actions';
+import PaginationActions from '../components/pagination-container/actions';
 import { Nutrition } from '../../domain/model/nutrition';
 import { SnackBarContext } from '../../context/snackbar';
 import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
