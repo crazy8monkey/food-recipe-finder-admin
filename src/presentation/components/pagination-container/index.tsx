@@ -9,13 +9,13 @@ interface Column<TData> {
     render?: (row: TData) => React.ReactNode;
 }
 
-interface PaginationContainerProps<TData extends { id: string | number }> {
+interface PaginationContainerProps<TData extends { id?: string | number }> {
     queryResult: UseQueryResult<TData[], unknown>;
     columns: Column<TData>[];
 }
 
 
-export function PaginationContainer<TData extends { id: string | number }>({
+export function PaginationContainer<TData extends { id?: string | number }>({
     queryResult,
     columns,
 }: PaginationContainerProps<TData>) {
