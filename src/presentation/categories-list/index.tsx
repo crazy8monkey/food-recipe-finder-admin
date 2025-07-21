@@ -59,6 +59,7 @@ const CategoriesList = () => {
         { 
             key: "remove", 
             label: "",
+            align: "right" as const,
             render: (row: Category) => (
                 <IconButton color="error" onClick={() => removeCategory(row.id as number)}>
                     <DeleteIcon />

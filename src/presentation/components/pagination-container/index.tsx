@@ -3,9 +3,12 @@ import { UseQueryResult } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import PaginationActions from "./actions";
 
+type Align = "inherit" | "left" | "center" | "right" | "justify";
+
 interface Column<TData> {
     key: string;
     label: string;
+    align?: Align;
     render?: (row: TData) => React.ReactNode;
 }
 
@@ -50,7 +53,7 @@ export function PaginationContainer<TData extends { id?: string | number }>({
                         <TableHead>
                             <TableRow>
                                 {columns.map(col => (
-                                    <TableCell key={col.key}>{col.label}</TableCell>
+                                    <TableCell key={col.key} align={col.align ?? "left"}>{col.label}</TableCell>
                                 ))}
                             </TableRow>
                         </TableHead>
@@ -58,7 +61,7 @@ export function PaginationContainer<TData extends { id?: string | number }>({
                             {paginatedRows.map((row) => (
                                 <TableRow key={row.id}>
                                     {columns.map((col) => (
-                                        <TableCell key={String(col.key)}>
+                                        <TableCell key={String(col.key)} align={col.align ?? "left"}>
                                             {col.render
                                             ? col.render(row)
                                             : String(row[col.key as keyof TData])}
@@ -92,7 +95,7 @@ export function PaginationContainer<TData extends { id?: string | number }>({
                 </TableContainer>
             )}
 
-            
+    
         </Container>
     );
 }
