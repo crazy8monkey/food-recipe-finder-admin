@@ -48,7 +48,7 @@ const IngredientList = () => {
         setMessage("Ingredient Removed");
     }, [setMessage, removeIngredientAsync])
 
-        const columns = [  
+    const columns = [  
         { 
             key: "name", 
             label: "Ingredient",

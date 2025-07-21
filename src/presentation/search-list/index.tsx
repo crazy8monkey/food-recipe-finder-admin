@@ -1,13 +1,6 @@
 import React, { useCallback, useContext, useMemo } from 'react';
 import {
     Container,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Paper,
     IconButton,
     Box,
     Tabs,
@@ -23,6 +16,7 @@ import { useRemoveSearchResult } from '../../domain/use-case/use-remove-search-r
 import { useGetKeyWords } from '../../domain/use-case/use-get-key-words';
 import { KeyWord } from '../../domain/model/key-word';
 import { SnackBarContext } from '../../context/snackbar';
+import PaginationContainer from '../components/pagination-container';
 
 const SearchList = () => {
 
@@ -46,81 +40,73 @@ const SearchList = () => {
         setTabIndex(newValue);
     };
 
+        const columns = [  
+        { 
+            key: "text", 
+            label: "Text"
+        },
+        { 
+            key: "result", 
+            label: "Result",
+        },
+        { 
+            key: "remove", 
+            label: "",
+            align: "right" as const,
+            render: (row: SearchResult) => (
+                <IconButton color="error" onClick={() => removeResult(row.id)}>
+                    <DeleteIcon />
+                </IconButton>
+            ),
+        },
+    ];
+
     return (
-        <Container>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
-                    <Tab label="Search Results"/>
-                    <Tab label="Keywords"/>
-                </Tabs>
-            </Box>
+        <>
+            <Container>
+                <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                    <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                        <Tab label="Search Results"/>
+                        <Tab label="Keywords"/>
+                    </Tabs>
+                </Box>
+            </Container>
             <CustomTabPanel value={tabIndex} index={0}>
-                {searchResultList.isError && 
-                    <div>There is some problem!</div>
-                }
-
-                {searchResultList.isLoading  &&
-                    <div>Loading...</div>
-                }
-
-                {searchResultList.data &&
-                    <TableContainer component={Paper}>
-                        <Table aria-label="simple table">
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell align="left">Text</TableCell>
-                                    <TableCell align="left">Result</TableCell>
-                                    <TableCell align="right"></TableCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
-                                {searchResultList.data.map((searchResult: SearchResult) => (
-                                    <TableRow key={searchResult.id}>
-                                        <TableCell align="left">
-                                            {searchResult.text}
-                                        </TableCell>
-                                        <TableCell align="left">{searchResult.result}</TableCell>
-                                        <TableCell align="right">
-                                            <IconButton edge="end" aria-label="delete" onClick={() => removeResult(searchResult.id)}>
-                                                <DeleteIcon />
-                                            </IconButton>
-                                        </TableCell>
-                                    </TableRow>
-                                ))}
-                            </TableBody>
-                        </Table>
-                    </TableContainer>
-                }
+                <PaginationContainer queryResult={searchResultList} columns={columns} />
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={1}>
-                {keyWordList.isError && 
-                    <div>There is some problem!</div>
-                }
+                <Container>
+                    {keyWordList.isError && 
+                        <div>There is some problem!</div>
+                    }
 
-                {keyWordList.isLoading  &&
-                    <div>Loading...</div>
-                }
+                    {keyWordList.isLoading  &&
+                        <div>Loading...</div>
+                    }
 
-                {keyWordList.data && 
-                    <table>
-                        <tr>
-                            <td>
-                                <strong>Ingredient</strong>
-                            </td>
-                            <td>
-                                <strong>Count</strong>
-                            </td>
-                        </tr>
-                        {keyWordList.data.map((keyword: KeyWord) => (
+                    {keyWordList.data && 
+                        <table>
                             <tr>
-                                <td>{keyword.ingredient}</td>
-                                <td>{keyword.search_count}</td>
+                                <td>
+                                    <strong>Ingredient</strong>
+                                </td>
+                                <td>
+                                    <strong>Count</strong>
+                                </td>
                             </tr>
-                        ))}
-                    </table>
-                }                
+                            {keyWordList.data.map((keyword: KeyWord) => (
+                                <tr>
+                                    <td>{keyword.ingredient}</td>
+                                    <td>{keyword.search_count}</td>
+                                </tr>
+                            ))}
+                        </table>
+                    }
+                </Container>
+                                
             </CustomTabPanel>
-        </Container>    
+        </>
+        
     )
 }
 
