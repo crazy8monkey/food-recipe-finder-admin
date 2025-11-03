@@ -1,0 +1,14 @@
+import AlgoliaClient from "../../api/algolia-client";
+import { IAlgoliaRepository } from "../repository/algolia-repository";
+
+export default class AlgoliaAdapter implements IAlgoliaRepository {
+    private api: AlgoliaClient;
+
+    constructor(api: AlgoliaClient) {
+        this.api = api;
+    }
+
+    async ingredients(): Promise<any> {
+        return this.api.ingredients();
+    }    
+}

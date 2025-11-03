@@ -45,7 +45,7 @@ export function PaginationContainer<TData extends { id?: string | number }>({
         <Container>
             {isLoading &&  <CircularProgress /> }
             {isError &&  <Typography color="error">Failed to load data.</Typography> }
-            {!data ? (
+            {!data || data.length === 0 ? (
                 <Typography>No data available.</Typography>
             ): (
                 <TableContainer component={Paper}>
