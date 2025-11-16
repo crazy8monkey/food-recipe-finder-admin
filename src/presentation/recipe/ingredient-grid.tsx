@@ -1,9 +1,10 @@
-import { Box, Button, Checkbox, Container, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
+import { Box, Button, Checkbox, Container, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
 import { Nutrition } from "../../domain/model/nutrition";
-import { useCallback, useMemo, useState } from "react";
+import { ChangeEvent, useCallback, useMemo, useState } from "react";
 import IngredientAdapter from "../../domain/adapter/ingredient-adapter";
 import IngredientClient from "../../api/ingredient-client";
 import { useSaveNutrition } from "../../domain/use-case/use-save-nutrition";
+import ClearIcon from "@mui/icons-material/Clear";
 
 
 interface IngredientGridProperties {
@@ -44,7 +45,16 @@ const IngredientGrid = (props: IngredientGridProperties) => {
                     fullWidth
                     placeholder="Search…"
                     value={filterText}
-                    onChange={(e) => setFilterText(e.target.value)}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => setFilterText(e.target.value)}
+                    InputProps={{
+                    endAdornment: filterText ? (
+                        <InputAdornment position="end">
+                            <IconButton onClick={() => setFilterText("")} edge="end" size="small">
+                                <ClearIcon />
+                            </IconButton>
+                        </InputAdornment>
+                    ) : null
+                    }}
                 />
             </Box>
             <Box sx={{ height: 500, overflow: 'auto' }}>
