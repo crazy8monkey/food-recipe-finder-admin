@@ -25,6 +25,9 @@ import RecipeInstructions from './instructions';
 import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
 import { getCategoryIds } from '../../domain/services/get-category-ids';
 import { getRecipeIds } from '../../domain/services/get-recipe-ids';
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
+import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
 
 const ViewRecipe = () => {
   const location = useLocation();
@@ -40,12 +43,18 @@ const ViewRecipe = () => {
   const recipeAdapter = useMemo(() => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
+
+  const ingredientAdapter = useMemo(() => {
+    return new IngredientAdapter(new IngredientClient());
+  }, [])
   
   const getRecipe = useGetRecipe(recipeAdapter, params.id);
   const getIngredients = useGetRecipeIngredients(recipeAdapter, params.id);
   const getCategories = useGetRecipeCategories(recipeAdapter, params.id);
   const getInstructions = useGetRecipeInstructions(recipeAdapter, params.id);
   const getRelatedRecipes = useGetRelatedRecipes(recipeAdapter, params.id);
+  
+  const nutritionList = useGetNutritionList(ingredientAdapter);
   
   const [recipe, setRecipe] = useState<Recipe>({
     name: "",
@@ -61,8 +70,6 @@ const ViewRecipe = () => {
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
   const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
   const [instructions, setInstructions] = useState<string[]>([])
-
-  console.log(myParam)
 
   useEffect(() => {
     if(getRecipe.data) {
@@ -137,11 +144,22 @@ const ViewRecipe = () => {
             setAssociatedRecipes={setAssociatedRecipes} 
           />
         }
-        
-        <RecipeIngredients 
-          ingredients={ingredients} 
-          setIngredients={setIngredients}  
-        />
+
+        {nutritionList.isError && 
+          <div>There is some problem loading nutrition list</div>
+        }
+
+        {nutritionList.isLoading  &&
+          <div>Loading...</div>
+        }
+
+        {nutritionList.data &&
+          <RecipeIngredients 
+            ingredients={ingredients}
+            setIngredients={setIngredients} 
+            selectedNutritionList={nutritionList.data}        
+          />
+        }
 
         {!recipe.show_case && 
           <RecipeInstructions 

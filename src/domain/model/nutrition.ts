@@ -9,3 +9,8 @@ export interface SaveNutrition {
     id?:number;
     nutrition: Nutrition
 }
+
+export interface SelectedNutrition {
+    id: number;
+    name: string;
+}

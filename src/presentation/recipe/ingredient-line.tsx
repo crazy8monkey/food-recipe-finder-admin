@@ -20,22 +20,10 @@ interface IngredientLineProperties {
         evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, 
         index: number
     ) => void;
-    selectIngredient:(
-        evt: SyntheticEvent<Element, Event>, 
-        values: Nutrition | null, 
-        index: number
-    ) => void;
 }
 
 const IngredientLine = (props: IngredientLineProperties) => {
-    const { index, ingredient, deleteIngredient, updateIngredient, selectIngredient } = props;
-
-    const ingredientAdapter = useMemo(() => {
-        return new IngredientAdapter(new IngredientClient());
-    }, [])
-    
-    const nutritionList = useGetNutritionList(ingredientAdapter);
-
+    const { index, ingredient, deleteIngredient, updateIngredient } = props;
     
     return (
         <Box className="ingredientLine">
@@ -50,34 +38,7 @@ const IngredientLine = (props: IngredientLineProperties) => {
                 />
             </Box>
             <Box sx={{ width: '200px', margin: '0px 10px'}}>
-            {nutritionList.isError && 
-                <div>There is some problem!</div>
-            }
-
-            {nutritionList.isLoading  &&
-                <div>Loading...</div>
-            }
-
-            {nutritionList.data &&
-                <Autocomplete
-                id="size-small-standard"
-                size="small"
-                options={nutritionList.data}
-                value={nutritionList.data.find((option) => option.id === ingredient.ingredient_id) || null}
-                getOptionLabel={(option) => option.name}  
-                onChange={(evt, values) => selectIngredient(evt, values, index)}    
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        variant="standard"
-                        label="Ingredient"
-                        placeholder="Ingredient"
-                    />
-                )}
-            />
-            }
-                
-                
+                {ingredient.name}                
             </Box>
             <Box sx={{ width: '300px'}}>
                 <TextField 
