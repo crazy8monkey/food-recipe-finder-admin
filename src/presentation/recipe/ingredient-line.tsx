@@ -1,16 +1,11 @@
-import React, { useMemo, SyntheticEvent, ChangeEvent } from 'react';
+import React, { ChangeEvent } from 'react';
 import './styles.scss'
 import {
-    Autocomplete,
     Box,
     TextField,
   } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Ingredient } from '../../domain/model/recipe';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
-import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
-import { Nutrition } from '../../domain/model/nutrition';
 
 interface IngredientLineProperties {
     index: number;

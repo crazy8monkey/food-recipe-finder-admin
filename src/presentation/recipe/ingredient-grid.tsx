@@ -1,6 +1,9 @@
-import { Box, Checkbox, Container, List, ListItemButton, ListItemIcon, ListItemText, Paper, TextField } from "@mui/material";
+import { Box, Button, Checkbox, Container, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
 import { Nutrition } from "../../domain/model/nutrition";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import IngredientAdapter from "../../domain/adapter/ingredient-adapter";
+import IngredientClient from "../../api/ingredient-client";
+import { useSaveNutrition } from "../../domain/use-case/use-save-nutrition";
 
 
 interface IngredientGridProperties {
@@ -10,13 +13,28 @@ interface IngredientGridProperties {
 }
 
 const IngredientGrid = (props: IngredientGridProperties) => {
+    
+    const ingredientAdapter = useMemo(() => {
+        return new IngredientAdapter(new IngredientClient());
+    }, [])
+
+    const { mutateAsync: saveNutritionAsync} = useSaveNutrition(ingredientAdapter)
+
     const { items, checkedItems, handleToggle } = props;
     const [filterText, setFilterText] = useState("");
 
-    
     const filteredItems: Nutrition[] = items.filter((item: Nutrition) =>
         item.name.toLowerCase().includes(filterText.toLowerCase())
     );
+
+    const handleAddNew = useCallback(async() => {
+        await saveNutritionAsync({ 
+            nutrition: {
+                name: filterText, 
+                nutrition: ''
+            }
+        });      
+    },[filterText, saveNutritionAsync]);
 
     return (
         <Container>
@@ -30,32 +48,56 @@ const IngredientGrid = (props: IngredientGridProperties) => {
                 />
             </Box>
             <Box sx={{ height: 500, overflow: 'auto' }}>
-                <List dense component="div" role="list">
-                
-                    {filteredItems.map((value: Nutrition) => {
-                        const labelId = `transfer-list-item-${value.id}-label`;
+                {filteredItems.length > 0 ? (
+                    <List dense component="div" role="list">
+                        {filteredItems.map((value: Nutrition) => {
+                            const labelId = `transfer-list-item-${value.id}-label`;
 
-                        return (
-                            <ListItemButton
-                                key={value.id as number}
-                                role="listitem"
-                                onClick={() => handleToggle(value.id as number)}
-                            >
-                                <ListItemIcon>
-                                    <Checkbox
-                                        checked={checkedItems.includes(value.id as number)}
-                                        tabIndex={-1}
-                                        disableRipple
-                                        inputProps={{
-                                            'aria-labelledby': labelId,
-                                        }}
-                                    />
-                                </ListItemIcon>
-                                <ListItemText id={labelId} primary={value.name as string} />
-                            </ListItemButton>
-                        );
-                    })}
-                </List>
+                            return (
+                                <ListItemButton
+                                    key={value.id as number}
+                                    role="listitem"
+                                    onClick={() => handleToggle(value.id as number)}
+                                >
+                                    <ListItemIcon>
+                                        <Checkbox
+                                            checked={checkedItems.includes(value.id as number)}
+                                            tabIndex={-1}
+                                            disableRipple
+                                            inputProps={{
+                                                'aria-labelledby': labelId,
+                                            }}
+                                        />
+                                    </ListItemIcon>
+                                    <ListItemText id={labelId} primary={value.name as string} />
+                                </ListItemButton>
+                            );
+                        })}
+                    </List>
+                ) : (
+                    <Box
+                        sx={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            height: "100%",
+                            gap: 1
+                        }}
+                    >
+                        <Typography variant="body2" color="text.secondary">
+                            No results found
+                        </Typography>
+                        <Button
+                            variant="contained"
+                            size="small"
+                            onClick={handleAddNew}
+                        >
+                            Add "{filterText}"
+                        </Button>
+                    </Box>
+                )}
+            
             </Box>
         </Container>
     )   

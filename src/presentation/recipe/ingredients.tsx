@@ -1,9 +1,9 @@
-import React, { useCallback, ChangeEvent, useState, useMemo, useEffect } from 'react';
+import React, { useCallback, ChangeEvent } from 'react';
 import './styles.scss'
 import { Ingredient } from '../../domain/model/recipe';
 import IngredientLine from './ingredient-line';
 import { Nutrition } from '../../domain/model/nutrition';
-import { Box, Button } from '@mui/material';
+import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
 
 interface RecipeIngredientsProperties {
@@ -15,8 +15,7 @@ interface RecipeIngredientsProperties {
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
     const { ingredients, selectedNutritionList, setIngredients } = props;
-    const [checked, setChecked] = useState<number[]>([]);
-
+    
     const handleToggle = useCallback((nutrition_id: number) => {
         const selectedNutrition = selectedNutritionList.find(
             item => item.id === nutrition_id
@@ -27,19 +26,14 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             return;
         }
 
-        // Make a copy of current array
         const newIngredients = [...ingredients];
-
-        // Check if item already exists
         const existingIndex = newIngredients.findIndex(
             ing => ing.ingredient_id === nutrition_id
         );
 
-        if (existingIndex != -1) {
-            // REMOVE ingredient
+        if (existingIndex !== -1) {
             newIngredients.splice(existingIndex, 1);
         } else {
-            // ADD ingredient
             newIngredients.push({
                 measurement: "",
                 name: selectedNutrition.name,
@@ -48,25 +42,8 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             });
         }
 
-        // Now update state once
         setIngredients(newIngredients);
-    }, [selectedNutritionList, ingredients]);
-
-    const handleCheckedLeft = () => {
-        const currentIngredients = [...ingredients];
-        for(let id in checked) {
-            const selectedNutrition = selectedNutritionList.find(item => item.id == Number(id))
-            if(selectedNutrition) {
-                currentIngredients.push({
-                    measurement: '',
-                    name: selectedNutrition.name,
-                    notes: '',
-                    ingredient_id: Number(id)
-                }); 
-            }            
-        }
-        setIngredients(currentIngredients);
-    };
+    }, [selectedNutritionList, ingredients, setIngredients]);
 
     const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
         const { value, name } = evt.target;
@@ -110,11 +87,10 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                         <div style={{ position: 'absolute', top: '0px', bottom: '0px', width: '100%'}}>
                         <IngredientGrid 
                             items={selectedNutritionList}
-                            handleToggle={handleToggle} 
+                            handleToggle={handleToggle}
                             checkedItems={ingredients.map((i: Ingredient) => i.ingredient_id)} 
                         />
                         </div>
-                        
                     </div>
                 </div>
             </Box>

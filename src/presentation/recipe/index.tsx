@@ -28,6 +28,7 @@ import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
+import { Nutrition } from '../../domain/model/nutrition';
 
 const ViewRecipe = () => {
   const location = useLocation();
@@ -67,6 +68,7 @@ const ViewRecipe = () => {
     exclusive: false
   });
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
+  const [selectableIngredients, setSelectableIngredients] = useState<Nutrition[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
   const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
   const [instructions, setInstructions] = useState<string[]>([])
@@ -100,6 +102,12 @@ const ViewRecipe = () => {
       setInstructions(getInstructions.data)
     } 
   }, [getInstructions.data])
+
+  useEffect(() => {
+    if(nutritionList.data) {
+      setSelectableIngredients(nutritionList.data);
+    } 
+  }, [nutritionList.data])
 
   const { mutateAsync: saveRecipeAsync } = useSaveRecipe(recipeAdapter)
   
@@ -145,21 +153,11 @@ const ViewRecipe = () => {
           />
         }
 
-        {nutritionList.isError && 
-          <div>There is some problem loading nutrition list</div>
-        }
-
-        {nutritionList.isLoading  &&
-          <div>Loading...</div>
-        }
-
-        {nutritionList.data &&
-          <RecipeIngredients 
-            ingredients={ingredients}
-            setIngredients={setIngredients} 
-            selectedNutritionList={nutritionList.data}        
-          />
-        }
+        <RecipeIngredients 
+          ingredients={ingredients}
+          setIngredients={setIngredients}
+          selectedNutritionList={selectableIngredients} 
+        />
 
         {!recipe.show_case && 
           <RecipeInstructions 
