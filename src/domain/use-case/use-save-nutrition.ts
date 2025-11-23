@@ -17,11 +17,11 @@ export const useSaveNutrition = (
         onSuccess(data, variables) {
             if(variables.id) {
                 queryClient.setQueryData(['ingredient', variables.id], variables.nutrition)
-            } else {
+            } else if (data?.id) {
                 queryClient.setQueryData(['nutrition-list'], (oldData: Nutrition[]) => {
                     const newData = [...oldData];
                     newData.push({
-                        id: variables.id,
+                        id: data.id,
                         ...variables.nutrition
                     })
                     return newData;

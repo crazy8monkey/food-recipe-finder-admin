@@ -15,13 +15,15 @@ interface IngredientGridProperties {
 
 const IngredientGrid = (props: IngredientGridProperties) => {
     
+    const { items, checkedItems, handleToggle } = props;
+
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
     const { mutateAsync: saveNutritionAsync} = useSaveNutrition(ingredientAdapter)
 
-    const { items, checkedItems, handleToggle } = props;
+    
     const [filterText, setFilterText] = useState("");
 
     const filteredItems: Nutrition[] = items.filter((item: Nutrition) =>

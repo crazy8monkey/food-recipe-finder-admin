@@ -93,11 +93,13 @@ const SearchList = () => {
                                 <td>
                                     <strong>Count</strong>
                                 </td>
+                                <td></td>
                             </tr>
                             {keyWordList.data.map((keyword: KeyWord) => (
                                 <tr>
                                     <td>{keyword.ingredient}</td>
                                     <td>{keyword.search_count}</td>
+                                    <td><button>delete</button></td>
                                 </tr>
                             ))}
                         </table>
