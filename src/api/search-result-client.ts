@@ -18,5 +18,9 @@ export default class SearchResultClient extends BaseAPIClient<any> {
     async getKeyWords(): Promise<KeyWord[]> {
         return await this.get<KeyWord[]>('/keywords').then((response) => response.data);
     }
+
+    async removeKeyWord(id: number): Promise<void> {
+        return await this.delete(`/keywords/${id}`);
+    }
     
 }

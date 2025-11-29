@@ -17,6 +17,7 @@ import { useGetKeyWords } from '../../domain/use-case/use-get-key-words';
 import { KeyWord } from '../../domain/model/key-word';
 import { SnackBarContext } from '../../context/snackbar';
 import PaginationContainer from '../components/pagination-container';
+import { useRemoveKeywordSearch } from '../../domain/use-case/use-remove-keyword-search';
 
 const SearchList = () => {
 
@@ -28,6 +29,8 @@ const SearchList = () => {
     const searchResultList = useGetSearchResults(searchResultAdapter);
     const keyWordList = useGetKeyWords(searchResultAdapter);
     const { mutateAsync: removeSearchResult } = useRemoveSearchResult(searchResultAdapter)
+    const { mutateAsync: removeKeywordSearch } = useRemoveKeywordSearch(searchResultAdapter)
+
 
     const [tabIndex, setTabIndex] = React.useState(0);
 
@@ -36,18 +39,21 @@ const SearchList = () => {
         setMessage("Search Result Removed");
     }, [removeSearchResult, setMessage])
     
-    const handleTabChange = (event: unknown, newValue: number) => {
+    const handleTabChange = useCallback((event: unknown, newValue: number) => {
         setTabIndex(newValue);
-    };
+    }, []);
 
-        const columns = [  
+    const removeKeyWord = useCallback(async(keyword_id: number) => {
+        await removeKeywordSearch(keyword_id);
+        setMessage("Keyword Removed");
+    }, [setMessage, removeKeywordSearch])
+
+    const columns = [
         { 
-            key: "text", 
-            label: "Text"
+            key: "text", label: "Text"
         },
         { 
-            key: "result", 
-            label: "Result",
+            key: "result", label: "Result",
         },
         { 
             key: "remove", 
@@ -96,10 +102,10 @@ const SearchList = () => {
                                 <td></td>
                             </tr>
                             {keyWordList.data.map((keyword: KeyWord) => (
-                                <tr>
+                                <tr key={keyword.id}>
                                     <td>{keyword.ingredient}</td>
                                     <td>{keyword.search_count}</td>
-                                    <td><button>delete</button></td>
+                                    <td><button onClick={() => removeKeyWord(keyword.id)}>delete</button></td>
                                 </tr>
                             ))}
                         </table>

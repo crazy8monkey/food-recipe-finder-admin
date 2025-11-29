@@ -9,7 +9,7 @@ export default class SearchResultAdapter implements ISearchResultRepository {
     constructor(api: SearchResultClient) {
         this.api = api;
     }
-
+    
     async getList(): Promise<SearchResult[]> {
         return await this.api.getList();
     }
@@ -20,6 +20,10 @@ export default class SearchResultAdapter implements ISearchResultRepository {
 
     async getKeyWords(): Promise<KeyWord[]> {
         return await this.api.getKeyWords();
+    }
+
+    async removeKeyWord(id: number): Promise<void> {
+        return await this.api.removeKeyWord(id);
     }
 
 }

@@ -5,4 +5,5 @@ export interface ISearchResultRepository {
     getList(): Promise<SearchResult[]>;
     remove(id: number): Promise<void>
     getKeyWords(): Promise<KeyWord[]>;
+    removeKeyWord(id: number): Promise<void>
 }
