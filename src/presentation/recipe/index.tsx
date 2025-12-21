@@ -128,7 +128,7 @@ const ViewRecipe = () => {
 
       await saveRecipeAsync(recipeData);
     
-      setMessage( params.id ? "Recipe Added" : "Recipe Updated");
+      setMessage( params.id ? "Recipe Updated" : "Recipe Added");
     
     } catch (err: any) {
       setMessage(err.response?.data?.detail)
