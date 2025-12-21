@@ -112,22 +112,29 @@ const ViewRecipe = () => {
   const { mutateAsync: saveRecipeAsync } = useSaveRecipe(recipeAdapter)
   
   const submitRecipe = useCallback(async() => {
-    
-    const recipeData:SaveRecipe = {
-      recipe,
-      categorIds: getCategoryIds(recipeCategories),
-      ingredients,
-      instructions,
-      relatedRecipes: getRecipeIds(associatedRecipes)
-    };
 
-    if(params.id) {
-      recipeData.id = Number(params.id)
+    try {
+      const recipeData:SaveRecipe = {
+        recipe,
+        categorIds: getCategoryIds(recipeCategories),
+        ingredients,
+        instructions,
+        relatedRecipes: getRecipeIds(associatedRecipes)
+      };
+
+      if(params.id) {
+        recipeData.id = Number(params.id)
+      }
+
+      await saveRecipeAsync(recipeData);
+    
+      setMessage( params.id ? "Recipe Added" : "Recipe Updated");
+    
+    } catch (err: any) {
+      setMessage(err.response?.data?.detail)
     }
-
-    await saveRecipeAsync(recipeData);
     
-    setMessage("Recipe Updated");
+    
   }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, instructions, ingredients])
 
   return(
