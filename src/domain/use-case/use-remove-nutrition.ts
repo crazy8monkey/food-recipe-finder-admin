@@ -9,7 +9,7 @@ export const useRemoveNutrition = (
     return useMutation({
         mutationFn:(id:number): Promise<void> => repository.remove(id),
         onSuccess: (data, id) => {
-            queryClient.setQueryData(['ingredients-list'], (oldData: Nutrition[]) => {
+            queryClient.setQueryData(['nutrition-list'], (oldData: Nutrition[]) => {
                 return oldData.filter(item => item.id !== id);
             });
         },

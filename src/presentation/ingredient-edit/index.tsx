@@ -20,6 +20,7 @@ import CustomTabPanel from '../components/tab-panel';
 import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
 import { SnackBarContext } from '../../context/snackbar';
 import Products from './products';
+import { Nutrition } from '../../domain/model/nutrition';
 
 const IngredientEdit = () => {
     
@@ -30,6 +31,7 @@ const IngredientEdit = () => {
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
+    const [nutrition, setNutrition] = useState<Nutrition>();
 
     const ingredient = useGetNutrition(ingredientAdapter, params.id)
     const { mutateAsync: updateIngredientInfo } = useSaveNutrition(ingredientAdapter)
@@ -52,6 +54,7 @@ const IngredientEdit = () => {
     useEffect(() => {
         if(ingredient.data) {
             setName(ingredient.data.name);
+            setNutrition(ingredient.data);
             if(ingredient.data.nutrition) {
                 const parsedNutritionInfo = JSON.parse(ingredient.data.nutrition)
                 setNutritionFacts(parsedNutritionInfo);
@@ -69,17 +72,17 @@ const IngredientEdit = () => {
     }, [nutritionFacts, setNutritionFacts])
 
     const saveNutritionInfo = useCallback(async() => {
-        if(params.id && ingredient.data && ingredient.data.nutrition) {
+        if(params.id && nutrition) {
             await updateIngredientInfo({
                 id: Number(params.id),
                 nutrition: {
                     name,
-                    nutrition: ingredient.data.nutrition
+                    nutrition: nutrition.nutrition
                 }
             })
             setMessage("Nutrition Info Updated");
         }
-    }, [params.id, name, ingredient.data, updateIngredientInfo, setMessage]);
+    }, [params.id, name, nutrition, updateIngredientInfo, setMessage]);
 
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);
