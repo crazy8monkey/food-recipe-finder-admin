@@ -67,7 +67,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     }, [ingredients, setIngredients])
 
     return (
-        <>
+        <div className="ingredientListWrapper">
             <h3 style={{ marginTop:'30px' }}>Ingredients</h3>
             <Box>
                 <div className="recipeIngredientList">
@@ -94,7 +94,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                     </div>
                 </div>
             </Box>
-        </>
+        </div>
     )
 }
 

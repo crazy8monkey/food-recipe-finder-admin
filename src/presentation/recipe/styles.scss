@@ -13,6 +13,11 @@
     display:flex;
 }
 
+.ingredientListWrapper {
+    overflow: hidden;
+    min-height: 630px;
+}
+
 .selectIngredientList {
     position:relative;
     width: 400px;
