@@ -1,4 +1,5 @@
 import AlgoliaClient from "../../api/algolia-client";
+import { AlgoliaResponse } from "../model/algolia";
 import { IAlgoliaRepository } from "../repository/algolia-repository";
 
 export default class AlgoliaAdapter implements IAlgoliaRepository {
@@ -8,7 +9,7 @@ export default class AlgoliaAdapter implements IAlgoliaRepository {
         this.api = api;
     }
 
-    async ingredients(): Promise<any> {
+    async ingredients(): Promise<AlgoliaResponse> {
         return this.api.ingredients();
     }    
 }

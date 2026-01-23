@@ -1,3 +1,5 @@
+import { AlgoliaResponse } from "../model/algolia";
+
 export interface IAlgoliaRepository {
-    ingredients(): Promise<any>;
+    ingredients(): Promise<AlgoliaResponse>;
 }

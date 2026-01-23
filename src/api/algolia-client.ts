@@ -1,3 +1,4 @@
+import { AlgoliaResponse } from "../domain/model/algolia";
 import BaseAPIClient from "./base-client";
 
 export default class AlgoliaClient extends BaseAPIClient<any> {
@@ -5,7 +6,7 @@ export default class AlgoliaClient extends BaseAPIClient<any> {
         super('/algolia')
     }
     
-    async ingredients(): Promise<any> {
-        return await this.get<any>('/ingredients').then((response) => response.data);
+    async ingredients(): Promise<AlgoliaResponse> {
+        return await this.get<AlgoliaResponse>('/ingredients').then((response) => response.data);
     }
 }

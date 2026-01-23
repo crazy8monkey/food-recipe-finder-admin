@@ -20,6 +20,7 @@ import CustomTabPanel from '../components/tab-panel';
 import AlgoliaAdapter from '../../domain/adapter/algolia-adapter';
 import AlgoliaClient from '../../api/algolia-client';
 import { useAlgoliaImportIngredints } from '../../domain/use-case/use-algolia-import-ingredient';
+import { AlgoliaResponse } from '../../domain/model/algolia';
 
 const Settings = () => {
 
@@ -54,8 +55,8 @@ const Settings = () => {
     }, [acceptRecipeRequestAsync, setMessage])
 
     const importAlgoliaIngredients = useCallback(async() => {
-        await importIngredientsAsync()
-        setMessage("Algolia Ingredients Updated");
+        const ingredienUploadResult:AlgoliaResponse = await importIngredientsAsync();
+        setMessage(ingredienUploadResult.message);
     }, [importIngredientsAsync, setMessage]);
 
     return (
