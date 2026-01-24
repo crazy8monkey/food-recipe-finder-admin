@@ -8,8 +8,12 @@ export default class AlgoliaAdapter implements IAlgoliaRepository {
     constructor(api: AlgoliaClient) {
         this.api = api;
     }
-
+    
     async ingredients(): Promise<AlgoliaResponse> {
         return this.api.ingredients();
-    }    
+    }
+    
+    async recipes(): Promise<AlgoliaResponse> {
+        return this.api.recipes();
+    }
 }

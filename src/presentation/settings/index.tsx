@@ -21,6 +21,7 @@ import AlgoliaAdapter from '../../domain/adapter/algolia-adapter';
 import AlgoliaClient from '../../api/algolia-client';
 import { useAlgoliaImportIngredints } from '../../domain/use-case/use-algolia-import-ingredient';
 import { AlgoliaResponse } from '../../domain/model/algolia';
+import { useAlgoliaImportRecipes } from '../../domain/use-case/use-algolia-import-recipes';
 
 const Settings = () => {
 
@@ -43,6 +44,9 @@ const Settings = () => {
     const { mutateAsync: removeRecipeRequestAsync } = useRemoveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: importIngredientsAsync } = useAlgoliaImportIngredints(algoliaAdapter);
+    const { mutateAsync: importRecipesAsync } = useAlgoliaImportRecipes(algoliaAdapter);
+
+    
 
     const removeRequest = useCallback(async(request_id: number) => {
         await removeRecipeRequestAsync(request_id);
@@ -56,6 +60,11 @@ const Settings = () => {
 
     const importAlgoliaIngredients = useCallback(async() => {
         const ingredienUploadResult:AlgoliaResponse = await importIngredientsAsync();
+        setMessage(ingredienUploadResult.message);
+    }, [importIngredientsAsync, setMessage]);
+
+    const importAlgoliaRecipes = useCallback(async() => {
+        const ingredienUploadResult:AlgoliaResponse = await importRecipesAsync();
         setMessage(ingredienUploadResult.message);
     }, [importIngredientsAsync, setMessage]);
 
@@ -89,6 +98,7 @@ const Settings = () => {
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={1}>
                 <Button onClick={importAlgoliaIngredients}>IMPORT INGREDIENTS</Button>
+                <Button onClick={importAlgoliaRecipes}>IMPORT RECIPES</Button>
             </CustomTabPanel>
 
         </Container>    
