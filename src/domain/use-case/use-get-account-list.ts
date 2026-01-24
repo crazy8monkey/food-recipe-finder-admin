@@ -1,6 +1,4 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { ICategoryRepository } from '../repository/category-repository';
-import { Category } from '../model/category';
 import { IAccountRepository } from '../repository/account-repository';
 
 export const useGetAccountList = (

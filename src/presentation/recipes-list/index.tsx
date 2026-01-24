@@ -1,5 +1,5 @@
 import './styles.scss';
-import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo, useState } from 'react';
 
 import {
   Container,
@@ -34,7 +34,7 @@ const RecipesList = () => {
   const removeRecipe = useCallback(async(id: number) => {
     await removeRecipeAsync(id);     
     setMessage("Recipe Removed");
-  }, [recipeAdapter])
+  }, [removeRecipeAsync, setMessage])
 
 
   const handleTabChange = useCallback((event: unknown, newValue: number) => {

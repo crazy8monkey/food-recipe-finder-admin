@@ -66,7 +66,7 @@ const Settings = () => {
     const importAlgoliaRecipes = useCallback(async() => {
         const ingredienUploadResult:AlgoliaResponse = await importRecipesAsync();
         setMessage(ingredienUploadResult.message);
-    }, [importIngredientsAsync, setMessage]);
+    }, [importRecipesAsync, setMessage]);
 
     return (
         <Container>

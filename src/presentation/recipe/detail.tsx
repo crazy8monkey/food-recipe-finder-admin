@@ -1,6 +1,5 @@
 import { Box, Checkbox, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
-import { useState } from "react";
 
 interface RecipeDetailProperties {
     recipe: Recipe;

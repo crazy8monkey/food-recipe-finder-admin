@@ -1,8 +1,7 @@
-import { useCallback, useContext, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import AccountAdapter from "../../domain/adapter/account-adapter";
 import AccountClient from "../../api/account-client";
 import { useGetAccountList } from "../../domain/use-case/use-get-account-list";
-import { SnackBarContext } from "../../context/snackbar";
 import { Account } from "../../domain/model/account";
 import { Link } from "react-router-dom";
 import { IconButton } from "@mui/material";
@@ -11,8 +10,6 @@ import PaginationContainer from "../components/pagination-container";
 
 
 const AccountsList = () => {
-
-    const { setMessage } = useContext(SnackBarContext)
 
     const categoryAdapter = useMemo(() => {
         return new AccountAdapter(new AccountClient());
