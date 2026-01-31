@@ -59,7 +59,6 @@ const ViewRecipe = () => {
     visible: false, 
     show_case: myParam === 'true',
     recipe_image: "",
-    description: "",
     attribution: "",
     exclusive: false
   });
@@ -71,6 +70,7 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
+      console.log("getRecipe.data =< ", getRecipe.data);
       setRecipe(getRecipe.data);
     } 
   }, [getRecipe.data])

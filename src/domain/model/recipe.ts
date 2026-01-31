@@ -6,7 +6,6 @@ export interface Recipe {
   visible: boolean; 
   show_case: boolean;
   recipe_image: string;
-  description: string;
   attribution: string;
   exclusive: boolean;
 }

@@ -38,7 +38,7 @@ export const useSaveRecipe = (
     return useMutation({
         mutationFn: async (data: SaveRecipe): Promise<void> => {
             const { id, recipe } = data;
-
+            
             if (id) {
                 await repository.updateRecipe(id, recipe);
                 await updateAssociations(id, data);

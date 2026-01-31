@@ -94,21 +94,6 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     </Box>
                 </>
             }
-            
-            <div>Description</div>
-            <textarea
-                style={{width: '100%'}}
-                rows={4}
-                placeholder="Add a Description"
-                value={recipe.description}
-                onChange={(evt) => {
-                    const currentRecipe = {...recipe};
-                    currentRecipe.description = evt.target.value;
-                    setRecipe(currentRecipe)
-                }}
-            >
-                <pre>{recipe.description}</pre>
-            </textarea>
         </>
     )
 }
