@@ -5,13 +5,7 @@ import {
     Container,
     TextField,
     Box,
-    Tabs,
-    Tab,
     Button,
-    FormControl,
-    InputLabel,
-    OutlinedInput,
-    InputAdornment
 } from '@mui/material'
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
@@ -42,15 +36,6 @@ const IngredientEdit = () => {
             
         }
     }, [ingredient.data]);
-
- 
-    // const updateNutrition = useCallback((evt: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    //     const { value, name } = evt.target;
-    //     const currentFacts = [...nutritionFacts];
-    //     const nutritionIndex = currentFacts.findIndex(data => data.name === name);
-    //     currentFacts[nutritionIndex].value = value.toString();
-    //     setNutritionFacts(currentFacts);
-    // }, [nutritionFacts, setNutritionFacts])
 
     const saveNutritionInfo = useCallback(async() => {
         if(params.id && name && affilianLink) {
