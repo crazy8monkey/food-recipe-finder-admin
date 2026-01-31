@@ -1,5 +1,5 @@
 import IngredientClient from "../../api/ingredient-client";
-import { Nutrition } from "../model/nutrition";
+import { Ingredient } from "../model/ingredient";
 import { Product } from "../model/product";
 import { IIngredientRepository } from "../repository/ingredient-repository";
 
@@ -10,19 +10,19 @@ export default class IngredientAdapter implements IIngredientRepository {
         this.api = api;
     }
     
-    async getList(): Promise<Nutrition[]> {
+    async getList(): Promise<Ingredient[]> {
         return await this.api.getList();
     }
 
-    async getItem(id: number): Promise<Nutrition> {
+    async getItem(id: number): Promise<Ingredient> {
         return await this.api.getItem(id)
     }
 
-    async creatItem(data: Nutrition): Promise<Nutrition> {
+    async creatItem(data: Ingredient): Promise<Ingredient> {
         return await this.api.createItem(data);
     }
 
-    async updateItem(id: number, data: Nutrition): Promise<Nutrition> {
+    async updateItem(id: number, data: Ingredient): Promise<Ingredient> {
         return await this.api.updateItem(id, data);
     }
     

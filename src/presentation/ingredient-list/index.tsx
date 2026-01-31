@@ -11,12 +11,12 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
-import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
-import { useRemoveNutrition } from '../../domain/use-case/use-remove-nutrition';
-import { Nutrition } from '../../domain/model/nutrition';
 import { SnackBarContext } from '../../context/snackbar';
-import { useSaveNutrition } from '../../domain/use-case/use-save-nutrition';
+import { useSaveIngredient } from '../../domain/use-case/ingredient/use-save-ingredient';
 import PaginationContainer from '../components/pagination-container';
+import { Ingredient } from '../../domain/model/ingredient';
+import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
+import { useRemoveIngredient } from '../../domain/use-case/ingredient/use-remove-ingredient';
 
 const IngredientList = () => {
 
@@ -26,22 +26,20 @@ const IngredientList = () => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const nutritionList = useGetNutritionList(ingredientAdapter);
-    const { mutateAsync: removeIngredientAsync } = useRemoveNutrition(ingredientAdapter)
-    const { mutateAsync: saveNutritionAsync} = useSaveNutrition(ingredientAdapter)
+    const nutritionList = useGetIngredients(ingredientAdapter);
+    const { mutateAsync: removeIngredientAsync } = useRemoveIngredient(ingredientAdapter)
+    const { mutateAsync: saveIngredientAsync} = useSaveIngredient(ingredientAdapter)
 
     const [newNutrition, setNewNutrition] = useState("");
    
     const saveIntrution = useCallback(async() => {
-        await saveNutritionAsync({ 
-            nutrition: {
-                name: newNutrition, 
-                nutrition: ''
-            }
+        await saveIngredientAsync({ 
+            name: newNutrition, 
+            affiliant_link: ''
         });
         setMessage("Ingredient Added");
         setNewNutrition('');
-    }, [newNutrition, saveNutritionAsync, setMessage, setNewNutrition]);
+    }, [newNutrition, saveIngredientAsync, setMessage, setNewNutrition]);
 
     const removeNutrition = useCallback(async(nutritionId: number) => {
         await removeIngredientAsync(nutritionId);
@@ -52,21 +50,17 @@ const IngredientList = () => {
         { 
             key: "name", 
             label: "Ingredient",
-            render: (row: Nutrition) => (
+            render: (row: Ingredient) => (
                 <Link to={`/ingredients/${row.id}`}>
                     {row.name}  
                 </Link>
             ),
         },
         { 
-            key: "product_count", 
-            label: "Product Count",
-        },
-        { 
             key: "remove", 
             label: "",
             align: "right" as const,
-            render: (row: Nutrition) => (
+            render: (row: Ingredient) => (
                 <IconButton color="error" onClick={() => removeNutrition(row.id as number)}>
                     <DeleteIcon />
                 </IconButton>

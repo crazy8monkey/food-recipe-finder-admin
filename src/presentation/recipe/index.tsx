@@ -1,34 +1,30 @@
-import './styles.scss'
-import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import {
-  Container,
-  Typography,
-  Box,
-  Button,
-} from '@mui/material'
+import './styles.scss'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { SnackBarContext } from '../../context/snackbar';
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
+import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
+import IngredientClient from '../../api/ingredient-client';
 import { useGetRecipe } from '../../domain/use-case/use-get-recipe';
-import RecipeIngredients from './ingredients';
-import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
-import { Ingredient, Recipe, SaveRecipe } from '../../domain/model/recipe';
-import { SnackBarContext } from '../../context/snackbar';
-import { useGetRecipeIngredients } from '../../domain/use-case/use-get-recipe-ingredients';
-import { useGetRecipeCategories } from '../../domain/use-case/use-get-recipe-categories';
+import { useGetRecipeIngredients } from '../../domain/use-case/recipe/use-get-recipe-ingredients';
+import { useGetRecipeCategories } from '../../domain/use-case/recipe/use-get-recipe-categories';
+import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
+import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
+import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
+import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
+import { Ingredient } from '../../domain/model/ingredient';
 import { Category } from '../../domain/model/category';
+import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
+import { getCategoryIds } from '../../domain/services/get-category-ids';
+import { getRecipeIds } from '../../domain/services/get-recipe-ids';
+import { Box, Button, Container, Typography } from '@mui/material';
 import RecipeDetail from './detail';
 import Categories from './categories';
 import RelatedRecipes from './related-recipes';
-import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
+import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
-import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
-import { getCategoryIds } from '../../domain/services/get-category-ids';
-import { getRecipeIds } from '../../domain/services/get-recipe-ids';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
-import { useGetNutritionList } from '../../domain/use-case/use-get-ingredients';
-import { Nutrition } from '../../domain/model/nutrition';
+
 
 const ViewRecipe = () => {
   const location = useLocation();
@@ -55,7 +51,7 @@ const ViewRecipe = () => {
   const getInstructions = useGetRecipeInstructions(recipeAdapter, params.id);
   const getRelatedRecipes = useGetRelatedRecipes(recipeAdapter, params.id);
   
-  const nutritionList = useGetNutritionList(ingredientAdapter);
+  const nutritionList = useGetIngredients(ingredientAdapter);
   
   const [recipe, setRecipe] = useState<Recipe>({
     name: "",
@@ -67,8 +63,8 @@ const ViewRecipe = () => {
     attribution: "",
     exclusive: false
   });
-  const [ingredients, setIngredients] = useState<Ingredient[]>([]);
-  const [selectableIngredients, setSelectableIngredients] = useState<Nutrition[]>([]);
+  const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
+  const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
   const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
   const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
   const [instructions, setInstructions] = useState<string[]>([])

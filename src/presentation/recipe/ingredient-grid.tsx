@@ -1,14 +1,14 @@
 import { Box, Button, Checkbox, Container, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
-import { Nutrition } from "../../domain/model/nutrition";
 import { ChangeEvent, useCallback, useMemo, useState } from "react";
 import IngredientAdapter from "../../domain/adapter/ingredient-adapter";
 import IngredientClient from "../../api/ingredient-client";
-import { useSaveNutrition } from "../../domain/use-case/use-save-nutrition";
+import { useSaveIngredient } from "../../domain/use-case/ingredient/use-save-ingredient";
 import ClearIcon from "@mui/icons-material/Clear";
+import { Ingredient } from "../../domain/model/ingredient";
 
 
 interface IngredientGridProperties {
-    items: Nutrition[];
+    items: Ingredient[];
     checkedItems: number[];
     handleToggle:(nutrition_id: number) => void;
 }
@@ -21,21 +21,19 @@ const IngredientGrid = (props: IngredientGridProperties) => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const { mutateAsync: saveNutritionAsync} = useSaveNutrition(ingredientAdapter)
+    const { mutateAsync: saveNutritionAsync} = useSaveIngredient(ingredientAdapter)
 
     
     const [filterText, setFilterText] = useState("");
 
-    const filteredItems: Nutrition[] = items.filter((item: Nutrition) =>
+    const filteredItems: Ingredient[] = items.filter((item: Ingredient) =>
         item.name.toLowerCase().includes(filterText.toLowerCase())
     );
 
     const handleAddNew = useCallback(async() => {
         await saveNutritionAsync({ 
-            nutrition: {
-                name: filterText, 
-                nutrition: ''
-            }
+            name: filterText, 
+            affiliant_link: ''
         });      
     },[filterText, saveNutritionAsync]);
 
@@ -62,7 +60,7 @@ const IngredientGrid = (props: IngredientGridProperties) => {
             <Box sx={{ height: 500, overflow: 'auto' }}>
                 {filteredItems.length > 0 ? (
                     <List dense component="div" role="list">
-                        {filteredItems.map((value: Nutrition) => {
+                        {filteredItems.map((value: Ingredient) => {
                             const labelId = `transfer-list-item-${value.id}-label`;
 
                             return (

@@ -1,15 +1,15 @@
 import React, { useCallback, ChangeEvent } from 'react';
 import './styles.scss'
-import { Ingredient } from '../../domain/model/recipe';
 import IngredientLine from './ingredient-line';
-import { Nutrition } from '../../domain/model/nutrition';
 import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
+import { RecipeIngredient } from '../../domain/model/recipe';
+import { Ingredient } from '../../domain/model/ingredient';
 
 interface RecipeIngredientsProperties {
-    ingredients: Ingredient[],
-    selectedNutritionList: Nutrition[];
-    setIngredients:(list: Ingredient[]) => void;
+    ingredients: RecipeIngredient[],
+    selectedNutritionList: Ingredient[];
+    setIngredients:(list: RecipeIngredient[]) => void;
 }
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
@@ -48,7 +48,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
         const { value, name } = evt.target;
         const currentIngredients = [...ingredients];
-        const currentIngredient: Ingredient = {...currentIngredients[index]} 
+        const currentIngredient: RecipeIngredient = {...currentIngredients[index]} 
         if(name === "notes") {
             currentIngredient.notes = value;
         }
@@ -72,7 +72,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             <Box>
                 <div className="recipeIngredientList">
                     <div style={{ width:'100%'}}>
-                        {ingredients?.map((ingredient: Ingredient, index) => (
+                        {ingredients?.map((ingredient: RecipeIngredient, index) => (
                             <div style={{ margin: '0px 0px 11px 0px' }} key={index}>
                                 <IngredientLine 
                                     ingredient={ingredient} 
@@ -88,7 +88,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                         <IngredientGrid 
                             items={selectedNutritionList}
                             handleToggle={handleToggle}
-                            checkedItems={ingredients.map((i: Ingredient) => i.ingredient_id)} 
+                            checkedItems={ingredients.map((i: RecipeIngredient) => i.ingredient_id)} 
                         />
                         </div>
                     </div>

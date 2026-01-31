@@ -11,7 +11,7 @@ export interface Recipe {
   exclusive: boolean;
 }
 
-export interface Ingredient {
+export interface RecipeIngredient {
   id?:number; 
   ingredient_id: number;
   measurement: string;
@@ -24,7 +24,7 @@ export interface SaveRecipe {
     id?:number;
     recipe: Recipe;
     categorIds: number[];
-    ingredients: Ingredient[];
+    ingredients: RecipeIngredient[];
     instructions: string[];
     relatedRecipes: number[];
 }

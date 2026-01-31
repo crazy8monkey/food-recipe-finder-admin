@@ -5,11 +5,11 @@ import {
     TextField,
   } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Ingredient } from '../../domain/model/recipe';
+import { RecipeIngredient } from '../../domain/model/recipe';
 
 interface IngredientLineProperties {
     index: number;
-    ingredient: Ingredient;
+    ingredient: RecipeIngredient;
     deleteIngredient: (id: number) => void;
     updateIngredient: (
         evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, 

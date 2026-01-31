@@ -1,8 +1,8 @@
-import { Nutrition } from "../model/nutrition";
-import { Ingredient, Recipe } from "../model/recipe";
+import { Ingredient } from "../model/ingredient";
+import { RecipeIngredient } from "../model/recipe";
 
-export const nutritionToIngredients = (nutrition: Nutrition[]): Ingredient[] => {
-    return nutrition.map((item: Nutrition) => {
+export const nutritionToIngredients = (nutrition: Ingredient[]): RecipeIngredient[] => {
+    return nutrition.map((item: Ingredient) => {
         return {
             name: item.name as string,
             ingredient_id: item.id as number,
