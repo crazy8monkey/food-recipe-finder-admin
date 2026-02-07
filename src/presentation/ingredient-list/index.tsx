@@ -55,6 +55,20 @@ const IngredientList = () => {
                     {row.name}  
                 </Link>
             ),
+            filterable: true
+        },
+         { 
+            key: "affiliant_link", 
+            label: "Affiliant Link",
+            render: (row: Ingredient) => (
+                <>
+                    {row.affiliant_link !== "" && 
+                        <Link to={row.affiliant_link} target='_blank'>
+                            View Product  
+                        </Link>
+                    }
+                </>
+            ),
         },
         { 
             key: "remove", 

@@ -70,7 +70,6 @@ const ViewRecipe = () => {
 
   useEffect(() => {
     if(getRecipe.data) {
-      console.log("getRecipe.data =< ", getRecipe.data);
       setRecipe(getRecipe.data);
     } 
   }, [getRecipe.data])
