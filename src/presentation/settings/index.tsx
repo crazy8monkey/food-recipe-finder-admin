@@ -7,7 +7,9 @@ import {
     Button,
     Box,
     Tabs,
-    Tab
+    Tab,
+    styled,
+    Typography
 } from '@mui/material'
 import RecipeRequestAdapter from '../../domain/adapter/request-adapter';
 import RecipeRequestClient from '../../api/requests-client';
@@ -19,13 +21,32 @@ import { useSaveRecipeRequest } from '../../domain/use-case/use-save-recipe-requ
 import CustomTabPanel from '../components/tab-panel';
 import AlgoliaAdapter from '../../domain/adapter/algolia-adapter';
 import AlgoliaClient from '../../api/algolia-client';
-import { useAlgoliaImportIngredints } from '../../domain/use-case/use-algolia-import-ingredient';
 import { AlgoliaResponse } from '../../domain/model/algolia';
-import { useAlgoliaImportRecipes } from '../../domain/use-case/use-algolia-import-recipes';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import { useAlgoliaImportIngredints } from '../../domain/use-case/settings/use-algolia-import-ingredient';
+import { useAlgoliaImportRecipes } from '../../domain/use-case/settings/use-algolia-import-recipes';
+import ImportAdapter from '../../domain/adapter/import-adapter';
+import ImportClient from '../../api/import-client';
+import { useImportRecipes } from '../../domain/use-case/settings/use-import-recipes';
+
+
+const VisuallyHiddenInput = styled('input')({
+  clip: 'rect(0 0 0 0)',
+  clipPath: 'inset(50%)',
+  height: 1,
+  overflow: 'hidden',
+  position: 'absolute',
+  bottom: 0,
+  left: 0,
+  whiteSpace: 'nowrap',
+  width: 1,
+});
 
 const Settings = () => {
 
     const [tabIndex, setTabIndex] = useState(0);
+    const [file, setFile] = React.useState<File | null>(null);
+
 
     const handleTabChange = (event: unknown, newValue: number) => {
         setTabIndex(newValue);
@@ -39,12 +60,17 @@ const Settings = () => {
         return new RecipeRequestAdapter(new RecipeRequestClient());
     }, [])
 
+    const importAdapter = useMemo(() => {
+        return new ImportAdapter(new ImportClient());
+    }, [])
+
     const { setMessage } = useContext(SnackBarContext);
     const recipeRequestsList = useGetRequests(recipeRequestAdapter);
     const { mutateAsync: removeRecipeRequestAsync } = useRemoveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: importIngredientsAsync } = useAlgoliaImportIngredints(algoliaAdapter);
     const { mutateAsync: importRecipesAsync } = useAlgoliaImportRecipes(algoliaAdapter);
+    const { mutateAsync: importRecipeFile } = useImportRecipes(importAdapter);
 
     
 
@@ -68,12 +94,22 @@ const Settings = () => {
         setMessage(ingredienUploadResult.message);
     }, [importRecipesAsync, setMessage]);
 
+
+    const handleFileChange = useCallback(async(event: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFile = event.target.files?.[0]; // Access only the first file
+        if (selectedFile) {
+            setFile(selectedFile);
+            await importRecipeFile(selectedFile);
+        }
+    }, [importRecipeFile, setFile]);
+
     return (
         <Container>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
                     <Tab label="Removal Requests"/>
                     <Tab label="Algolia"/>
+                    <Tab label="Import"/>
                 </Tabs>
             </Box>
             <CustomTabPanel value={tabIndex} index={0}>
@@ -99,6 +135,28 @@ const Settings = () => {
             <CustomTabPanel value={tabIndex} index={1}>
                 <Button onClick={importAlgoliaIngredients}>IMPORT INGREDIENTS</Button>
                 <Button onClick={importAlgoliaRecipes}>IMPORT RECIPES</Button>
+            </CustomTabPanel>
+            <CustomTabPanel value={tabIndex} index={2}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
+                    <Button
+                        component="label"
+                        variant="contained"
+                        startIcon={<CloudUploadIcon />}
+                    >
+                        Select File
+                        <VisuallyHiddenInput 
+                            type="file" 
+                            onChange={handleFileChange}
+                            accept="application/json,.json"
+                        />
+                    </Button>
+                    
+                    {file && (
+                        <Typography variant="body2" color="textSecondary">
+                            Selected: {file.name} ({(file.size / 1024).toFixed(1)} KB)
+                        </Typography>
+                    )}
+                    </Box>
             </CustomTabPanel>
 
         </Container>    

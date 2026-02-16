@@ -15,7 +15,7 @@ import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingr
 import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { Category } from '../../domain/model/category';
-import { useSaveRecipe } from '../../domain/use-case/use-save-recipe';
+import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
 import { getCategoryIds } from '../../domain/services/get-category-ids';
 import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 import { Box, Button, Container, Typography } from '@mui/material';

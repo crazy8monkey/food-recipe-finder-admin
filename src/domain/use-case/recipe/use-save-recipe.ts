@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
-import { SaveRecipe } from '../model/recipe';
-import { IRecipeRepository } from '../repository/recipe-repository';
+import { SaveRecipe } from '../../model/recipe';
+import { IRecipeRepository } from '../../repository/recipe-repository';
 import { useNavigate } from 'react-router-dom';
 
 export const useSaveRecipe = (

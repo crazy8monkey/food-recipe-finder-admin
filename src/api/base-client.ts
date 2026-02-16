@@ -3,11 +3,11 @@ import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 export default class BaseAPIClient<U> {
     private client: AxiosInstance;
 
-    constructor(url: string) {
+    constructor(url: string, headerType?: string) {
         this.client = axios.create({
             baseURL: `${process.env.REACT_APP_API_URL}${url}`,
             headers: {
-                "Content-Type": "application/json",
+                "Content-Type": headerType ?? "application/json",
                 'Access-Control-Allow-Origin':'*',
                 "Authorization": `Bearer ${localStorage.getItem("admin_token")}`
             }

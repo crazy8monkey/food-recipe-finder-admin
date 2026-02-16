@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
-import { IAlgoliaRepository } from '../repository/algolia-repository';
-import { AlgoliaResponse } from '../model/algolia';
+import { IAlgoliaRepository } from '../../repository/algolia-repository';
+import { AlgoliaResponse } from '../../model/algolia';
 
 export const useAlgoliaImportIngredints = (
     repository: IAlgoliaRepository
