@@ -10,12 +10,12 @@ import {
 } from '@mui/material'
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
-import { useRemoveRecipe } from '../../domain/use-case/use-remove-recipe';
 import { useGetRecipeList } from '../../domain/use-case/use-get-recipe-list';
 import { SnackBarContext } from '../../context/snackbar';
 import CustomTabPanel from '../components/tab-panel';
 import { getRecipes } from '../../domain/services/get-recipes';
 import RecipeListContainer from './recipe-list-container';
+import { useRemoveRecipe } from '../../domain/use-case/recipe/use-remove-recipe';
 
 
 const RecipesList = () => {
