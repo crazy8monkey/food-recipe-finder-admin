@@ -5,8 +5,10 @@ import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
 import { RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
+import { IngredientInput } from './ingredient-input';
 
 interface RecipeIngredientsProperties {
+    recipeId?: string;
     ingredients: RecipeIngredient[],
     selectedNutritionList: Ingredient[];
     setIngredients:(list: RecipeIngredient[]) => void;
@@ -14,7 +16,7 @@ interface RecipeIngredientsProperties {
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
-    const { ingredients, selectedNutritionList, setIngredients } = props;
+    const { recipeId, ingredients, selectedNutritionList, setIngredients } = props;
     
     const handleToggle = useCallback((nutrition_id: number) => {
         const selectedNutrition = selectedNutritionList.find(
@@ -70,7 +72,9 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         <div className="ingredientListWrapper">
             <h3 style={{ marginTop:'30px' }}>Ingredients</h3>
             <Box>
+                <IngredientInput recipeId={recipeId} />
                 <div className="recipeIngredientList">
+                    
                     <div style={{ width:'100%'}}>
                         {ingredients?.map((ingredient: RecipeIngredient, index) => (
                             <div style={{ margin: '0px 0px 11px 0px' }} key={index}>
@@ -84,12 +88,12 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                         ))}
                     </div>
                     <div className="selectIngredientList">
-                        <div style={{ position: 'absolute', top: '0px', bottom: '0px', width: '100%'}}>
-                        <IngredientGrid 
-                            items={selectedNutritionList}
-                            handleToggle={handleToggle}
-                            checkedItems={ingredients.map((i: RecipeIngredient) => i.ingredient_id)} 
-                        />
+                        <div style={{ position: 'absolute', top: '50px', bottom: '0px', width: '100%'}}>
+                            <IngredientGrid 
+                                items={selectedNutritionList}
+                                handleToggle={handleToggle}
+                                checkedItems={ingredients.map((i: RecipeIngredient) => i.ingredient_id)} 
+                            />
                         </div>
                     </div>
                 </div>

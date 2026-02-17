@@ -13,5 +13,6 @@ export interface IRecipeRepository {
     getRelatedRecipes(id: number): Promise<Recipe[]>;
     updatedRelatedRecipes(id: number, data: number[]): Promise<void>;
     getCategories(id: number): Promise<Recipe[]>;
-    updateCategories(id: number, data: number[]): Promise<void>
+    updateCategories(id: number, data: number[]): Promise<void>;
+    importIngredients(id: number, data: string): Promise<any>;
 }
