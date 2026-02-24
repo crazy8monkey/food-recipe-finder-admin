@@ -31,3 +31,7 @@ export interface SaveRecipe {
 export interface NewRecipe {
   id: number;
 }
+
+export interface ImportRecipeResonse {
+    unmatched_items: string[]
+}

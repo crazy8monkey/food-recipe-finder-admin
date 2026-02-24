@@ -1,5 +1,5 @@
 import RecipeClient from "../../api/recipe-client";
-import { NewRecipe, Recipe, RecipeIngredient } from "../model/recipe";
+import { ImportRecipeResonse, NewRecipe, Recipe, RecipeIngredient } from "../model/recipe";
 import { IRecipeRepository } from "../repository/recipe-repository";
 
 export default class RecipeAdapter implements IRecipeRepository {
@@ -61,7 +61,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.updateCategories(id, data);
     }
 
-    async importIngredients(id: number, data: string): Promise<any> {
+    async importIngredients(id: number, data: string): Promise<ImportRecipeResonse> {
         return await this.api.importIngredients(id, data);
     }
 }

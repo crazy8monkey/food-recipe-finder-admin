@@ -1,4 +1,4 @@
-import { NewRecipe, Recipe, RecipeIngredient } from "../model/recipe"
+import { ImportRecipeResonse, NewRecipe, Recipe, RecipeIngredient } from "../model/recipe"
 
 export interface IRecipeRepository {
     getRecipes(): Promise<Recipe[]>;
@@ -14,5 +14,5 @@ export interface IRecipeRepository {
     updatedRelatedRecipes(id: number, data: number[]): Promise<void>;
     getCategories(id: number): Promise<Recipe[]>;
     updateCategories(id: number, data: number[]): Promise<void>;
-    importIngredients(id: number, data: string): Promise<any>;
+    importIngredients(id: number, data: string): Promise<ImportRecipeResonse>;
 }

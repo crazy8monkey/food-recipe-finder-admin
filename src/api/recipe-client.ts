@@ -1,5 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { NewRecipe, Recipe, RecipeIngredient } from "../domain/model/recipe";
+import { ImportRecipeResonse, NewRecipe, Recipe, RecipeIngredient } from "../domain/model/recipe";
 
 export default class RecipeClient extends BaseAPIClient<any> {
     constructor() {
@@ -58,7 +58,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.post<void>(`/${id}/categories`, data).then((response) => response.data);
     }
 
-    async importIngredients(id: number, data: string): Promise<any> {
-        return await this.post<any>(`/${id}/import-ingredients`, { ingredients: data }).then((response) => response.data);
+    async importIngredients(id: number, data: string): Promise<ImportRecipeResonse> {
+        return await this.post<ImportRecipeResonse>(`/${id}/import-ingredients`, { ingredients: data }).then((response) => response.data);
     }
 }

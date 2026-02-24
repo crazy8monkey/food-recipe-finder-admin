@@ -72,7 +72,10 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         <div className="ingredientListWrapper">
             <h3 style={{ marginTop:'30px' }}>Ingredients</h3>
             <Box>
-                <IngredientInput recipeId={recipeId} />
+                <IngredientInput 
+                    recipeId={recipeId} 
+                    setIngredients={setIngredients} 
+                />
                 <div className="recipeIngredientList">
                     
                     <div style={{ width:'100%'}}>
