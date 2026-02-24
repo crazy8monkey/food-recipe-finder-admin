@@ -6,17 +6,19 @@ import IngredientGrid from './ingredient-grid';
 import { RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { IngredientInput } from './ingredient-input';
+import { UseQueryResult } from '@tanstack/react-query';
 
 interface RecipeIngredientsProperties {
     recipeId?: string;
     ingredients: RecipeIngredient[],
     selectedNutritionList: Ingredient[];
     setIngredients:(list: RecipeIngredient[]) => void;
+    ingredientsUseQuery:UseQueryResult<RecipeIngredient[]>;
 }
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
-    const { recipeId, ingredients, selectedNutritionList, setIngredients } = props;
+    const { recipeId, ingredients, selectedNutritionList, setIngredients, ingredientsUseQuery } = props;
     
     const handleToggle = useCallback((nutrition_id: number) => {
         const selectedNutrition = selectedNutritionList.find(
@@ -73,8 +75,9 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             <h3 style={{ marginTop:'30px' }}>Ingredients</h3>
             <Box>
                 <IngredientInput 
-                    recipeId={recipeId} 
+                    recipeId={recipeId}
                     setIngredients={setIngredients} 
+                    ingredientsUseQuery={ingredientsUseQuery}
                 />
                 <div className="recipeIngredientList">
                     

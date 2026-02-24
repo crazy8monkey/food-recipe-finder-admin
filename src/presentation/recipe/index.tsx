@@ -158,8 +158,8 @@ const ViewRecipe = () => {
         <RecipeIngredients 
           ingredients={ingredients}
           setIngredients={setIngredients}
-          selectedNutritionList={selectableIngredients} 
-          recipeId={params.id}        
+          selectedNutritionList={selectableIngredients}
+          recipeId={params.id} ingredientsUseQuery={getIngredients}
         />
 
         {!recipe.show_case && 
