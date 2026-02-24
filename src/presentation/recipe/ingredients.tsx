@@ -76,7 +76,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             <Box>
                 <IngredientInput 
                     recipeId={recipeId}
-                    setIngredients={setIngredients} 
                     ingredientsUseQuery={ingredientsUseQuery}
                 />
                 <div className="recipeIngredientList">

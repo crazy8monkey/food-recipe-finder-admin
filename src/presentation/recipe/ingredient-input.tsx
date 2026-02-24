@@ -8,12 +8,11 @@ import { UseQueryResult } from "@tanstack/react-query";
 
 interface IngredientProps {
     recipeId?: string;
-    setIngredients:(list: RecipeIngredient[]) => void;
     ingredientsUseQuery:UseQueryResult<RecipeIngredient[]>
 }
 
 export const IngredientInput = (props: IngredientProps) => {
-    const { recipeId, setIngredients, ingredientsUseQuery } = props;
+    const { recipeId, ingredientsUseQuery } = props;
 
     const [ingredientString, setIngredientString] = useState<string>('');
     const [unmatchedIngredients, setUnmatchedIngredients] = useState<string[]>([]);
@@ -30,7 +29,7 @@ export const IngredientInput = (props: IngredientProps) => {
             setUnmatchedIngredients(response.unmatched_items);
             ingredientsUseQuery.refetch()
         }
-    }, [recipeId, ingredientString, importIngredientsAsync])
+    }, [recipeId, ingredientsUseQuery, ingredientString, importIngredientsAsync])
 
     return (
         <>
