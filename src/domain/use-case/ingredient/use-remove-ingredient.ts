@@ -4,13 +4,13 @@ import { Ingredient } from '../../model/ingredient';
 
 export const useRemoveIngredient = (
     repository: IIngredientRepository
-): UseMutationResult<void, Error, number, unknown> => {
+): UseMutationResult<void, Error, string, unknown> => {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(id:number): Promise<void> => repository.remove(id),
+        mutationFn:(id:string): Promise<void> => repository.remove(id),
         onSuccess: (data, id) => {
             queryClient.setQueryData(['ingredient-list'], (oldData: Ingredient[]) => {
-                return oldData.filter(item => item.id !== id);
+                return oldData.filter(item => item.ingredient_id !== id);
             });
         },
     });

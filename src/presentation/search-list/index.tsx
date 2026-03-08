@@ -78,7 +78,7 @@ const SearchList = () => {
                 </Box>
             </Container>
             <CustomTabPanel value={tabIndex} index={0}>
-                <PaginationContainer queryResult={searchResultList} columns={columns} />
+                {/* <PaginationContainer queryResult={searchResultList} columns={columns} /> */}
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={1}>
                 <Container>

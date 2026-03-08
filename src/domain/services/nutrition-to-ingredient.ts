@@ -5,7 +5,7 @@ export const nutritionToIngredients = (nutrition: Ingredient[]): RecipeIngredien
     return nutrition.map((item: Ingredient) => {
         return {
             name: item.name as string,
-            ingredient_id: item.id as number,
+            ingredient_id: item.ingredient_id as string,
             measurement: '',
             notes: '',
             recipe_id: 0

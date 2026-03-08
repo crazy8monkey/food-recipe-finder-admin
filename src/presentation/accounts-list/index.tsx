@@ -47,7 +47,8 @@ const AccountsList = () => {
     ];
     
     return (
-        <PaginationContainer queryResult={accountList} columns={columns} />
+        <div>fdsfas</div>
+        // <PaginationContainer queryResult={accountList} columns={columns} />
     )
 }
 

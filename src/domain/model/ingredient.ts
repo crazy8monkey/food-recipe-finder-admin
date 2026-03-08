@@ -1,5 +1,5 @@
 export interface Ingredient {
-    id?: number;
+    ingredient_id?: string;
     name: string;
     affiliant_link: string;
 }

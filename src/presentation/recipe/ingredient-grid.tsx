@@ -9,8 +9,8 @@ import { Ingredient } from "../../domain/model/ingredient";
 
 interface IngredientGridProperties {
     items: Ingredient[];
-    checkedItems: number[];
-    handleToggle:(nutrition_id: number) => void;
+    checkedItems: string[];
+    handleToggle:(nutrition_id: string) => void;
 }
 
 const IngredientGrid = (props: IngredientGridProperties) => {
@@ -61,17 +61,17 @@ const IngredientGrid = (props: IngredientGridProperties) => {
                 {filteredItems.length > 0 ? (
                     <List dense component="div" role="list">
                         {filteredItems.map((value: Ingredient) => {
-                            const labelId = `transfer-list-item-${value.id}-label`;
+                            const labelId = `transfer-list-item-${value.ingredient_id}-label`;
 
                             return (
                                 <ListItemButton
-                                    key={value.id as number}
+                                    key={value.ingredient_id}
                                     role="listitem"
-                                    onClick={() => handleToggle(value.id as number)}
+                                    onClick={() => handleToggle(value.ingredient_id as string)}
                                 >
                                     <ListItemIcon>
                                         <Checkbox
-                                            checked={checkedItems.includes(value.id as number)}
+                                            checked={checkedItems.includes(value.ingredient_id as string)}
                                             tabIndex={-1}
                                             disableRipple
                                             inputProps={{

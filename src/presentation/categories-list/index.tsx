@@ -86,7 +86,7 @@ const CategoriesList = () => {
                     <Button variant="text" onClick={() => saveCategory()}>Save</Button>
                 </Box>
             </Container>
-            <PaginationContainer queryResult={categoryList} columns={columns} />
+            {/* <PaginationContainer queryResult={categoryList} columns={columns} /> */}
         </>   
     )
 }

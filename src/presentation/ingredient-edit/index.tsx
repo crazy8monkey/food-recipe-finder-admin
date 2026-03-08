@@ -38,12 +38,15 @@ const IngredientEdit = () => {
     }, [ingredient.data]);
 
     const saveNutritionInfo = useCallback(async() => {
-        if(params.id && name && affilianLink) {
+        if (!params.id) return;
+
+        if (name || affilianLink !== "") {
             await updateIngredientInfo({
-                id: Number(params.id),
+                ingredient_id: params.id,
                 name,
                 affiliant_link: affilianLink
-            })
+            });
+
             setMessage("Ingredient Info Updated");
         }
     }, [params.id, name, affilianLink, updateIngredientInfo, setMessage]);

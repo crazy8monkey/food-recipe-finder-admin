@@ -20,19 +20,19 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
     const { recipeId, ingredients, selectedNutritionList, setIngredients, ingredientsUseQuery } = props;
     
-    const handleToggle = useCallback((nutrition_id: number) => {
+    const handleToggle = useCallback((ingredient_id: string) => {
         const selectedNutrition = selectedNutritionList.find(
-            item => item.id === nutrition_id
+            item => item.ingredient_id === ingredient_id
         );
 
         if (!selectedNutrition) {
-            console.warn(`Nutrition with id ${nutrition_id} not found.`);
+            console.warn(`Nutrition with id ${ingredient_id} not found.`);
             return;
         }
 
         const newIngredients = [...ingredients];
         const existingIndex = newIngredients.findIndex(
-            ing => ing.ingredient_id === nutrition_id
+            ing => ing.ingredient_id === ingredient_id
         );
 
         if (existingIndex !== -1) {
@@ -42,7 +42,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                 measurement: "",
                 name: selectedNutrition.name,
                 notes: "",
-                ingredient_id: nutrition_id
+                ingredient_id
             });
         }
 

@@ -50,7 +50,8 @@ const ContactList = () => {
     ];
 
     return (
-        <PaginationContainer queryResult={contactList} columns={columns} />
+        <div>fdafdas</div>
+        // <PaginationContainer queryResult={contactList} columns={columns} />
     )
 }
 

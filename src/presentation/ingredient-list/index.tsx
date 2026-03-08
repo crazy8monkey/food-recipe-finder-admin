@@ -41,7 +41,7 @@ const IngredientList = () => {
         setNewNutrition('');
     }, [newNutrition, saveIngredientAsync, setMessage, setNewNutrition]);
 
-    const removeNutrition = useCallback(async(nutritionId: number) => {
+    const removeNutrition = useCallback(async(nutritionId: string) => {
         await removeIngredientAsync(nutritionId);
         setMessage("Ingredient Removed");
     }, [setMessage, removeIngredientAsync])
@@ -51,7 +51,7 @@ const IngredientList = () => {
             key: "name", 
             label: "Ingredient",
             render: (row: Ingredient) => (
-                <Link to={`/ingredients/${row.id}`}>
+                <Link to={`/ingredients/${row.ingredient_id}`}>
                     {row.name}  
                 </Link>
             ),
@@ -75,7 +75,7 @@ const IngredientList = () => {
             label: "",
             align: "right" as const,
             render: (row: Ingredient) => (
-                <IconButton color="error" onClick={() => removeNutrition(row.id as number)}>
+                <IconButton color="error" onClick={() => removeNutrition(row.ingredient_id as string)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -100,7 +100,11 @@ const IngredientList = () => {
                     <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
                 </Box>
             </Container>
-            <PaginationContainer queryResult={nutritionList} columns={columns} />
+            <PaginationContainer 
+                rowKey="ingredient_id" 
+                queryResult={nutritionList} 
+                columns={columns} 
+            />
         </>
     )
 }

@@ -4,14 +4,14 @@ import { Ingredient } from "../domain/model/ingredient";
 
 export default class IngredientClient extends BaseAPIClient<any> {
     constructor() {
-        super('/nutrition')
+        super('/ingredient')
     }
     
     async getList(): Promise<Ingredient[]> {
         return await this.get<Ingredient[]>('').then((response) => response.data);
     }
 
-    async getItem(id: number): Promise<Ingredient> {
+    async getItem(id: string): Promise<Ingredient> {
         return await this.get<Ingredient>(`/${id}`).then((response) => response.data);
     }
 
@@ -19,11 +19,11 @@ export default class IngredientClient extends BaseAPIClient<any> {
         return await this.post<Ingredient>(``, data).then((response) => response.data);
     }
 
-    async updateItem(id: number, data: Ingredient): Promise<Ingredient> {
+    async updateItem(id: string, data: Ingredient): Promise<Ingredient> {
         return await this.put<Ingredient>(`/${id}`, data).then((response) => response.data);
     }
 
-    async remove(id: number): Promise<void> {
+    async remove(id: string): Promise<void> {
         return await this.delete(`/${id}`)
     }
 

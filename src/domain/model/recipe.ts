@@ -11,8 +11,8 @@ export interface Recipe {
 }
 
 export interface RecipeIngredient {
-  id?:number; 
-  ingredient_id: number;
+  id?:string; 
+  ingredient_id: string;
   measurement: string;
   notes: string;
   recipe_id?: number;

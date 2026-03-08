@@ -14,15 +14,17 @@ interface Column<TData> {
     filterable?: boolean;
 }
 
-interface PaginationContainerProps<TData extends { id?: string | number }> {
+interface PaginationContainerProps<TData> {
     queryResult: UseQueryResult<TData[], unknown>;
     columns: Column<TData>[];
+    rowKey: keyof TData;
 }
 
 
-export function PaginationContainer<TData extends { id?: string | number }>({
+export function PaginationContainer<TData>({
     queryResult,
     columns,
+    rowKey
 }: PaginationContainerProps<TData>) {
 
     const { data, isLoading, isError } = queryResult;
@@ -138,7 +140,7 @@ export function PaginationContainer<TData extends { id?: string | number }>({
 
                         <TableBody>
                             {paginatedRows.map((row) => (
-                                <TableRow key={row.id}>
+                                <TableRow key={String(row[rowKey])}>
                                     {columns.map((col) => (
                                         <TableCell
                                             key={String(col.key)}
