@@ -11,12 +11,12 @@ import {
 import DeleteIcon from '@mui/icons-material/Delete';
 import CategoryClient from '../../api/category-client';
 import CategoryAdapter from '../../domain/adapter/category-adapter';
-import { useGetCategories } from '../../domain/use-case/use-get-categories';
 import { Category } from '../../domain/model/category';
-import { useRemoveCategory } from '../../domain/use-case/use-remove-category';
+import { useRemoveCategory } from '../../domain/use-case/category/use-remove-category';
 import { SnackBarContext } from '../../context/snackbar';
-import { useSaveCategory } from '../../domain/use-case/use-save-category';
 import PaginationContainer from '../components/pagination-container';
+import { useGetCategories } from '../../domain/use-case/category/use-get-categories';
+import { useSaveCategory } from '../../domain/use-case/category/use-save-category';
 
 
 const CategoriesList = () => {
@@ -40,7 +40,7 @@ const CategoriesList = () => {
         setNewCategory('');
     }, [newCategory, setMessage, saveNewCategory])
 
-    const removeCategory = useCallback(async(categoryId: number) => {
+    const removeCategory = useCallback(async(categoryId: string) => {
         await removeCategoryAsync(categoryId);
         setNewCategory('');
         setMessage("Category Removed");
@@ -51,7 +51,7 @@ const CategoriesList = () => {
             key: "category_name", 
             label: "Category",
             render: (row: Category) => (
-                <Link to={`/categories/${row.id}`}>
+                <Link to={`/categories/${row.category_id}`}>
                     {row.name}  
                 </Link>
             ),
@@ -61,7 +61,7 @@ const CategoriesList = () => {
             label: "",
             align: "right" as const,
             render: (row: Category) => (
-                <IconButton color="error" onClick={() => removeCategory(row.id as number)}>
+                <IconButton color="error" onClick={() => removeCategory(row.category_id as string)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -86,7 +86,11 @@ const CategoriesList = () => {
                     <Button variant="text" onClick={() => saveCategory()}>Save</Button>
                 </Box>
             </Container>
-            {/* <PaginationContainer queryResult={categoryList} columns={columns} /> */}
+            <PaginationContainer 
+                queryResult={categoryList} 
+                columns={columns} 
+                rowKey="category_id" 
+            />
         </>   
     )
 }

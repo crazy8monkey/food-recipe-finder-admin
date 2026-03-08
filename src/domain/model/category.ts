@@ -1,11 +1,11 @@
 export interface Category {
-    id?: number;
+    category_id?: string;
     name: string;
     analyze_category: boolean;
 }
 
 export interface SaveCategory {
-    id?:number;
+    id?:string;
     category: Category
 }
 

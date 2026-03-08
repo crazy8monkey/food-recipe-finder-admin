@@ -14,15 +14,15 @@ export default class CategoryClient extends BaseAPIClient<any> {
         return await this.post<Category>(``, data).then((response) => response.data);
     }
 
-    async getCategory(id: number): Promise<Category> {
+    async getCategory(id: string): Promise<Category> {
         return await this.get<Category>(`/${id}`).then((response) => response.data);
     }
 
-    async updateCategory(id:number, data: Category): Promise<Category> {
+    async updateCategory(id:string, data: Category): Promise<Category> {
         return await this.put<Category>(`/${id}`, data).then((response) => response.data);
     }
 
-    async removeCategory(id: number): Promise<void> {
+    async removeCategory(id: string): Promise<void> {
         return await this.delete(`/${id}`);
     }   
 }
