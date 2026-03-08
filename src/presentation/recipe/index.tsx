@@ -6,10 +6,9 @@ import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
-import { useGetRecipe } from '../../domain/use-case/use-get-recipe';
+import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetRecipeIngredients } from '../../domain/use-case/recipe/use-get-recipe-ingredients';
 import { useGetRecipeCategories } from '../../domain/use-case/recipe/use-get-recipe-categories';
-import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
 import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
 import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
@@ -24,6 +23,7 @@ import Categories from './categories';
 import RelatedRecipes from './related-recipes';
 import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
+import { useGetRecipeInstructions } from '../../domain/use-case/recipe/use-get-recipe-instructions';
 
 
 const ViewRecipe = () => {
@@ -56,11 +56,11 @@ const ViewRecipe = () => {
   const [recipe, setRecipe] = useState<Recipe>({
     name: "",
     url: "",
-    visible: false, 
-    show_case: myParam === 'true',
+    visible: "0", 
+    show_case: myParam === 'true' ? "1" : "0",
     recipe_image: "",
     attribution: "",
-    exclusive: false
+    exclusive: "0"
   });
   const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
   const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
@@ -147,7 +147,7 @@ const ViewRecipe = () => {
           setRecipeCategories={setRecipeCategories} 
         />
 
-        {!recipe.show_case && 
+        {recipe.show_case === "0" && 
           <RelatedRecipes 
             recipeAdapter={recipeAdapter} 
             associatedRecipes={associatedRecipes} 
@@ -162,7 +162,7 @@ const ViewRecipe = () => {
           recipeId={params.id} ingredientsUseQuery={getIngredients}
         />
 
-        {!recipe.show_case && 
+        {recipe.show_case === "0" && 
           <RecipeInstructions 
             instructions={instructions} 
             setInstructions={setInstructions}

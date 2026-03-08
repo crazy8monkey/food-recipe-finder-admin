@@ -8,7 +8,7 @@ export const useGetRecipeIngredients = (
 ): UseQueryResult<RecipeIngredient[]> => {
     return useQuery({
         queryKey:['recipe-ingredients', id],
-        queryFn:() => repository.getIngredientsList(Number(id)),
+        queryFn:() => repository.getIngredientsList(id as string),
         enabled: !!id
     })
 }

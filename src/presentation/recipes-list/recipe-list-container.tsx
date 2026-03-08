@@ -7,7 +7,7 @@ import PaginationActions from "../components/pagination-container/actions";
 
 interface MainRecipesProps {
     currentRecipes: Recipe[],
-    removeRecipe: (recipe_id: number) => void;
+    removeRecipe: (recipe_id: string) => void;
 }
 
 const RecipeListContainer = (props: MainRecipesProps) => {
@@ -45,9 +45,9 @@ const RecipeListContainer = (props: MainRecipesProps) => {
                         ? recipes?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                         : recipes
                     ).map((recipe: Recipe) =>  
-                        <TableRow key={recipe.id}>
+                        <TableRow key={recipe.recipe_id}>
                             <TableCell align="left">
-                                <Link to={`/recipes/edit/${recipe.id}`}>
+                                <Link to={`/recipes/edit/${recipe.recipe_id}`}>
                                     {recipe.name}  
                                 </Link>                          
                             </TableCell>
@@ -61,14 +61,14 @@ const RecipeListContainer = (props: MainRecipesProps) => {
                                 }
                             </TableCell>
                             <TableCell align="left">
-                                {recipe.visible ? (
+                                {recipe.visible === "1" ? (
                                     <Checkbox disabled checked />
                                 ) : (
                                     <Checkbox disabled />
                                 )}
                             </TableCell>
                             <TableCell align="right">
-                                <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.id as number)}>
+                                <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(recipe.recipe_id as string)}>
                                 <DeleteIcon />
                             </IconButton>
                         </TableCell>

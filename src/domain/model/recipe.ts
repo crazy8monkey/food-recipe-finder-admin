@@ -1,13 +1,13 @@
 export interface Recipe {
-  id?: number;
+  recipe_id?: string;
   name: string; 
   categories?:string[]
   url: string; 
-  visible: boolean; 
-  show_case: boolean;
+  visible: string; 
+  show_case: string;
   recipe_image: string;
   attribution: string;
-  exclusive: boolean;
+  exclusive: string;
 }
 
 export interface RecipeIngredient {
@@ -25,7 +25,7 @@ export interface SaveRecipe {
     categorIds: number[];
     ingredients: RecipeIngredient[];
     instructions: string[];
-    relatedRecipes: number[];
+    relatedRecipes: string[];
 }
 
 export interface NewRecipe {

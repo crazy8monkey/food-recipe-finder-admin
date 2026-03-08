@@ -10,7 +10,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<Recipe[]>(``).then((response) => response.data);
     }
     
-    async getRecipe(id: number): Promise<Recipe> {
+    async getRecipe(id: string): Promise<Recipe> {
         return await this.get<Recipe>(`/${id}`).then((response) => response.data);
     }
 
@@ -22,11 +22,11 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.put<Recipe>(`/${id}`, data).then((response) => response.data)
       }
     
-    async remove(id: number): Promise<void> {
+    async remove(id: string): Promise<void> {
         return await this.delete(`/${id}`);
     }
 
-    async getIngredientsList(id: number): Promise<RecipeIngredient[]> {
+    async getIngredientsList(id: string): Promise<RecipeIngredient[]> {
         return await this.get<RecipeIngredient[]>(`/${id}/ingredients`).then((response) => response.data);
     }
 
@@ -34,7 +34,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.post<any>(`/${id}/ingredients`, data).then((response) => response.data);
     }
 
-    async getInstructions(id: number): Promise<string[]> {
+    async getInstructions(id: string): Promise<string[]> {
         return await this.get<string[]>(`/${id}/instructions`).then((response) => response.data);
     }
 
@@ -46,11 +46,11 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<Recipe[]>(`/${id}/associated`).then((response) => response.data);
     }
 
-    async updatedRelatedRecipes(id: number, data: number[]): Promise<void> {
+    async updatedRelatedRecipes(id: number, data: string[]): Promise<void> {
         return await this.post<void>(`/${id}/associated`, data).then((response) => response.data);
     }
 
-    async getCategories(id: number): Promise<Recipe[]> {
+    async getCategories(id: string): Promise<Recipe[]> {
         return await this.get<Recipe[]>(`/${id}/categories`).then((response) => response.data);
     }
 

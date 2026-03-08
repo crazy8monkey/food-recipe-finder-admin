@@ -13,20 +13,20 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
         <>
             <Box style={{margin: '15px 0px'}}>
                 <Checkbox
-                    checked={recipe.visible}
+                    checked={recipe.visible === "1"}
                     onChange={(evt) => {
                         const currentRecipe = {...recipe}
-                        currentRecipe.visible = evt.target.checked ? true : false
+                        currentRecipe.visible = evt.target.checked ? "1" : "0"
                         setRecipe(currentRecipe);
                     }}
                 /> Visible
-                {!recipe.show_case && 
+                {recipe.show_case === "0" && 
                     <>
                         <Checkbox
-                            checked={recipe.exclusive}
+                            checked={recipe.exclusive === "1"}
                             onChange={(evt) => {
                                 const currentRecipe = {...recipe}
-                                currentRecipe.exclusive = evt.target.checked ? true : false;
+                                currentRecipe.exclusive = evt.target.checked ? "1" : "0";
                                 setRecipe(currentRecipe);
                             }}
                         /> Exclusive
@@ -62,7 +62,7 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     variant='outlined' 
                 />
             </Box>
-            {recipe.show_case && 
+            {recipe.show_case === "1" && 
                 <>
                     <Box style={{margin: '15px 0px'}}>
                         <TextField 

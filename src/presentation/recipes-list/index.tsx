@@ -31,7 +31,7 @@ const RecipesList = () => {
   const recipeList = useGetRecipeList(recipeAdapter);
   const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter);
   
-  const removeRecipe = useCallback(async(id: number) => {
+  const removeRecipe = useCallback(async(id: string) => {
     await removeRecipeAsync(id);     
     setMessage("Recipe Removed");
   }, [removeRecipeAsync, setMessage])
@@ -43,14 +43,14 @@ const RecipesList = () => {
 
   const mainRecipes = useMemo(() => {
     if (recipeList.data) {
-      return getRecipes(recipeList.data, false);
+      return getRecipes(recipeList.data, "0");
     }
     return [];
   }, [recipeList.data]);
 
   const showCaseRecipes = useMemo(() => {
     if (recipeList.data) {
-      return getRecipes(recipeList.data, true);
+      return getRecipes(recipeList.data, "1");
     }
     return [];
   }, [recipeList.data]);
