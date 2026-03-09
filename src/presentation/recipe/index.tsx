@@ -9,7 +9,7 @@ import IngredientClient from '../../api/ingredient-client';
 import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetRecipeIngredients } from '../../domain/use-case/recipe/use-get-recipe-ingredients';
 import { useGetRecipeCategories } from '../../domain/use-case/recipe/use-get-recipe-categories';
-import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
+import { useGetRelatedRecipes } from '../../domain/use-case/recipe/use-get-related-recipes';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
 import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';

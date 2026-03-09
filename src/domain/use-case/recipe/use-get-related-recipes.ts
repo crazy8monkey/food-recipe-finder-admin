@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from "@tanstack/react-query"
-import { IRecipeRepository } from "../repository/recipe-repository"
-import { Recipe } from "../model/recipe"
+import { IRecipeRepository } from "../../repository/recipe-repository"
+import { Recipe } from "../../model/recipe"
 
 export const useGetRelatedRecipes = (
     repository: IRecipeRepository,
@@ -8,7 +8,7 @@ export const useGetRelatedRecipes = (
 ): UseQueryResult<Recipe[]> => {
     return useQuery({
         queryKey:['related-recipes', id],
-        queryFn:() => repository.getRelatedRecipes(Number(id)),
+        queryFn:() => repository.getRelatedRecipes(id as string),
         enabled: !!id
     })
 }
