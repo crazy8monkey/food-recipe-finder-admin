@@ -1,7 +1,13 @@
+export interface RecipeCategory {
+  category_id: string;
+  name: string;
+}
+
+
 export interface Recipe {
   recipe_id?: string;
   name: string; 
-  categories?:string[]
+  categories?:RecipeCategory[]
   url: string; 
   visible: string; 
   show_case: string;
@@ -15,12 +21,12 @@ export interface RecipeIngredient {
   ingredient_id: string;
   measurement: string;
   notes: string;
-  recipe_id?: number;
+  recipe_id?: string;
   name?:string;
 }
 
 export interface SaveRecipe {
-    id?:number;
+    id?:string;
     recipe: Recipe;
     categorIds: number[];
     ingredients: RecipeIngredient[];
@@ -29,7 +35,7 @@ export interface SaveRecipe {
 }
 
 export interface NewRecipe {
-  id: number;
+  id: string;
 }
 
 export interface ImportRecipeResonse {

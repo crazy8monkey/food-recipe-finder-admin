@@ -22,7 +22,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.newRecipe(data);
     }
 
-    async updateRecipe(id: number, data: Recipe): Promise<Recipe> {
+    async updateRecipe(id: string, data: Recipe): Promise<Recipe> {
         return await this.api.updateRecipe(id, data);
     }
     
@@ -34,7 +34,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.getIngredientsList(id);
     }
 
-    async updateIngredients(id: number, data: RecipeIngredient[]): Promise<any> {
+    async updateIngredients(id: string, data: RecipeIngredient[]): Promise<any> {
         return await this.api.updateIngredients(id, data);
     }
 
@@ -42,7 +42,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.getInstructions(id);
     }
 
-    async updateInstructions(id: number, data: string[]): Promise<any> {
+    async updateInstructions(id: string, data: string[]): Promise<any> {
         return await this.api.updateInstructions(id, data);
     }
 
@@ -50,7 +50,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.getRelatedRecipes(id);
     }
 
-    async updatedRelatedRecipes(id: number, data: string[]): Promise<void> {
+    async updatedRelatedRecipes(id: string, data: string[]): Promise<void> {
         return await this.api.updatedRelatedRecipes(id, data);
     }
 
@@ -58,7 +58,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.getCategories(id);
     }
 
-    async updateCategories(id: number, data: number[]): Promise<void> {
+    async updateCategories(id: string, data: number[]): Promise<void> {
         return await this.api.updateCategories(id, data);
     }
 

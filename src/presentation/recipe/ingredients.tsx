@@ -46,6 +46,8 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             });
         }
 
+        console.log("newIngredients => ", newIngredients);
+
         setIngredients(newIngredients);
     }, [selectedNutritionList, ingredients, setIngredients]);
 

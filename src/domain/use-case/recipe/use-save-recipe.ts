@@ -9,7 +9,7 @@ export const useSaveRecipe = (
     const navigate = useNavigate();
 
     const updateAssociations = async (
-        recipeId: number,
+        recipeId: string,
         {
             categorIds = [],
             ingredients = [],
@@ -38,6 +38,7 @@ export const useSaveRecipe = (
     return useMutation({
         mutationFn: async (data: SaveRecipe): Promise<void> => {
             const { id, recipe } = data;
+            console.log("data => ", data);
             
             if (id) {
                 await repository.updateRecipe(id, recipe);

@@ -5,15 +5,15 @@ export interface IRecipeRepository {
     getRecipes(): Promise<Recipe[]>;
     getRecipe(id: string): Promise<Recipe>;
     newRecipe(data: Recipe): Promise<NewRecipe>
-    updateRecipe(id: number, data: Recipe): Promise<Recipe>;
+    updateRecipe(id: string, data: Recipe): Promise<Recipe>;
     remove(id: string): Promise<void>;
     getIngredientsList(id: string): Promise<RecipeIngredient[]>;
-    updateIngredients(id: number, data: RecipeIngredient[]): Promise<any>
+    updateIngredients(id: string, data: RecipeIngredient[]): Promise<any>
     getInstructions(id: string): Promise<string[]>;
-    updateInstructions(id: number, data: string[]): Promise<any>
+    updateInstructions(id: string, data: string[]): Promise<any>
     getRelatedRecipes(id: string): Promise<Recipe[]>;
-    updatedRelatedRecipes(id: number, data: string[]): Promise<void>;
+    updatedRelatedRecipes(id: string, data: string[]): Promise<void>;
     getCategories(id: string): Promise<Category[]>;
-    updateCategories(id: number, data: number[]): Promise<void>;
+    updateCategories(id: string, data: number[]): Promise<void>;
     importIngredients(id: number, data: string): Promise<ImportRecipeResonse>;
 }

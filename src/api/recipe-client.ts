@@ -19,7 +19,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.post<NewRecipe>('', data).then((response) => response.data);
     }
 
-    async updateRecipe(id: number, data: Recipe): Promise<Recipe> {
+    async updateRecipe(id: string, data: Recipe): Promise<Recipe> {
         return await this.put<Recipe>(`/${id}`, data).then((response) => response.data)
       }
     
@@ -31,7 +31,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<RecipeIngredient[]>(`/${id}/ingredients`).then((response) => response.data);
     }
 
-    async updateIngredients(id: number, data: RecipeIngredient[]): Promise<any> {
+    async updateIngredients(id: string, data: RecipeIngredient[]): Promise<any> {
         return await this.post<any>(`/${id}/ingredients`, data).then((response) => response.data);
     }
 
@@ -39,7 +39,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<string[]>(`/${id}/instructions`).then((response) => response.data);
     }
 
-    async updateInstructions(id: number, data: string[]): Promise<any> {
+    async updateInstructions(id: string, data: string[]): Promise<any> {
         return await this.post(`/${id}/instructions`, data).then((response) => response.data);
     }
 
@@ -47,7 +47,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<Recipe[]>(`/${id}/associated`).then((response) => response.data);
     }
 
-    async updatedRelatedRecipes(id: number, data: string[]): Promise<void> {
+    async updatedRelatedRecipes(id: string, data: string[]): Promise<void> {
         return await this.post<void>(`/${id}/associated`, data).then((response) => response.data);
     }
 
@@ -55,7 +55,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.get<Category[]>(`/${id}/categories`).then((response) => response.data);
     }
 
-    async updateCategories(id: number, data: number[]): Promise<void> {
+    async updateCategories(id: string, data: number[]): Promise<void> {
         return await this.post<void>(`/${id}/categories`, data).then((response) => response.data);
     }
 

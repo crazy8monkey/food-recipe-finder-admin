@@ -118,7 +118,7 @@ const ViewRecipe = () => {
       };
 
       if(params.id) {
-        recipeData.id = Number(params.id)
+        recipeData.id = params.id
       }
 
       await saveRecipeAsync(recipeData);
