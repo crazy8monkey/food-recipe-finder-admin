@@ -114,7 +114,7 @@ const ViewRecipe = () => {
           setCategories={setCategories} 
         />
 
-        {recipe.show_case && 
+        {!recipe.show_case && 
           <RelatedRecipes 
             recipeAdapter={recipeAdapter} 
             associatedRecipes={associatedRecipes} 

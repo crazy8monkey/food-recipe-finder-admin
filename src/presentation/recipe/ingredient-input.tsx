@@ -24,7 +24,7 @@ export const IngredientInput = (props: IngredientProps) => {
 
     const importIngredients = useCallback(async() => {
         if(recipeId) {
-            const response = await importIngredientsAsync({id: Number(recipeId), ingredients: ingredientString});
+            const response = await importIngredientsAsync({id: recipeId, ingredients: ingredientString});
             setUnmatchedIngredients(response.unmatched_items);
             // ingredientsUseQuery.refetch()
         }

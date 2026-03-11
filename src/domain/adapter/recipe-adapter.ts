@@ -62,7 +62,7 @@ export default class RecipeAdapter implements IRecipeRepository {
         return await this.api.updateCategories(id, data);
     }
 
-    async importIngredients(id: number, data: string): Promise<ImportRecipeResonse> {
+    async importIngredients(id: string, data: string): Promise<ImportRecipeResonse> {
         return await this.api.importIngredients(id, data);
     }
 }

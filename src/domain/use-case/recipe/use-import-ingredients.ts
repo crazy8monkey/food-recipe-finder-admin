@@ -3,7 +3,7 @@ import { IRecipeRepository } from '../../repository/recipe-repository';
 import { ImportRecipeResonse } from '../../model/recipe';
 
 export interface ImportIngredients {
-    id: number;
+    id: string;
     ingredients: string;
 }
 

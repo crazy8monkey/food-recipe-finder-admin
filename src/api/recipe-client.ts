@@ -59,7 +59,7 @@ export default class RecipeClient extends BaseAPIClient<any> {
         return await this.post<void>(`/${id}/categories`, data).then((response) => response.data);
     }
 
-    async importIngredients(id: number, data: string): Promise<ImportRecipeResonse> {
+    async importIngredients(id: string, data: string): Promise<ImportRecipeResonse> {
         return await this.post<ImportRecipeResonse>(`/${id}/import-ingredients`, { ingredients: data }).then((response) => response.data);
     }
 }
