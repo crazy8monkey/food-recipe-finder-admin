@@ -43,14 +43,14 @@ const RecipesList = () => {
 
   const mainRecipes = useMemo(() => {
     if (recipeList.data) {
-      return getRecipes(recipeList.data, "0");
+      return getRecipes(recipeList.data, false);
     }
     return [];
   }, [recipeList.data]);
 
   const showCaseRecipes = useMemo(() => {
     if (recipeList.data) {
-      return getRecipes(recipeList.data, "1");
+      return getRecipes(recipeList.data, true);
     }
     return [];
   }, [recipeList.data]);

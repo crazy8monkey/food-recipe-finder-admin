@@ -10,8 +10,8 @@ export interface Recipe {
   associated:Recipe[];
   associated_ids?:string[];
   url: string; 
-  visible: string; 
-  show_case: string;
+  visible: boolean; 
+  show_case: boolean;
   recipe_image: string;
   attribution: string;
   exclusive: string;

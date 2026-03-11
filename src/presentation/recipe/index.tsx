@@ -7,12 +7,10 @@ import RecipeClient from '../../api/recipe-client';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
-import { useGetRelatedRecipes } from '../../domain/use-case/recipe/use-get-related-recipes';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
 import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
-import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 import { Box, Button, Container, Typography } from '@mui/material';
 import RecipeDetail from './detail';
 import Categories from './categories';
@@ -53,12 +51,12 @@ const ViewRecipe = () => {
   const [recipe, setRecipe] = useState<Recipe>({
     name: "",
     url: "",
-    visible: "0", 
+    visible: false,
     categories:[],
     ingredients: [],
     associated: [],
     steps:[],
-    show_case: myParam === 'true' ? "1" : "0",
+    show_case: myParam === 'true',
     recipe_image: "",
     attribution: "",
     exclusive: "0"
@@ -116,7 +114,7 @@ const ViewRecipe = () => {
           setCategories={setCategories} 
         />
 
-        {recipe.show_case === "0" && 
+        {recipe.show_case && 
           <RelatedRecipes 
             recipeAdapter={recipeAdapter} 
             associatedRecipes={associatedRecipes} 
@@ -131,7 +129,7 @@ const ViewRecipe = () => {
           recipeId={params.id}
         />
 
-        {recipe.show_case === "0" && 
+        {recipe.show_case && 
           <RecipeInstructions 
             instructions={instructions} 
             setInstructions={setInstructions} 

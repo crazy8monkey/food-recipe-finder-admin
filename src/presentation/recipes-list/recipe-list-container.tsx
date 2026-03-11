@@ -62,7 +62,7 @@ const RecipeListContainer = (props: MainRecipesProps) => {
                                 }
                             </TableCell>
                             <TableCell align="left">
-                                {recipe.visible === "1" ? (
+                                {recipe.visible ? (
                                     <Checkbox disabled checked />
                                 ) : (
                                     <Checkbox disabled />
