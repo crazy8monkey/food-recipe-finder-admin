@@ -7,6 +7,7 @@ import {
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddButton from '../components/add-button';
+import { Recipe } from '../../domain/model/recipe';
 
 interface InstructionsProperties {
     instructions: string[],

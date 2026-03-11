@@ -8,11 +8,10 @@ import { UseQueryResult } from "@tanstack/react-query";
 
 interface IngredientProps {
     recipeId?: string;
-    ingredientsUseQuery:UseQueryResult<RecipeIngredient[]>
 }
 
 export const IngredientInput = (props: IngredientProps) => {
-    const { recipeId, ingredientsUseQuery } = props;
+    const { recipeId } = props;
 
     const [ingredientString, setIngredientString] = useState<string>('');
     const [unmatchedIngredients, setUnmatchedIngredients] = useState<string[]>([]);
@@ -27,9 +26,9 @@ export const IngredientInput = (props: IngredientProps) => {
         if(recipeId) {
             const response = await importIngredientsAsync({id: Number(recipeId), ingredients: ingredientString});
             setUnmatchedIngredients(response.unmatched_items);
-            ingredientsUseQuery.refetch()
+            // ingredientsUseQuery.refetch()
         }
-    }, [recipeId, ingredientsUseQuery, ingredientString, importIngredientsAsync])
+    }, [recipeId, ingredientString, importIngredientsAsync])
 
     return (
         <>

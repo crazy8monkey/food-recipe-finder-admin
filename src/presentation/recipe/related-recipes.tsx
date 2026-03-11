@@ -2,12 +2,13 @@ import { Autocomplete, Box, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
 import { IRecipeRepository } from "../../domain/repository/recipe-repository";
 import { useGetRecipeList } from "../../domain/use-case/use-get-recipe-list";
+import { useEffect, useState } from "react";
+import { getRecipeIds } from "../../domain/services/get-recipe-ids";
 
 interface RelatedRecipesProperties {
     recipeAdapter: IRecipeRepository;
     associatedRecipes: Recipe[], 
-    setAssociatedRecipes: (recipes: Recipe[]) => void;
-   
+    setAssociatedRecipes: (recipes: Recipe[]) => void;  
 }
 
 const RelatedRecipes = (props: RelatedRecipesProperties) => {
@@ -27,7 +28,9 @@ const RelatedRecipes = (props: RelatedRecipesProperties) => {
                 options={recipeList.data}
                 value={[...associatedRecipes]}
                 getOptionLabel={(option) => `${option.name}`}
-                onChange={(evt, values) => setAssociatedRecipes(values)}
+                onChange={(evt, values) => {
+                    setAssociatedRecipes(values);
+                }}
                 filterSelectedOptions
                 renderInput={(params) => (
                     <TextField

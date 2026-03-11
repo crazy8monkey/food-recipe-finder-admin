@@ -1,13 +1,14 @@
-export interface RecipeCategory {
-  category_id: string;
-  name: string;
-}
+import { Category } from "./category";
 
 
 export interface Recipe {
   recipe_id?: string;
   name: string; 
-  categories?:RecipeCategory[]
+  categories:Category[];
+  ingredients:RecipeIngredient[];
+  steps: string[];
+  associated:Recipe[];
+  associated_ids?:string[];
   url: string; 
   visible: string; 
   show_case: string;
@@ -17,21 +18,15 @@ export interface Recipe {
 }
 
 export interface RecipeIngredient {
-  id?:string; 
   ingredient_id: string;
   measurement: string;
   notes: string;
-  recipe_id?: string;
-  name?:string;
+  name:string;
 }
 
 export interface SaveRecipe {
     id?:string;
     recipe: Recipe;
-    categorIds: number[];
-    ingredients: RecipeIngredient[];
-    instructions: string[];
-    relatedRecipes: string[];
 }
 
 export interface NewRecipe {

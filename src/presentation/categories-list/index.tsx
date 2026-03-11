@@ -35,7 +35,7 @@ const CategoriesList = () => {
 
 
     const saveCategory = useCallback(async() => {
-        await saveNewCategory({ category: { name: newCategory, analyze_category: false} });
+        await saveNewCategory({ category: { name: newCategory } });
         setMessage("Category Added");
         setNewCategory('');
     }, [newCategory, setMessage, saveNewCategory])

@@ -50,8 +50,7 @@ const CategoriesEdit = () => {
             await updateCategory({
                 id: params.category_id,
                 category: {
-                    name,
-                    analyze_category: false,
+                    name
                 }
             });
             setMessage("Category Updated");

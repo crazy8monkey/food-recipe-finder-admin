@@ -1,17 +1,18 @@
 import { Autocomplete, Box, TextField } from "@mui/material";
 import { Category } from "../../domain/model/category";
 import CategoryAdapter from "../../domain/adapter/category-adapter";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CategoryClient from "../../api/category-client";
 import { useGetCategories } from "../../domain/use-case/category/use-get-categories";
+import { Recipe } from "../../domain/model/recipe";
 
 interface CategoriesProperites {
-    recipeCategories: Category[]; 
-    setRecipeCategories: (categories: Category[]) => void;
+    categories: Category[]; 
+    setCategories: (categories: Category[]) => void;
 }
 
 const Categories = (props: CategoriesProperites) => {
-    const { recipeCategories, setRecipeCategories } = props;
+    const { categories, setCategories } = props;
 
     const categoryAdapter = useMemo(() => {
         return new CategoryAdapter(new CategoryClient());
@@ -26,15 +27,15 @@ const Categories = (props: CategoriesProperites) => {
                 freeSolo
                 id="tags-outlined"
                 options={categoryList.data}
-                value={[...recipeCategories]}
+                value={[...categories]}
                 getOptionLabel={(option) =>
                     typeof option === 'string' ? option : option.name
                 }
                 onChange={(event, newValue) => {
                     const mapped = newValue.map((item) =>
-                        typeof item === 'string' ? { id: 0, name: item, analyze_category: false } : item
+                        typeof item === 'string' ? { id: "", name: item } : item
                     );
-                    setRecipeCategories(mapped);
+                    setCategories(mapped);
                 }}
                 filterSelectedOptions
                 renderInput={(params) => (

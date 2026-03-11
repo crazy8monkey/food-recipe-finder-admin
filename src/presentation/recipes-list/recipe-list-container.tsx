@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Recipe, RecipeCategory } from "../../domain/model/recipe";
+import { Recipe } from "../../domain/model/recipe";
 import { Checkbox, IconButton, Paper, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TableRow } from "@mui/material";
 import { Link } from "react-router-dom";
 import DeleteIcon from '@mui/icons-material/Delete';
 import PaginationActions from "../components/pagination-container/actions";
+import { Category } from "../../domain/model/category";
 
 interface MainRecipesProps {
     currentRecipes: Recipe[],
@@ -54,7 +55,7 @@ const RecipeListContainer = (props: MainRecipesProps) => {
                             <TableCell align="left">
                                 {recipe.categories && 
                                 <>
-                                    {recipe.categories.map((category:RecipeCategory) => 
+                                    {recipe.categories.map((category:Category) => 
                                         <div key={category.category_id}>{category.name}</div>
                                     )}
                                 </>

@@ -1,29 +1,31 @@
-import React, { useCallback, ChangeEvent } from 'react';
+import React, { useCallback, ChangeEvent, useState, useEffect } from 'react';
 import './styles.scss'
 import IngredientLine from './ingredient-line';
 import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
-import { RecipeIngredient } from '../../domain/model/recipe';
+import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { IngredientInput } from './ingredient-input';
 import { UseQueryResult } from '@tanstack/react-query';
 
 interface RecipeIngredientsProperties {
-    recipeId?: string;
     ingredients: RecipeIngredient[],
-    selectedNutritionList: Ingredient[];
     setIngredients:(list: RecipeIngredient[]) => void;
-    ingredientsUseQuery:UseQueryResult<RecipeIngredient[]>;
+    recipeId?: string;
+    selectedNutritionList: Ingredient[];
 }
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
-    const { recipeId, ingredients, selectedNutritionList, setIngredients, ingredientsUseQuery } = props;
+    const { recipeId, ingredients, selectedNutritionList, setIngredients } = props;
+    
     
     const handleToggle = useCallback((ingredient_id: string) => {
         const selectedNutrition = selectedNutritionList.find(
             item => item.ingredient_id === ingredient_id
         );
+
+        console.log("selectedNutrition => ", selectedNutrition);
 
         if (!selectedNutrition) {
             console.warn(`Nutrition with id ${ingredient_id} not found.`);
@@ -46,10 +48,9 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             });
         }
 
-        console.log("newIngredients => ", newIngredients);
-
         setIngredients(newIngredients);
-    }, [selectedNutritionList, ingredients, setIngredients]);
+        
+    }, [ingredients, selectedNutritionList]);
 
     const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
         const { value, name } = evt.target;
@@ -78,12 +79,11 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             <Box>
                 <IngredientInput 
                     recipeId={recipeId}
-                    ingredientsUseQuery={ingredientsUseQuery}
                 />
                 <div className="recipeIngredientList">
                     
                     <div style={{ width:'100%'}}>
-                        {ingredients?.map((ingredient: RecipeIngredient, index) => (
+                        {ingredients.map((ingredient: RecipeIngredient, index) => (
                             <div style={{ margin: '0px 0px 11px 0px' }} key={index}>
                                 <IngredientLine 
                                     ingredient={ingredient} 
