@@ -1,9 +1,7 @@
 import { Autocomplete, Box, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
 import { IRecipeRepository } from "../../domain/repository/recipe-repository";
-import { useGetRecipeList } from "../../domain/use-case/use-get-recipe-list";
-import { useEffect, useState } from "react";
-import { getRecipeIds } from "../../domain/services/get-recipe-ids";
+import { useGetRecipeList } from "../../domain/use-case/recipe/use-get-recipe-list";
 
 interface RelatedRecipesProperties {
     recipeAdapter: IRecipeRepository;

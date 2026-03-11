@@ -1,5 +1,5 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
-import { Recipe, SaveRecipe } from '../../model/recipe';
+import { Recipe } from '../../model/recipe';
 import { IRecipeRepository } from '../../repository/recipe-repository';
 import { useNavigate } from 'react-router-dom';
 
@@ -18,5 +18,6 @@ export const useSaveRecipe = (
                 navigate(`/recipes/edit/${newRecipe.id}`);
             }
         },
+        
     });
 };

@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
-import { IRequestRepository } from '../repository/requests-repository';
-import { RecipeRequest } from '../model/recipe-request';
+import { IRequestRepository } from '../../repository/requests-repository';
+import { RecipeRequest } from '../../model/recipe-request';
 
 export const useSaveRecipeRequest = (
     repository: IRequestRepository

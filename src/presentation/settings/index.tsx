@@ -15,9 +15,8 @@ import RecipeRequestAdapter from '../../domain/adapter/request-adapter';
 import RecipeRequestClient from '../../api/requests-client';
 import { useGetRequests } from '../../domain/use-case/use-get-requests';
 import { RecipeRequest } from '../../domain/model/recipe-request';
-import { useRemoveRecipeRequest } from '../../domain/use-case/use-remove-request';
 import { SnackBarContext } from '../../context/snackbar';
-import { useSaveRecipeRequest } from '../../domain/use-case/use-save-recipe-request';
+import { useSaveRecipeRequest } from '../../domain/use-case/requests/use-save-recipe-request';
 import CustomTabPanel from '../components/tab-panel';
 import AlgoliaAdapter from '../../domain/adapter/algolia-adapter';
 import AlgoliaClient from '../../api/algolia-client';
@@ -28,6 +27,7 @@ import { useAlgoliaImportRecipes } from '../../domain/use-case/settings/use-algo
 import ImportAdapter from '../../domain/adapter/import-adapter';
 import ImportClient from '../../api/import-client';
 import { useImportRecipes } from '../../domain/use-case/settings/use-import-recipes';
+import { useRemoveRecipeRequest } from '../../domain/use-case/requests/use-remove-request';
 
 
 const VisuallyHiddenInput = styled('input')({

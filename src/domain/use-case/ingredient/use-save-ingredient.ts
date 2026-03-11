@@ -8,6 +8,7 @@ export const useSaveIngredient = (
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn:(data: Ingredient): Promise<Ingredient| void> => {
+            console.log("data => ", data)
             if(data.ingredient_id) {
                 return repository.updateItem(data.ingredient_id, data);                    
             } else {

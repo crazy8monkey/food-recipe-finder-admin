@@ -8,7 +8,7 @@ import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
-import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
+import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
 import { Box, Button, Container, Typography } from '@mui/material';

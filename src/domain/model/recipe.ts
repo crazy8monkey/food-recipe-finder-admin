@@ -24,11 +24,6 @@ export interface RecipeIngredient {
   name:string;
 }
 
-export interface SaveRecipe {
-    id?:string;
-    recipe: Recipe;
-}
-
 export interface NewRecipe {
   id: string;
 }
