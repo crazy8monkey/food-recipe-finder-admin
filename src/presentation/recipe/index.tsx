@@ -18,6 +18,7 @@ import RelatedRecipes from './related-recipes';
 import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
 import { Category } from '../../domain/model/category';
+import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 
 
 const ViewRecipe = () => {
@@ -87,6 +88,8 @@ const ViewRecipe = () => {
       if(params.id) {
         recipe.recipe_id = params.id
       }
+
+      recipe.associated_ids = getRecipeIds(associatedRecipes);
 
       await saveRecipeAsync(recipe);
     

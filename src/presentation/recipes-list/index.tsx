@@ -16,6 +16,7 @@ import CustomTabPanel from '../components/tab-panel';
 import { getRecipes } from '../../domain/services/get-recipes';
 import RecipeListContainer from './recipe-list-container';
 import { useRemoveRecipe } from '../../domain/use-case/recipe/use-remove-recipe';
+import { Recipe } from '../../domain/model/recipe';
 
 
 const RecipesList = () => {
@@ -31,29 +32,33 @@ const RecipesList = () => {
   const recipeList = useGetRecipeList(recipeAdapter);
   const { mutateAsync: removeRecipeAsync } = useRemoveRecipe(recipeAdapter);
   
-  const removeRecipe = useCallback(async(id: string) => {
-    await removeRecipeAsync(id);     
+  const removeRecipe = useCallback(async(recipeId: string) => {
+    await removeRecipeAsync(recipeId);     
     setMessage("Recipe Removed");
-  }, [removeRecipeAsync, setMessage])
+  }, [setMessage, removeRecipeAsync])
 
 
   const handleTabChange = useCallback((event: unknown, newValue: number) => {
     setTabIndex(newValue);
   }, [setTabIndex]);
 
-  const mainRecipes = useMemo(() => {
-    if (recipeList.data) {
-      return getRecipes(recipeList.data, false);
-    }
-    return [];
-  }, [recipeList.data]);
+  // const mainRecipes = useMemo(() => {
+  //   if (recipeList.data) {
+  //     return getRecipes(recipeList.data, false);
+  //   }
+  //   return [];
+  // }, [recipeList.data]);
 
-  const showCaseRecipes = useMemo(() => {
-    if (recipeList.data) {
-      return getRecipes(recipeList.data, true);
-    }
-    return [];
-  }, [recipeList.data]);
+  // const showCaseRecipes = useMemo(() => {
+  //   if (recipeList.data) {
+  //     return getRecipes(recipeList.data, true);
+  //   }
+  //   return [];
+  // }, [recipeList.data]);
+
+  // Split recipes into two lists
+  const mainRecipes: Recipe[] = getRecipes(false, recipeList.data);
+  const showCaseRecipes: Recipe[] = getRecipes(true, recipeList.data);
 
   return (
     <Container>

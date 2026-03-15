@@ -3,8 +3,6 @@ import { useCallback, useMemo, useState } from "react";
 import RecipeAdapter from "../../domain/adapter/recipe-adapter";
 import RecipeClient from "../../api/recipe-client";
 import { useImportIngredients } from "../../domain/use-case/recipe/use-import-ingredients";
-import { RecipeIngredient } from "../../domain/model/recipe";
-import { UseQueryResult } from "@tanstack/react-query";
 
 interface IngredientProps {
     recipeId?: string;
