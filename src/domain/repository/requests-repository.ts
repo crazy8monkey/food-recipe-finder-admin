@@ -1,7 +1,7 @@
-import { RecipeRequest } from "../model/recipe-request";
+import { Recipe } from "../model/recipe";
 
 export interface IRequestRepository {
-    getRequests(): Promise<RecipeRequest[]>;
-    removeRequest(id: number): Promise<void>;
-    acceptRequest(recipe_id: number): Promise<void>
+    getRequests(): Promise<Recipe[]>;
+    removeRequest(id: string): Promise<void>;
+    acceptRequest(recipe_id: string): Promise<void>
 }

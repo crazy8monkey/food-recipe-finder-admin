@@ -1,6 +1,6 @@
 import { IRequestRepository } from "../repository/requests-repository";
-import { RecipeRequest } from "../model/recipe-request";
 import RecipeRequestClient from "../../api/requests-client";
+import { Recipe } from "../model/recipe";
 
 export default class RecipeRequestAdapter implements IRequestRepository {
     private api: RecipeRequestClient;
@@ -9,15 +9,15 @@ export default class RecipeRequestAdapter implements IRequestRepository {
         this.api = api;
     }
     
-    async getRequests(): Promise<RecipeRequest[]> {
+    async getRequests(): Promise<Recipe[]> {
         return this.api.getRequests();
     }
 
-    async removeRequest(id: number): Promise<void> {
+    async removeRequest(id: string): Promise<void> {
         return this.api.removeRequest(id);
     }
 
-    async acceptRequest(recipe_id: number): Promise<void> {
+    async acceptRequest(recipe_id: string): Promise<void> {
         return this.api.acceptRequest(recipe_id);
     }
 

@@ -15,6 +15,7 @@ export interface Recipe {
   recipe_image: string;
   attribution: string;
   exclusive: string;
+  request_type?: number;
 }
 
 export interface RecipeIngredient {

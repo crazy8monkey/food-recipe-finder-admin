@@ -13,8 +13,7 @@ import {
 } from '@mui/material'
 import RecipeRequestAdapter from '../../domain/adapter/request-adapter';
 import RecipeRequestClient from '../../api/requests-client';
-import { useGetRequests } from '../../domain/use-case/use-get-requests';
-import { RecipeRequest } from '../../domain/model/recipe-request';
+import { useGetRequests } from '../../domain/use-case/requests/use-get-requests';
 import { SnackBarContext } from '../../context/snackbar';
 import { useSaveRecipeRequest } from '../../domain/use-case/requests/use-save-recipe-request';
 import CustomTabPanel from '../components/tab-panel';
@@ -28,6 +27,7 @@ import ImportAdapter from '../../domain/adapter/import-adapter';
 import ImportClient from '../../api/import-client';
 import { useImportRecipes } from '../../domain/use-case/settings/use-import-recipes';
 import { useRemoveRecipeRequest } from '../../domain/use-case/requests/use-remove-request';
+import { Recipe } from '../../domain/model/recipe';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -74,12 +74,12 @@ const Settings = () => {
 
     
 
-    const removeRequest = useCallback(async(request_id: number) => {
+    const removeRequest = useCallback(async(request_id: string) => {
         await removeRecipeRequestAsync(request_id);
         setMessage("Request Removed");
     }, [removeRecipeRequestAsync, setMessage])
 
-    const acceptRequest = useCallback(async(request_id: number) => {
+    const acceptRequest = useCallback(async(request_id: string) => {
         await acceptRecipeRequestAsync(request_id);
         setMessage("Request Accepted");
     }, [acceptRecipeRequestAsync, setMessage])
@@ -116,15 +116,15 @@ const Settings = () => {
                 <Box style={{margin: '15px 0px'}}>
                     {recipeRequestsList.data &&
                         <>
-                            {recipeRequestsList.data.map((request: RecipeRequest) => (
-                                <Card key={request.id}>
+                            {recipeRequestsList.data.map((request: Recipe) => (
+                                <Card key={request.recipe_id}>
                                     <CardContent>
-                                        <div><h2>{request.recipe}</h2></div>
+                                        <div><h2>{request.name}</h2></div>
                                         By {request.attribution}
                                     </CardContent>
                                     <CardActions>
-                                        <Button onClick={() => acceptRequest(request.recipe_id)} size="small">Accept Removal</Button>
-                                        <Button onClick={() => removeRequest(request.id as number)} size="small">Remove</Button>
+                                        <Button onClick={() => acceptRequest(request.recipe_id as string)} size="small">Accept Removal</Button>
+                                        <Button onClick={() => removeRequest(request.recipe_id as string)} size="small">Remove</Button>
                                     </CardActions>
                                 </Card>
                             ))}
