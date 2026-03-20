@@ -13,4 +13,8 @@ export default class AlgoliaClient extends BaseAPIClient<any> {
     async recipes(): Promise<AlgoliaResponse> {
         return await this.get<AlgoliaResponse>('/recipes').then((response) => response.data);
     }
+
+    async logs(): Promise<any> {
+        return await this.get<any>('/logs').then((response) => response.data);
+    }
 }

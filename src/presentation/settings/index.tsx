@@ -28,6 +28,7 @@ import ImportClient from '../../api/import-client';
 import { useImportRecipes } from '../../domain/use-case/settings/use-import-recipes';
 import { useRemoveRecipeRequest } from '../../domain/use-case/requests/use-remove-request';
 import { Recipe } from '../../domain/model/recipe';
+import { useAlgoliaImportSearchLogs } from '../../domain/use-case/settings/use-algolia-import-search-results';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -46,6 +47,7 @@ const Settings = () => {
 
     const [tabIndex, setTabIndex] = useState(0);
     const [file, setFile] = React.useState<File | null>(null);
+    const [getResults, setGetResults] = useState<boolean>(false);
 
 
     const handleTabChange = (event: unknown, newValue: number) => {
@@ -70,6 +72,7 @@ const Settings = () => {
     const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: importIngredientsAsync } = useAlgoliaImportIngredints(algoliaAdapter);
     const { mutateAsync: importRecipesAsync } = useAlgoliaImportRecipes(algoliaAdapter);
+    const { mutateAsync: importAlgoliaLogs } = useAlgoliaImportSearchLogs(algoliaAdapter);
     const { mutateAsync: importRecipeFile } = useImportRecipes(importAdapter);
 
     
@@ -93,6 +96,11 @@ const Settings = () => {
         const ingredienUploadResult:AlgoliaResponse = await importRecipesAsync();
         setMessage(ingredienUploadResult.message);
     }, [importRecipesAsync, setMessage]);
+
+    const importAlgoliaSearchLogs = useCallback(async() => {
+        const ingredienUploadResult:any = await importAlgoliaLogs();
+        console.log("ingredienUploadResult => ", ingredienUploadResult)
+    }, [importAlgoliaLogs]);
 
 
     const handleFileChange = useCallback(async(event: React.ChangeEvent<HTMLInputElement>) => {
@@ -135,6 +143,7 @@ const Settings = () => {
             <CustomTabPanel value={tabIndex} index={1}>
                 <Button onClick={importAlgoliaIngredients}>IMPORT INGREDIENTS</Button>
                 <Button onClick={importAlgoliaRecipes}>IMPORT RECIPES</Button>
+                <Button onClick={importAlgoliaSearchLogs}>IMPORT Search Results</Button>
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={2}>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>
