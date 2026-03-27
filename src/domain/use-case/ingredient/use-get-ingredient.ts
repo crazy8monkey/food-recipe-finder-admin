@@ -10,7 +10,7 @@ export const useGetIngredient = (
         queryKey:['ingredient', id],
         queryFn:() => {
             if(id) {
-                return repository.getItem(Number(id));
+                return repository.getItem(id);
             }
         },
         enabled:!!id

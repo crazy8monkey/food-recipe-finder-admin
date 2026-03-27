@@ -23,10 +23,10 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                 {!recipe.show_case && 
                     <>
                         <Checkbox
-                            checked={recipe.exclusive}
+                            checked={recipe.exclusive === "1"}
                             onChange={(evt) => {
                                 const currentRecipe = {...recipe}
-                                currentRecipe.exclusive = evt.target.checked ? true : false;
+                                currentRecipe.exclusive = evt.target.checked ? "1" : "0";
                                 setRecipe(currentRecipe);
                             }}
                         /> Exclusive

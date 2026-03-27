@@ -1,35 +1,32 @@
+import { Category } from "./category";
+
+
 export interface Recipe {
-  id?: number;
+  recipe_id?: string;
   name: string; 
-  categories?:string[]
+  categories:Category[];
+  ingredients:RecipeIngredient[];
+  steps: string[];
+  associated:Recipe[];
+  associated_ids?:string[];
   url: string; 
   visible: boolean; 
   show_case: boolean;
   recipe_image: string;
   attribution: string;
-  exclusive: boolean;
+  exclusive: string;
+  request_type?: number;
 }
 
 export interface RecipeIngredient {
-  id?:number; 
-  ingredient_id: number;
+  ingredient_id: string;
   measurement: string;
   notes: string;
-  recipe_id?: number;
-  name?:string;
-}
-
-export interface SaveRecipe {
-    id?:number;
-    recipe: Recipe;
-    categorIds: number[];
-    ingredients: RecipeIngredient[];
-    instructions: string[];
-    relatedRecipes: number[];
+  name:string;
 }
 
 export interface NewRecipe {
-  id: number;
+  id: string;
 }
 
 export interface ImportRecipeResonse {

@@ -18,8 +18,8 @@ const ContactList = () => {
 
     const contactList = useGetContactList(contactAdapter)
 
-    const handleRemove = useCallback((id: number) => {
-        console.log("Removing user:", id);
+    const handleRemove = useCallback((contact_id: string) => {
+        console.log("Removing user:", contact_id);
         // Place your mutation or state update here
     }, []);
 
@@ -28,7 +28,7 @@ const ContactList = () => {
             key: "full_name", 
             label: "Name",
             render: (row: Contact) => (
-                <Link to={`/contacts/${row.id}`}>
+                <Link to={`/contacts/${row.contact_id}`}>
                     {row.first_name} {row.last_name}  
                 </Link>
             ),
@@ -42,7 +42,7 @@ const ContactList = () => {
             key: "remove", 
             label: "",
             render: (row: Contact) => (
-                <IconButton color="error" onClick={() => handleRemove(row.id)}>
+                <IconButton color="error" onClick={() => handleRemove(row.contact_id)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -50,7 +50,11 @@ const ContactList = () => {
     ];
 
     return (
-        <PaginationContainer queryResult={contactList} columns={columns} />
+        <PaginationContainer 
+            queryResult={contactList} 
+            columns={columns} 
+            rowKey="contact_id"
+        />
     )
 }
 

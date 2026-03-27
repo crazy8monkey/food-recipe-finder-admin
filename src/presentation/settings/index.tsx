@@ -13,11 +13,9 @@ import {
 } from '@mui/material'
 import RecipeRequestAdapter from '../../domain/adapter/request-adapter';
 import RecipeRequestClient from '../../api/requests-client';
-import { useGetRequests } from '../../domain/use-case/use-get-requests';
-import { RecipeRequest } from '../../domain/model/recipe-request';
-import { useRemoveRecipeRequest } from '../../domain/use-case/use-remove-request';
+import { useGetRequests } from '../../domain/use-case/requests/use-get-requests';
 import { SnackBarContext } from '../../context/snackbar';
-import { useSaveRecipeRequest } from '../../domain/use-case/use-save-recipe-request';
+import { useSaveRecipeRequest } from '../../domain/use-case/requests/use-save-recipe-request';
 import CustomTabPanel from '../components/tab-panel';
 import AlgoliaAdapter from '../../domain/adapter/algolia-adapter';
 import AlgoliaClient from '../../api/algolia-client';
@@ -28,6 +26,9 @@ import { useAlgoliaImportRecipes } from '../../domain/use-case/settings/use-algo
 import ImportAdapter from '../../domain/adapter/import-adapter';
 import ImportClient from '../../api/import-client';
 import { useImportRecipes } from '../../domain/use-case/settings/use-import-recipes';
+import { useRemoveRecipeRequest } from '../../domain/use-case/requests/use-remove-request';
+import { Recipe } from '../../domain/model/recipe';
+import { useAlgoliaImportSearchLogs } from '../../domain/use-case/settings/use-algolia-import-search-results';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -46,6 +47,7 @@ const Settings = () => {
 
     const [tabIndex, setTabIndex] = useState(0);
     const [file, setFile] = React.useState<File | null>(null);
+    const [getResults, setGetResults] = useState<boolean>(false);
 
 
     const handleTabChange = (event: unknown, newValue: number) => {
@@ -70,16 +72,17 @@ const Settings = () => {
     const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: importIngredientsAsync } = useAlgoliaImportIngredints(algoliaAdapter);
     const { mutateAsync: importRecipesAsync } = useAlgoliaImportRecipes(algoliaAdapter);
+    const { mutateAsync: importAlgoliaLogs } = useAlgoliaImportSearchLogs(algoliaAdapter);
     const { mutateAsync: importRecipeFile } = useImportRecipes(importAdapter);
 
     
 
-    const removeRequest = useCallback(async(request_id: number) => {
+    const removeRequest = useCallback(async(request_id: string) => {
         await removeRecipeRequestAsync(request_id);
         setMessage("Request Removed");
     }, [removeRecipeRequestAsync, setMessage])
 
-    const acceptRequest = useCallback(async(request_id: number) => {
+    const acceptRequest = useCallback(async(request_id: string) => {
         await acceptRecipeRequestAsync(request_id);
         setMessage("Request Accepted");
     }, [acceptRecipeRequestAsync, setMessage])
@@ -93,6 +96,11 @@ const Settings = () => {
         const ingredienUploadResult:AlgoliaResponse = await importRecipesAsync();
         setMessage(ingredienUploadResult.message);
     }, [importRecipesAsync, setMessage]);
+
+    const importAlgoliaSearchLogs = useCallback(async() => {
+        const ingredienUploadResult:any = await importAlgoliaLogs();
+        console.log("ingredienUploadResult => ", ingredienUploadResult)
+    }, [importAlgoliaLogs]);
 
 
     const handleFileChange = useCallback(async(event: React.ChangeEvent<HTMLInputElement>) => {
@@ -116,15 +124,15 @@ const Settings = () => {
                 <Box style={{margin: '15px 0px'}}>
                     {recipeRequestsList.data &&
                         <>
-                            {recipeRequestsList.data.map((request: RecipeRequest) => (
-                                <Card key={request.id}>
+                            {recipeRequestsList.data.map((request: Recipe) => (
+                                <Card key={request.recipe_id}>
                                     <CardContent>
-                                        <div><h2>{request.recipe}</h2></div>
+                                        <div><h2>{request.name}</h2></div>
                                         By {request.attribution}
                                     </CardContent>
                                     <CardActions>
-                                        <Button onClick={() => acceptRequest(request.recipe_id)} size="small">Accept Removal</Button>
-                                        <Button onClick={() => removeRequest(request.id as number)} size="small">Remove</Button>
+                                        <Button onClick={() => acceptRequest(request.recipe_id as string)} size="small">Accept Removal</Button>
+                                        <Button onClick={() => removeRequest(request.recipe_id as string)} size="small">Remove</Button>
                                     </CardActions>
                                 </Card>
                             ))}
@@ -135,6 +143,7 @@ const Settings = () => {
             <CustomTabPanel value={tabIndex} index={1}>
                 <Button onClick={importAlgoliaIngredients}>IMPORT INGREDIENTS</Button>
                 <Button onClick={importAlgoliaRecipes}>IMPORT RECIPES</Button>
+                <Button onClick={importAlgoliaSearchLogs}>IMPORT Search Results</Button>
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={2}>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, alignItems: 'center' }}>

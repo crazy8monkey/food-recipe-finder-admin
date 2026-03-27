@@ -1,53 +1,23 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
-import { SaveRecipe } from '../../model/recipe';
+import { Recipe } from '../../model/recipe';
 import { IRecipeRepository } from '../../repository/recipe-repository';
 import { useNavigate } from 'react-router-dom';
 
 export const useSaveRecipe = (
     repository: IRecipeRepository
-): UseMutationResult<void, Error, SaveRecipe, unknown> => {
+): UseMutationResult<void, Error, Recipe, unknown> => {
     const navigate = useNavigate();
 
-    const updateAssociations = async (
-        recipeId: number,
-        {
-            categorIds = [],
-            ingredients = [],
-            instructions = [],
-            relatedRecipes = [],
-        }: SaveRecipe
-    ) => {
-        const tasks: Promise<void>[] = [];
-
-        if (categorIds.length > 0) {
-            tasks.push(repository.updateCategories(recipeId, categorIds));
-        }
-        if (ingredients.length > 0) {
-            tasks.push(repository.updateIngredients(recipeId, ingredients));
-        }
-        if (instructions.length > 0) {
-            tasks.push(repository.updateInstructions(recipeId, instructions));
-        }
-        if (relatedRecipes.length > 0) {
-            tasks.push(repository.updatedRelatedRecipes(recipeId, relatedRecipes));
-        }
-
-        await Promise.all(tasks);
-    };
-
     return useMutation({
-        mutationFn: async (data: SaveRecipe): Promise<void> => {
-            const { id, recipe } = data;
-            
-            if (id) {
-                await repository.updateRecipe(id, recipe);
-                await updateAssociations(id, data);
+        mutationFn: async (data: Recipe): Promise<void> => {
+            if (data.recipe_id) {
+                await repository.updateRecipe(data.recipe_id, data);
             } else {
-                const newRecipe = await repository.newRecipe(recipe);
+                const newRecipe = await repository.newRecipe(data);
                 if (!newRecipe) return;
-                await updateAssociations(newRecipe.id, data);
                 navigate(`/recipes/edit/${newRecipe.id}`);
             }
         },
+        
     });
 };

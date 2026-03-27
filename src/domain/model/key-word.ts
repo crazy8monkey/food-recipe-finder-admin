@@ -1,5 +1,5 @@
 export interface KeyWord {
-    id: number; 
+    search_id: string; 
     ingredient: string;
-    search_count: number;
+    count: number;
 }

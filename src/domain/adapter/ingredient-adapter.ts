@@ -14,7 +14,7 @@ export default class IngredientAdapter implements IIngredientRepository {
         return await this.api.getList();
     }
 
-    async getItem(id: number): Promise<Ingredient> {
+    async getItem(id: string): Promise<Ingredient> {
         return await this.api.getItem(id)
     }
 
@@ -22,11 +22,11 @@ export default class IngredientAdapter implements IIngredientRepository {
         return await this.api.createItem(data);
     }
 
-    async updateItem(id: number, data: Ingredient): Promise<Ingredient> {
+    async updateItem(id: string, data: Ingredient): Promise<Ingredient> {
         return await this.api.updateItem(id, data);
     }
     
-    async remove(id: number): Promise<void> {
+    async remove(id: string): Promise<void> {
         return await this.api.remove(id);
     }
 

@@ -4,15 +4,16 @@ import { Recipe } from '../../model/recipe';
 
 export const useRemoveRecipe = (
     repository: IRecipeRepository
-): UseMutationResult<void, Error, number, unknown> => {
+): UseMutationResult<void, Error, string, unknown> => {
     const queryClient = useQueryClient()
     return useMutation({
-        mutationFn:(id:number): Promise<void> => repository.remove(id),
+        mutationFn:(id:string): Promise<void> => repository.remove(id),
         onSuccess: (data, id) => {            
             queryClient.setQueryData(['recipe-list'], (oldData: Recipe[]) => {
-                return oldData.filter(item => item.id !== id);
+                return oldData.filter(item => item.recipe_id !== id);
             });
         },
+    
     });
 }
 

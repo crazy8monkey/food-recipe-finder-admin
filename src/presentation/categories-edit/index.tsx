@@ -20,9 +20,9 @@ import {
 } from '@mui/material'
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import CategoryClient from '../../api/category-client';
-import { useGetCategory } from '../../domain/use-case/use-get-category';
-import { useSaveCategory } from '../../domain/use-case/use-save-category';
 import { SnackBarContext } from '../../context/snackbar';
+import { useGetCategory } from '../../domain/use-case/category/use-get-category';
+import { useSaveCategory } from '../../domain/use-case/category/use-save-category';
 
 const CategoriesEdit = () => {
     
@@ -48,10 +48,9 @@ const CategoriesEdit = () => {
     const saveCategory = useCallback(async() => {
         if(params.category_id) {
             await updateCategory({
-                id: Number(params.category_id),
+                id: params.category_id,
                 category: {
-                    name,
-                    analyze_category: false,
+                    name
                 }
             });
             setMessage("Category Updated");

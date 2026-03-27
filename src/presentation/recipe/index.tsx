@@ -6,24 +6,19 @@ import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
-import { useGetRecipe } from '../../domain/use-case/use-get-recipe';
-import { useGetRecipeIngredients } from '../../domain/use-case/recipe/use-get-recipe-ingredients';
-import { useGetRecipeCategories } from '../../domain/use-case/recipe/use-get-recipe-categories';
-import { useGetRecipeInstructions } from '../../domain/use-case/use-get-recipe-instructions';
-import { useGetRelatedRecipes } from '../../domain/use-case/use-get-related-recipes';
+import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
-import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
+import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
-import { Category } from '../../domain/model/category';
 import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
-import { getCategoryIds } from '../../domain/services/get-category-ids';
-import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 import { Box, Button, Container, Typography } from '@mui/material';
 import RecipeDetail from './detail';
 import Categories from './categories';
 import RelatedRecipes from './related-recipes';
 import RecipeIngredients from './ingredients';
 import RecipeInstructions from './instructions';
+import { Category } from '../../domain/model/category';
+import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 
 
 const ViewRecipe = () => {
@@ -46,57 +41,38 @@ const ViewRecipe = () => {
   }, [])
   
   const getRecipe = useGetRecipe(recipeAdapter, params.id);
-  const getIngredients = useGetRecipeIngredients(recipeAdapter, params.id);
-  const getCategories = useGetRecipeCategories(recipeAdapter, params.id);
-  const getInstructions = useGetRecipeInstructions(recipeAdapter, params.id);
-  const getRelatedRecipes = useGetRelatedRecipes(recipeAdapter, params.id);
   
   const nutritionList = useGetIngredients(ingredientAdapter);
+  const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
+  const [instructions, setInstructions] = useState<string[]>([]);
+  const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
   
   const [recipe, setRecipe] = useState<Recipe>({
     name: "",
     url: "",
-    visible: false, 
+    visible: false,
+    categories:[],
+    ingredients: [],
+    associated: [],
+    steps:[],
     show_case: myParam === 'true',
     recipe_image: "",
     attribution: "",
-    exclusive: false
+    exclusive: "0"
   });
-  const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
-  const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
-  const [recipeCategories, setRecipeCategories] = useState<Category[]>([]);
-  const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
-  const [instructions, setInstructions] = useState<string[]>([])
-
+  
+  
   useEffect(() => {
     if(getRecipe.data) {
       setRecipe(getRecipe.data);
+      setIngredients(getRecipe.data.ingredients)
+      setCategories(getRecipe.data.categories);
+      setAssociatedRecipes(getRecipe.data.associated);
+      setInstructions(getRecipe.data.steps);
     } 
   }, [getRecipe.data])
-
-  useEffect(() => {
-    if(getCategories.data) {
-      setRecipeCategories(getCategories.data)
-    } 
-  }, [getCategories.data])
-
-  useEffect(() => {
-    if(getRelatedRecipes.data) {
-      setAssociatedRecipes(getRelatedRecipes.data)
-    } 
-  }, [getRelatedRecipes.data])
-
-  useEffect(() => {
-    if(getIngredients.data) {
-      setIngredients(getIngredients.data)
-    } 
-  }, [getIngredients.data])
-
-  useEffect(() => {
-    if(getInstructions.data) {
-      setInstructions(getInstructions.data)
-    } 
-  }, [getInstructions.data])
 
   useEffect(() => {
     if(nutritionList.data) {
@@ -109,19 +85,13 @@ const ViewRecipe = () => {
   const submitRecipe = useCallback(async() => {
 
     try {
-      const recipeData:SaveRecipe = {
-        recipe,
-        categorIds: getCategoryIds(recipeCategories),
-        ingredients,
-        instructions,
-        relatedRecipes: getRecipeIds(associatedRecipes)
-      };
-
       if(params.id) {
-        recipeData.id = Number(params.id)
+        recipe.recipe_id = params.id
       }
 
-      await saveRecipeAsync(recipeData);
+      recipe.associated_ids = getRecipeIds(associatedRecipes);
+
+      await saveRecipeAsync(recipe);
     
       setMessage( params.id ? "Recipe Updated" : "Recipe Added");
     
@@ -130,7 +100,7 @@ const ViewRecipe = () => {
     }
     
     
-  }, [params, recipe, recipeCategories,setMessage, saveRecipeAsync, associatedRecipes, instructions, ingredients])
+  }, [params, recipe, setMessage, saveRecipeAsync])
 
   return(
     <Container>
@@ -143,29 +113,29 @@ const ViewRecipe = () => {
         />
 
         <Categories 
-          recipeCategories={recipeCategories} 
-          setRecipeCategories={setRecipeCategories} 
+          categories={categories} 
+          setCategories={setCategories} 
         />
 
         {!recipe.show_case && 
           <RelatedRecipes 
             recipeAdapter={recipeAdapter} 
             associatedRecipes={associatedRecipes} 
-            setAssociatedRecipes={setAssociatedRecipes} 
+            setAssociatedRecipes={setAssociatedRecipes}              
           />
         }
 
         <RecipeIngredients 
           ingredients={ingredients}
-          setIngredients={setIngredients}
+          setIngredients={setIngredients} 
           selectedNutritionList={selectableIngredients}
-          recipeId={params.id} ingredientsUseQuery={getIngredients}
+          recipeId={params.id}
         />
 
-        {!recipe.show_case && 
+        {recipe.show_case && 
           <RecipeInstructions 
             instructions={instructions} 
-            setInstructions={setInstructions}
+            setInstructions={setInstructions} 
           />
         }
         

@@ -1,6 +1,6 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
-import { ICategoryRepository } from '../repository/category-repository';
-import { Category, SaveCategory } from '../model/category';
+import { ICategoryRepository } from '../../repository/category-repository';
+import { Category, SaveCategory } from '../../model/category';
 
 export const useSaveCategory = (
     repository: ICategoryRepository
@@ -21,7 +21,7 @@ export const useSaveCategory = (
                 queryClient.setQueryData(['category-list'], (oldData: Category[]) => {
                     const newData = [...oldData];
                     newData.push({
-                        id: variables.id,
+                        category_id: variables.id,
                         ...variables.category
                     })
                     return newData;

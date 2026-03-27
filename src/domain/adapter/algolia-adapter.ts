@@ -16,4 +16,8 @@ export default class AlgoliaAdapter implements IAlgoliaRepository {
     async recipes(): Promise<AlgoliaResponse> {
         return this.api.recipes();
     }
+
+    async logs(): Promise<any> {
+        return this.api.logs();
+    }
 }

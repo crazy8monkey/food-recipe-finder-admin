@@ -9,7 +9,7 @@ export default class CategoryAdapter implements ICategoryRepository {
         this.api = api;
     }
     
-    async getCategory(id: number): Promise<Category> {
+    async getCategory(id: string): Promise<Category> {
         return await this.api.getCategory(id);
     }
 
@@ -21,11 +21,11 @@ export default class CategoryAdapter implements ICategoryRepository {
         return await this.api.getCategories();
     }
 
-    async updateCategory(id: number, data: Category): Promise<Category> {
+    async updateCategory(id: string, data: Category): Promise<Category> {
         return await this.api.updateCategory(id, data);
     }
 
-    async removeCategory(id: number): Promise<void> {
+    async removeCategory(id: string): Promise<void> {
         return await this.api.removeCategory(id);
     }
     

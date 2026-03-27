@@ -1,6 +1,6 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
-import { ICategoryRepository } from '../repository/category-repository';
-import { Category } from '../model/category';
+import { ICategoryRepository } from '../../repository/category-repository';
+import { Category } from '../../model/category';
 
 export const useGetCategory = (
     repository: ICategoryRepository,
@@ -10,7 +10,7 @@ export const useGetCategory = (
         queryKey:['category', id],
         queryFn:() => {
             if(id) {
-                return repository.getCategory(Number(id))
+                return repository.getCategory(id)
             }
         },
         enabled: !!id

@@ -8,20 +8,21 @@ export const useSaveIngredient = (
     const queryClient = useQueryClient()
     return useMutation({
         mutationFn:(data: Ingredient): Promise<Ingredient| void> => {
-            if(data.id) {
-                return repository.updateItem(data.id, data);                    
+            console.log("data => ", data)
+            if(data.ingredient_id) {
+                return repository.updateItem(data.ingredient_id, data);                    
             } else {
                 return repository.creatItem(data);
             }
         },
         onSuccess(data, variables) {
-            if(variables.id) {
-                queryClient.setQueryData(['ingredient', variables.id], variables)
-            } else if (data?.id) {
+            if(variables.ingredient_id) {
+                queryClient.setQueryData(['ingredient', variables.ingredient_id], variables)
+            } else if (data?.ingredient_id) {
                 queryClient.setQueryData(['ingredient-list'], (oldData: Ingredient[]) => {
                     const newData = [...oldData];
                     newData.push({
-                        id: data.id,
+                        ingredient_id: data.ingredient_id,
                         ...variables
                     })
                     return newData;
