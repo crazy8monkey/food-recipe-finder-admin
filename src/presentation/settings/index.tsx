@@ -47,7 +47,6 @@ const Settings = () => {
 
     const [tabIndex, setTabIndex] = useState(0);
     const [file, setFile] = React.useState<File | null>(null);
-    const [getResults, setGetResults] = useState<boolean>(false);
 
 
     const handleTabChange = (event: unknown, newValue: number) => {

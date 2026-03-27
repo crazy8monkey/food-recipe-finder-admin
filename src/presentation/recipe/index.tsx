@@ -100,7 +100,7 @@ const ViewRecipe = () => {
     }
     
     
-  }, [params, recipe, setMessage, saveRecipeAsync])
+  }, [params, recipe, associatedRecipes, setMessage, saveRecipeAsync])
 
   return(
     <Container>

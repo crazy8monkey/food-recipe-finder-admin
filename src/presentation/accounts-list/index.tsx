@@ -30,7 +30,7 @@ const AccountsList = () => {
             key: "id",
             label: "View",
             render: (row: Account) => (
-                <Link to={`/accounts/${row.id}`}>
+                <Link to={`/accounts/${row.user_id}`}>
                     View
                 </Link>
             ),
@@ -39,7 +39,7 @@ const AccountsList = () => {
             key: "remove",
             label: "Remove",
             render: (row: Account) => (
-                <IconButton color="error" onClick={() => handleRemove(row.id)}>
+                <IconButton color="error" onClick={() => handleRemove(row.user_id)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -47,8 +47,7 @@ const AccountsList = () => {
     ];
     
     return (
-        <div>fdsfas</div>
-        // <PaginationContainer queryResult={accountList} columns={columns} />
+        <PaginationContainer queryResult={accountList} columns={columns} rowKey="user_id" />
     )
 }
 

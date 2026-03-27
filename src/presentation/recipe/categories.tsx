@@ -1,10 +1,9 @@
 import { Autocomplete, Box, TextField } from "@mui/material";
 import { Category } from "../../domain/model/category";
 import CategoryAdapter from "../../domain/adapter/category-adapter";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import CategoryClient from "../../api/category-client";
 import { useGetCategories } from "../../domain/use-case/category/use-get-categories";
-import { Recipe } from "../../domain/model/recipe";
 
 interface CategoriesProperites {
     categories: Category[]; 

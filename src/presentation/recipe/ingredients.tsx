@@ -1,12 +1,11 @@
-import React, { useCallback, ChangeEvent, useState, useEffect } from 'react';
+import React, { useCallback, ChangeEvent } from 'react';
 import './styles.scss'
 import IngredientLine from './ingredient-line';
 import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
-import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
+import { RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { IngredientInput } from './ingredient-input';
-import { UseQueryResult } from '@tanstack/react-query';
 
 interface RecipeIngredientsProperties {
     ingredients: RecipeIngredient[],
@@ -50,7 +49,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
 
         setIngredients(newIngredients);
         
-    }, [ingredients, selectedNutritionList]);
+    }, [ingredients, selectedNutritionList, setIngredients]);
 
     const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
         const { value, name } = evt.target;
