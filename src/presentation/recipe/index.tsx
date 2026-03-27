@@ -132,7 +132,7 @@ const ViewRecipe = () => {
           recipeId={params.id}
         />
 
-        {recipe.show_case && 
+        {!recipe.show_case && 
           <RecipeInstructions 
             instructions={instructions} 
             setInstructions={setInstructions} 
