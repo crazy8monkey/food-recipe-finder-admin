@@ -35,7 +35,7 @@ const IngredientList = () => {
     const saveIntrution = useCallback(async() => {
         await saveIngredientAsync({ 
             name: newNutrition, 
-            affiliant_link: ''
+            affiliate_link: ''
         });
         setMessage("Ingredient Added");
         setNewNutrition('');
@@ -62,8 +62,8 @@ const IngredientList = () => {
             label: "Affiliant Link",
             render: (row: Ingredient) => (
                 <>
-                    {row.affiliant_link !== "" && 
-                        <Link to={row.affiliant_link} target='_blank'>
+                    {row.affiliate_link !== "" && 
+                        <Link to={row.affiliate_link} target='_blank'>
                             View Product  
                         </Link>
                     }

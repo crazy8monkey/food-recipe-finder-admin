@@ -27,12 +27,12 @@ const IngredientEdit = () => {
     const { mutateAsync: updateIngredientInfo } = useSaveIngredient(ingredientAdapter)
 
     const [name, setName] = useState<string>('');
-    const [affilianLink, setAffilianLink] = useState<string>('');
+    const [affiliateLink, setAffilianLink] = useState<string>('');
     
     useEffect(() => {
         if(ingredient.data) {
             setName(ingredient.data.name);
-            setAffilianLink(ingredient.data.affiliant_link)
+            setAffilianLink(ingredient.data.affiliate_link)
             
         }
     }, [ingredient.data]);
@@ -43,10 +43,10 @@ const IngredientEdit = () => {
         await updateIngredientInfo({
             ingredient_id: params.id,
             name,
-            affiliant_link: affilianLink !== undefined ? affilianLink : ''
+            affiliate_link: affiliateLink !== undefined ? affiliateLink : ''
         });
         setMessage("Ingredient Info Updated");
-    }, [params.id, name, affilianLink, updateIngredientInfo, setMessage]);
+    }, [params.id, name, affiliateLink, updateIngredientInfo, setMessage]);
 
 
     return (
@@ -68,7 +68,7 @@ const IngredientEdit = () => {
                 <TextField 
                     label="Affiliant Link" 
                     name="name"
-                    value={affilianLink}
+                    value={affiliateLink}
                     onChange={(evt) => setAffilianLink(evt.target.value)}
                     fullWidth
                     variant='outlined' 

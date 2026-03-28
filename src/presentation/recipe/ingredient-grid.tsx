@@ -33,7 +33,7 @@ const IngredientGrid = (props: IngredientGridProperties) => {
     const handleAddNew = useCallback(async() => {
         await saveNutritionAsync({ 
             name: filterText, 
-            affiliant_link: ''
+            affiliate_link: ''
         });      
     },[filterText, saveNutritionAsync]);
 
