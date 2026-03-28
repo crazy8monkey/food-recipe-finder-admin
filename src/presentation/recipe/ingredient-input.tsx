@@ -3,13 +3,16 @@ import { useCallback, useMemo, useState } from "react";
 import RecipeAdapter from "../../domain/adapter/recipe-adapter";
 import RecipeClient from "../../api/recipe-client";
 import { useImportIngredients } from "../../domain/use-case/recipe/use-import-ingredients";
+import { UseQueryResult } from "@tanstack/react-query";
+import { Recipe } from "../../domain/model/recipe";
 
 interface IngredientProps {
     recipeId?: string;
+    recipeUseQuery: UseQueryResult<Recipe>
 }
 
 export const IngredientInput = (props: IngredientProps) => {
-    const { recipeId } = props;
+    const { recipeId, recipeUseQuery } = props;
 
     const [ingredientString, setIngredientString] = useState<string>('');
     const [unmatchedIngredients, setUnmatchedIngredients] = useState<string[]>([]);
@@ -24,9 +27,9 @@ export const IngredientInput = (props: IngredientProps) => {
         if(recipeId) {
             const response = await importIngredientsAsync({id: recipeId, ingredients: ingredientString});
             setUnmatchedIngredients(response.unmatched_items);
-            // ingredientsUseQuery.refetch()
+            recipeUseQuery.refetch()
         }
-    }, [recipeId, ingredientString, importIngredientsAsync])
+    }, [recipeId, ingredientString, recipeUseQuery, importIngredientsAsync])
 
     return (
         <>

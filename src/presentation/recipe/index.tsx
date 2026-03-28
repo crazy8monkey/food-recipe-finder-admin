@@ -105,9 +105,10 @@ const ViewRecipe = () => {
 
         <RecipeIngredients 
           ingredients={ingredients}
-          setIngredients={setIngredients} 
+          setIngredients={setIngredients}
           selectedNutritionList={selectableIngredients}
-          recipeId={params.id}
+          recipeId={params.id} 
+          recipeUseQuery={getRecipe}
         />
         
         <Button onClick={submitRecipe} variant="text">Save</Button>        

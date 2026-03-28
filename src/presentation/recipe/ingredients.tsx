@@ -3,20 +3,22 @@ import './styles.scss'
 import IngredientLine from './ingredient-line';
 import { Box } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
-import { RecipeIngredient } from '../../domain/model/recipe';
+import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { IngredientInput } from './ingredient-input';
+import { UseQueryResult } from '@tanstack/react-query';
 
 interface RecipeIngredientsProperties {
     ingredients: RecipeIngredient[],
     setIngredients:(list: RecipeIngredient[]) => void;
     recipeId?: string;
     selectedNutritionList: Ingredient[];
+    recipeUseQuery: UseQueryResult<Recipe>
 }
 
 const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     
-    const { recipeId, ingredients, selectedNutritionList, setIngredients } = props;
+    const { recipeId, ingredients, selectedNutritionList, recipeUseQuery, setIngredients } = props;
     
     
     const handleToggle = useCallback((ingredient_id: string) => {
@@ -78,6 +80,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             <Box>
                 <IngredientInput 
                     recipeId={recipeId}
+                    recipeUseQuery={recipeUseQuery}
                 />
                 <div className="recipeIngredientList">
                     
