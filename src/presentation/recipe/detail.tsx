@@ -19,20 +19,7 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                         currentRecipe.visible = evt.target.checked ? true : false
                         setRecipe(currentRecipe);
                     }}
-                /> Visible
-                {!recipe.show_case && 
-                    <>
-                        <Checkbox
-                            checked={recipe.exclusive === "1"}
-                            onChange={(evt) => {
-                                const currentRecipe = {...recipe}
-                                currentRecipe.exclusive = evt.target.checked ? "1" : "0";
-                                setRecipe(currentRecipe);
-                            }}
-                        /> Exclusive
-                    </>
-                }
-                
+                /> Visible                
             </Box>
             <Box style={{margin: '15px 0px'}}>
                 <TextField 
@@ -62,38 +49,34 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     variant='outlined' 
                 />
             </Box>
-            {recipe.show_case && 
-                <>
-                    <Box style={{margin: '15px 0px'}}>
-                        <TextField 
-                            label="Recipe URL" 
-                            name='url'
-                            fullWidth
-                            value={recipe.url}
-                            onChange={(evt) => {
-                                const currentRecipe = {...recipe};
-                                currentRecipe.url = evt.target.value;
-                                setRecipe(currentRecipe)
-                            }}
-                            variant='outlined' 
-                        />
-                    </Box>
-                    <Box style={{margin: '15px 0px'}}>
-                        <TextField 
-                            label="Attribution" 
-                            name='attribution'
-                            fullWidth
-                            value={recipe.attribution}
-                            onChange={(evt) => {
-                                const currentRecipe = {...recipe};
-                                currentRecipe.attribution = evt.target.value;
-                                setRecipe(currentRecipe)
-                            }}
-                            variant='outlined' 
-                        />
-                    </Box>
-                </>
-            }
+            <Box style={{margin: '15px 0px'}}>
+                <TextField 
+                    label="Recipe URL" 
+                    name='url'
+                    fullWidth
+                    value={recipe.url}
+                    onChange={(evt) => {
+                        const currentRecipe = {...recipe};
+                        currentRecipe.url = evt.target.value;
+                        setRecipe(currentRecipe)
+                    }}
+                    variant='outlined' 
+                />
+            </Box>
+            <Box style={{margin: '15px 0px'}}>
+                <TextField 
+                    label="Attribution" 
+                    name='attribution'
+                    fullWidth
+                    value={recipe.attribution}
+                    onChange={(evt) => {
+                        const currentRecipe = {...recipe};
+                        currentRecipe.attribution = evt.target.value;
+                        setRecipe(currentRecipe)
+                    }}
+                    variant='outlined' 
+                />
+            </Box>
         </>
     )
 }

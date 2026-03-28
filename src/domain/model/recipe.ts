@@ -6,15 +6,10 @@ export interface Recipe {
   name: string; 
   categories:Category[];
   ingredients:RecipeIngredient[];
-  steps: string[];
-  associated:Recipe[];
-  associated_ids?:string[];
   url: string; 
   visible: boolean; 
-  show_case: boolean;
   recipe_image: string;
   attribution: string;
-  exclusive: string;
   request_type?: number;
 }
 

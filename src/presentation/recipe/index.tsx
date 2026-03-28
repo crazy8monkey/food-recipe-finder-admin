@@ -1,4 +1,4 @@
-import { useLocation, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import './styles.scss'
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { SnackBarContext } from '../../context/snackbar';
@@ -14,20 +14,11 @@ import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
 import { Box, Button, Container, Typography } from '@mui/material';
 import RecipeDetail from './detail';
 import Categories from './categories';
-import RelatedRecipes from './related-recipes';
 import RecipeIngredients from './ingredients';
-import RecipeInstructions from './instructions';
 import { Category } from '../../domain/model/category';
-import { getRecipeIds } from '../../domain/services/get-recipe-ids';
 
 
 const ViewRecipe = () => {
-  const location = useLocation();
-
-  // Parse query parameters
-  const queryParams = new URLSearchParams(location.search);
-  const myParam = queryParams.get('show_case'); // Replace 'myParam' with your key
-
   const params = useParams();
 
   const { setMessage } = useContext(SnackBarContext);
@@ -45,8 +36,6 @@ const ViewRecipe = () => {
   const nutritionList = useGetIngredients(ingredientAdapter);
   const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
-  const [associatedRecipes, setAssociatedRecipes] = useState<Recipe[]>([]);
-  const [instructions, setInstructions] = useState<string[]>([]);
   const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
   
   const [recipe, setRecipe] = useState<Recipe>({
@@ -55,12 +44,8 @@ const ViewRecipe = () => {
     visible: false,
     categories:[],
     ingredients: [],
-    associated: [],
-    steps:[],
-    show_case: myParam === 'true',
     recipe_image: "",
-    attribution: "",
-    exclusive: "0"
+    attribution: ""
   });
   
   
@@ -69,8 +54,6 @@ const ViewRecipe = () => {
       setRecipe(getRecipe.data);
       setIngredients(getRecipe.data.ingredients)
       setCategories(getRecipe.data.categories);
-      setAssociatedRecipes(getRecipe.data.associated);
-      setInstructions(getRecipe.data.steps);
     } 
   }, [getRecipe.data])
 
@@ -88,9 +71,6 @@ const ViewRecipe = () => {
       if(params.id) {
         recipe.recipe_id = params.id
       }
-
-      recipe.associated_ids = getRecipeIds(associatedRecipes);
-
       await saveRecipeAsync(recipe);
     
       setMessage( params.id ? "Recipe Updated" : "Recipe Added");
@@ -100,7 +80,7 @@ const ViewRecipe = () => {
     }
     
     
-  }, [params, recipe, associatedRecipes, setMessage, saveRecipeAsync])
+  }, [params, recipe, setMessage, saveRecipeAsync])
 
   return(
     <Container>
@@ -117,27 +97,12 @@ const ViewRecipe = () => {
           setCategories={setCategories} 
         />
 
-        {!recipe.show_case && 
-          <RelatedRecipes 
-            recipeAdapter={recipeAdapter} 
-            associatedRecipes={associatedRecipes} 
-            setAssociatedRecipes={setAssociatedRecipes}              
-          />
-        }
-
         <RecipeIngredients 
           ingredients={ingredients}
           setIngredients={setIngredients} 
           selectedNutritionList={selectableIngredients}
           recipeId={params.id}
         />
-
-        {!recipe.show_case && 
-          <RecipeInstructions 
-            instructions={instructions} 
-            setInstructions={setInstructions} 
-          />
-        }
         
         <Button onClick={submitRecipe} variant="text">Save</Button>        
       </Box>

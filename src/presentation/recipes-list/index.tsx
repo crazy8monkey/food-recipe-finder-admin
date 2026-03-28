@@ -1,22 +1,23 @@
 import './styles.scss';
-import React, { useCallback, useContext, useMemo, useState } from 'react';
+import React, { useCallback, useContext, useMemo } from 'react';
+import { Link } from "react-router-dom";
 
 import {
   Container,
   Box,
   Button,
-  Tabs,
-  Tab
+  Checkbox,
+  IconButton,
 } from '@mui/material'
+import DeleteIcon from '@mui/icons-material/Delete';
 import RecipeAdapter from '../../domain/adapter/recipe-adapter';
 import RecipeClient from '../../api/recipe-client';
 import { useGetRecipeList } from '../../domain/use-case/recipe/use-get-recipe-list';
 import { SnackBarContext } from '../../context/snackbar';
-import CustomTabPanel from '../components/tab-panel';
-import { getRecipes } from '../../domain/services/get-recipes';
-import RecipeListContainer from './recipe-list-container';
 import { useRemoveRecipe } from '../../domain/use-case/recipe/use-remove-recipe';
 import { Recipe } from '../../domain/model/recipe';
+import PaginationContainer from '../components/pagination-container';
+import { Category } from '../../domain/model/category';
 
 
 const RecipesList = () => {
@@ -24,8 +25,6 @@ const RecipesList = () => {
   const recipeAdapter = useMemo(() => {
     return new RecipeAdapter(new RecipeClient());
   }, [])
-
-  const [tabIndex, setTabIndex] = useState<number>(0);
 
   const { setMessage } = useContext(SnackBarContext);
 
@@ -37,67 +36,58 @@ const RecipesList = () => {
     setMessage("Recipe Removed");
   }, [setMessage, removeRecipeAsync])
 
-
-  const handleTabChange = useCallback((event: unknown, newValue: number) => {
-    setTabIndex(newValue);
-  }, [setTabIndex]);
-
-  // const mainRecipes = useMemo(() => {
-  //   if (recipeList.data) {
-  //     return getRecipes(recipeList.data, false);
-  //   }
-  //   return [];
-  // }, [recipeList.data]);
-
-  // const showCaseRecipes = useMemo(() => {
-  //   if (recipeList.data) {
-  //     return getRecipes(recipeList.data, true);
-  //   }
-  //   return [];
-  // }, [recipeList.data]);
-
-  // Split recipes into two lists
-  const mainRecipes: Recipe[] = getRecipes(false, recipeList.data);
-  const showCaseRecipes: Recipe[] = getRecipes(true, recipeList.data);
+  const columns = [  
+    { 
+      key: "name", 
+      label: "Recipe",
+      render: (row: Recipe) => (
+        <Link to={`/recipes/edit/${row.recipe_id}`}>
+          {row.name}
+        </Link>
+      ),
+    },
+    { 
+      key: "categories", 
+      label: "Categories",
+      render: (row: Recipe) => row.categories.map((category:Category) => 
+        <div key={category.category_id}>{category.name}</div>
+      ),
+    },
+    { 
+      key: "visible", 
+      label: "Visibility",
+      render: (row: Recipe) => row.visible ? (
+        <Checkbox disabled checked />
+      ) : (
+        <Checkbox disabled />
+      ),
+    },
+    { 
+      key: "remove", 
+      label: "",
+      render: (row: Recipe) => (
+        <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(row.recipe_id as string)}>
+          <DeleteIcon />
+        </IconButton>
+      ),
+    },
+  ];
 
   return (
     <Container>
-      <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
-        <Tab label="Your Recipes"/>
-        <Tab label="Show Case Recipes"/>
-      </Tabs>
-      {recipeList.isError && 
-        <div>There is some problem!</div>
-      }
-
-      {recipeList.isLoading  &&
-          <div>Loading...</div>
-      }
-
-      {recipeList.data  &&
-        <>
-          <CustomTabPanel value={tabIndex} index={0}>
-            <Box>
-              <Button href="/recipes/add?show_case=false" variant="text">ADD RECIPE</Button>
-            </Box>
-            <RecipeListContainer 
-              currentRecipes={mainRecipes} 
-              removeRecipe={removeRecipe} 
-            />
-          </CustomTabPanel>
-          <CustomTabPanel value={tabIndex} index={1}>
-            <Box>
-              <Button href="/recipes/add?show_case=true" variant="text">ADD RECIPE</Button>
-            </Box>
-            <RecipeListContainer 
-              currentRecipes={showCaseRecipes} 
-              removeRecipe={removeRecipe} 
-            />
-          </CustomTabPanel>
-        </>      
-      }
-    </Container>
+      <>
+        <Box>
+          <Button href="/recipes/add" variant="text">ADD RECIPE</Button>
+        </Box>
+        <PaginationContainer 
+          queryResult={recipeList} 
+          columns={columns} 
+          rowKey="recipe_id"
+        />
+      </>
+    </Container>    
   );
+
 }
 
 
