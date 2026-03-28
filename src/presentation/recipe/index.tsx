@@ -71,6 +71,8 @@ const ViewRecipe = () => {
       if(params.id) {
         recipe.recipe_id = params.id
       }
+      recipe.ingredients = ingredients;
+      recipe.categories = categories;
       await saveRecipeAsync(recipe);
     
       setMessage( params.id ? "Recipe Updated" : "Recipe Added");
@@ -80,7 +82,7 @@ const ViewRecipe = () => {
     }
     
     
-  }, [params, recipe, setMessage, saveRecipeAsync])
+  }, [params, recipe, ingredients, categories, setMessage, saveRecipeAsync])
 
   return(
     <Container>
