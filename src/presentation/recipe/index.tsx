@@ -68,12 +68,16 @@ const ViewRecipe = () => {
   const submitRecipe = useCallback(async() => {
 
     try {
+      const updatedRecipe: Recipe = {
+        ...recipe,
+        ingredients: [...ingredients],
+        categories: [...categories],
+      };
+
       if(params.id) {
-        recipe.recipe_id = params.id
+        updatedRecipe.recipe_id = params.id
       }
-      recipe.ingredients = ingredients;
-      recipe.categories = categories;
-      await saveRecipeAsync(recipe);
+      await saveRecipeAsync(updatedRecipe);
     
       setMessage( params.id ? "Recipe Updated" : "Recipe Added");
     
