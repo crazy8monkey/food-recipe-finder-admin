@@ -1,4 +1,4 @@
-import React, { useCallback, ChangeEvent } from 'react';
+import React, { useCallback } from 'react';
 import './styles.scss'
 import IngredientLine from './ingredient-line';
 import { Box } from '@mui/material';
@@ -42,9 +42,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             newIngredients.splice(existingIndex, 1);
         } else {
             newIngredients.push({
-                measurement: "",
                 name: selectedNutrition.name,
-                notes: "",
                 ingredient_id
             });
         }
@@ -52,21 +50,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
         setIngredients(newIngredients);
         
     }, [ingredients, selectedNutritionList, setIngredients]);
-
-    const updateIngredient = useCallback((evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
-        const { value, name } = evt.target;
-        const currentIngredients = [...ingredients];
-        const currentIngredient: RecipeIngredient = {...currentIngredients[index]} 
-        if(name === "notes") {
-            currentIngredient.notes = value;
-        }
-        if(name === "measurement") {
-            currentIngredient.measurement = value;
-        }
-        
-        currentIngredients.splice(index, 1, currentIngredient);
-        setIngredients(currentIngredients);
-    }, [ingredients, setIngredients])
 
     const deleteIngredient = useCallback((index: number) => {
         const currentIngredients = [...ingredients];
@@ -90,7 +73,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                                 <IngredientLine 
                                     ingredient={ingredient} 
                                     index={index} 
-                                    updateIngredient={updateIngredient}
                                     deleteIngredient={deleteIngredient}
                                 />
                             </div>    

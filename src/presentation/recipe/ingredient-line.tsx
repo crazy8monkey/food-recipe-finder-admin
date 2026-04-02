@@ -1,9 +1,8 @@
-import React, { ChangeEvent } from 'react';
+import React from 'react';
 import './styles.scss'
 import {
     Box,
-    TextField,
-  } from '@mui/material'
+} from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
 import { RecipeIngredient } from '../../domain/model/recipe';
 
@@ -11,38 +10,15 @@ interface IngredientLineProperties {
     index: number;
     ingredient: RecipeIngredient;
     deleteIngredient: (id: number) => void;
-    updateIngredient: (
-        evt: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, 
-        index: number
-    ) => void;
 }
 
 const IngredientLine = (props: IngredientLineProperties) => {
-    const { index, ingredient, deleteIngredient, updateIngredient } = props;
+    const { index, ingredient, deleteIngredient } = props;
     
     return (
         <Box className="ingredientLine">
-            <Box>
-                <TextField 
-                    label="Measurement" 
-                    name="measurement"
-                    fullWidth
-                    value={ingredient.measurement} 
-                    onChange={(evt) => updateIngredient(evt, index)}
-                    variant="standard"
-                />
-            </Box>
             <Box sx={{ width: '200px', margin: '0px 10px'}}>
                 {ingredient.name}                
-            </Box>
-            <Box sx={{ width: '300px'}}>
-                <TextField 
-                    label="Option" 
-                    name="notes"
-                    fullWidth
-                    value={ingredient.notes}
-                    onChange={(evt) => updateIngredient(evt, index)}
-                    variant="standard" />
             </Box>
             <Box>
                 <DeleteIcon onClick={() => deleteIngredient(index)} />

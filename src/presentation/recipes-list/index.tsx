@@ -56,6 +56,7 @@ const RecipesList = () => {
     { 
       key: "visible", 
       label: "Visibility",
+      filterable: true,
       render: (row: Recipe) => row.visible ? (
         <Checkbox disabled checked />
       ) : (
