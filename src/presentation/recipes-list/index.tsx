@@ -60,6 +60,17 @@ const RecipesList = () => {
       ),
     },
     { 
+      key: "image", 
+      label: "Image?",
+      filterable: true,
+      render: (row: Recipe) => row.image !== "" ? (
+        <Checkbox disabled checked />
+      ) : (
+        <Checkbox disabled />
+      ),
+    },
+
+    { 
       key: "visible", 
       label: "Visibility",
       filterable: true,
