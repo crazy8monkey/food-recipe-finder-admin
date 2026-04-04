@@ -6,7 +6,6 @@ import {
   Container,
   Box,
   Button,
-  Checkbox,
   IconButton,
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
