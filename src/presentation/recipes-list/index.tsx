@@ -18,6 +18,9 @@ import { useRemoveRecipe } from '../../domain/use-case/recipe/use-remove-recipe'
 import { Recipe } from '../../domain/model/recipe';
 import PaginationContainer from '../components/pagination-container';
 import { Category } from '../../domain/model/category';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faImage, faEye } from '@fortawesome/free-solid-svg-icons';
+
 
 
 const RecipesList = () => {
@@ -61,12 +64,13 @@ const RecipesList = () => {
     },
     { 
       key: "image", 
-      label: "Image?",
+      label: "Image",
       filterable: true,
-      render: (row: Recipe) => row.image !== "" ? (
-        <Checkbox disabled checked />
-      ) : (
-        <Checkbox disabled />
+      render: (row: Recipe) => row.image !== "" && (
+        <div style={{fontSize:'20px', color: '#0dc642'}}>
+            <FontAwesomeIcon icon={faImage} />
+        </div>
+        
       ),
     },
 
@@ -74,10 +78,10 @@ const RecipesList = () => {
       key: "visible", 
       label: "Visibility",
       filterable: true,
-      render: (row: Recipe) => row.visible ? (
-        <Checkbox disabled checked />
-      ) : (
-        <Checkbox disabled />
+      render: (row: Recipe) => row.visible && (
+        <div style={{fontSize:'20px', color: '#11b0fb'}}>
+          <FontAwesomeIcon icon={faEye} />
+        </div>
       ),
     },
     { 
