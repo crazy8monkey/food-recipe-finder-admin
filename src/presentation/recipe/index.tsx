@@ -8,7 +8,7 @@ import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
 import IngredientClient from '../../api/ingredient-client';
 import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
-import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
+import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
 import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
 import { Box, Button, Container, Typography } from '@mui/material';
@@ -44,13 +44,14 @@ const ViewRecipe = () => {
     visible: false,
     categories:[],
     ingredients: [],
-    recipe_image: "",
+    image: "",
     attribution: ""
   });
   
   
   useEffect(() => {
     if(getRecipe.data) {
+      console.log("getRecipe.data => ", getRecipe.data)
       setRecipe(getRecipe.data);
       setIngredients(getRecipe.data.ingredients)
       setCategories(getRecipe.data.categories);
@@ -68,9 +69,9 @@ const ViewRecipe = () => {
   const submitRecipe = useCallback(async() => {
 
     try {
-      const updatedRecipe: Recipe = {
+      const updatedRecipe: SaveRecipe = {
         ...recipe,
-        ingredients: [...ingredients],
+        ingredients: [...ingredients.map((ingredient: RecipeIngredient) => ingredient.ingredient_id)],
         categories: [...categories],
       };
 

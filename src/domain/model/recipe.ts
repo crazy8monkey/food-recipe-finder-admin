@@ -6,12 +6,26 @@ export interface Recipe {
   name: string; 
   categories:Category[];
   ingredients:RecipeIngredient[];
+  ingredienIds?: string[];
   url: string; 
   visible: boolean; 
-  recipe_image: string;
+  image: string;
   attribution: string;
   request_type?: number;
 }
+
+export interface SaveRecipe {
+  recipe_id?: string;
+  name: string; 
+  categories:Category[];
+  ingredients:string[];
+  url: string; 
+  visible: boolean; 
+  image: string;
+  attribution: string;
+  request_type?: number;
+}
+
 
 export interface RecipeIngredient {
   ingredient_id: string;

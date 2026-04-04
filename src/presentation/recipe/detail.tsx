@@ -17,6 +17,7 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     onChange={(evt) => {
                         const currentRecipe = {...recipe}
                         currentRecipe.visible = evt.target.checked ? true : false
+                        console.log("currentRecipe.visible => ", currentRecipe.visible)
                         setRecipe(currentRecipe);
                     }}
                 /> Visible                
@@ -40,10 +41,10 @@ const RecipeDetail = (props: RecipeDetailProperties) => {
                     label="Recipe Image URL" 
                     name='recipe_image'
                     fullWidth
-                    value={recipe.recipe_image}
+                    value={recipe.image}
                     onChange={(evt) => {
                         const currentRecipe = {...recipe};
-                        currentRecipe.recipe_image = evt.target.value;
+                        currentRecipe.image = evt.target.value;
                         setRecipe(currentRecipe)
                     }}
                     variant='outlined' 

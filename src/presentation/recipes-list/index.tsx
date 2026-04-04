@@ -40,11 +40,17 @@ const RecipesList = () => {
     { 
       key: "name", 
       label: "Recipe",
+      filterable: true,
       render: (row: Recipe) => (
         <Link to={`/recipes/edit/${row.recipe_id}`}>
           {row.name}
         </Link>
       ),
+    },
+    { 
+      key: "attribution", 
+      label: "Blogger",
+      filterable: true,
     },
     { 
       key: "categories", 
