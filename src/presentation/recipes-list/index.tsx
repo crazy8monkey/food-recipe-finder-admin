@@ -77,6 +77,7 @@ const RecipesList = () => {
       key: "visible", 
       label: "Visibility",
       filterable: true,
+      type: "boolean",
       render: (row: Recipe) => row.visible && (
         <div style={{fontSize:'20px', color: '#11b0fb'}}>
           <FontAwesomeIcon icon={faEye} />
@@ -90,7 +91,7 @@ const RecipesList = () => {
         <IconButton edge="end" aria-label="delete" onClick={() => removeRecipe(row.recipe_id as string)}>
           <DeleteIcon />
         </IconButton>
-      ),
+      )
     },
   ];
 

@@ -51,7 +51,6 @@ const ViewRecipe = () => {
   
   useEffect(() => {
     if(getRecipe.data) {
-      console.log("getRecipe.data => ", getRecipe.data)
       setRecipe(getRecipe.data);
       setIngredients(getRecipe.data.ingredients)
       setCategories(getRecipe.data.categories);

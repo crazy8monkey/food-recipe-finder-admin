@@ -1,4 +1,4 @@
-import { CircularProgress, Container, IconButton, InputAdornment, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
+import { CircularProgress, Container, FormControlLabel, IconButton, InputAdornment, MenuItem, Paper, Radio, RadioGroup, Stack, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
 import { UseQueryResult } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import PaginationActions from "./actions";
@@ -12,6 +12,7 @@ interface Column<TData> {
     align?: Align;
     render?: (row: TData) => React.ReactNode;
     filterable?: boolean;
+    type?: string;
 }
 
 interface PaginationContainerProps<TData> {
@@ -34,6 +35,10 @@ export function PaginationContainer<TData>({
     
     const [filterKey, setFilterKey] = useState<string>("");
     const [filterValue, setFilterValue] = useState("");
+
+    const selectedColumn = useMemo(() => {
+        return columns.find(c => c.key === filterKey);
+    }, [columns, filterKey]);
 
     /** Filter data */
     const filteredData = useMemo(() => {
@@ -91,32 +96,48 @@ export function PaginationContainer<TData>({
                                 </MenuItem>
                             ))}
                     </TextField>
-                    <TextField
-                        size="small"
-                        label="Value"
-                        value={filterValue}
-                        onChange={(e) => {
-                            setFilterValue(e.target.value);
-                            setPage(0);
-                        }}
-                        disabled={!filterKey}
-                        fullWidth
-                        InputProps={{
-                            endAdornment: filterValue ? (
-                                <InputAdornment position="end">
-                                    <IconButton
-                                        size="small"
-                                        onClick={() => {
-                                            setFilterValue("");
-                                            setPage(0);
-                                        }}
-                                    >
-                                        <ClearIcon />
-                                    </IconButton>
-                                </InputAdornment>
-                            ) : undefined,
-                        }}
-                    />
+                    {/* BOOLEAN FILTER */}
+                    {selectedColumn?.type === "boolean" ? (
+                        <RadioGroup
+                            row
+                            value={filterValue}
+                            onChange={(e) => {
+                                setFilterValue(e.target.value);
+                                setPage(0);
+                            }}
+                        >
+                            <FormControlLabel value="true" control={<Radio />} label="True" />
+                            <FormControlLabel value="false" control={<Radio />} label="False" />
+                        </RadioGroup>
+                    ) : (
+                        /* TEXT FILTER */
+                        <TextField
+                            size="small"
+                            label="Value"
+                            value={filterValue}
+                            onChange={(e) => {
+                                setFilterValue(e.target.value);
+                                setPage(0);
+                            }}
+                            disabled={!filterKey}
+                            fullWidth
+                            InputProps={{
+                                endAdornment: filterValue ? (
+                                    <InputAdornment position="end">
+                                        <IconButton
+                                            size="small"
+                                            onClick={() => {
+                                                setFilterValue("");
+                                                setPage(0);
+                                            }}
+                                        >
+                                            <ClearIcon />
+                                        </IconButton>
+                                    </InputAdornment>
+                                ) : undefined,
+                            }}
+                        />
+                    )}
                 </Stack>
             )}
 
