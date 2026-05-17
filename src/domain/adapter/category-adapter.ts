@@ -1,5 +1,6 @@
 import CategoryClient from "../../api/category-client";
 import { Category } from "../model/category";
+import { Recipe } from "../model/recipe";
 import { ICategoryRepository } from "../repository/category-repository";
 
 export default class CategoryAdapter implements ICategoryRepository {
@@ -27,6 +28,10 @@ export default class CategoryAdapter implements ICategoryRepository {
 
     async removeCategory(id: string): Promise<void> {
         return await this.api.removeCategory(id);
+    }
+
+    async getRecipes(id: string): Promise<Recipe[]> {
+        return await this.api.getRecipes(id);
     }
     
 }

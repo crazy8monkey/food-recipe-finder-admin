@@ -1,4 +1,5 @@
 import { Category } from "../model/category";
+import { Recipe } from "../model/recipe";
 
 export interface ICategoryRepository {
     getCategories(): Promise<Category[]>;
@@ -6,4 +7,5 @@ export interface ICategoryRepository {
     createCategory(data: Category): Promise<Category>;
     updateCategory(id:string, data: Category): Promise<Category>;
     removeCategory(id: string): Promise<void>;
+    getRecipes(id: string): Promise<Recipe[]>;
 }

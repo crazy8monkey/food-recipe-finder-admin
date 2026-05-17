@@ -26,8 +26,6 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
             item => item.ingredient_id === ingredient_id
         );
 
-        console.log("selectedNutrition => ", selectedNutrition);
-
         if (!selectedNutrition) {
             console.warn(`Nutrition with id ${ingredient_id} not found.`);
             return;

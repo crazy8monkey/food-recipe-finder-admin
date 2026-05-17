@@ -1,5 +1,6 @@
 import BaseAPIClient from "./base-client";
 import { Category } from "../domain/model/category";
+import { Recipe } from "../domain/model/recipe";
 
 export default class CategoryClient extends BaseAPIClient<any> {
     constructor() {
@@ -25,4 +26,8 @@ export default class CategoryClient extends BaseAPIClient<any> {
     async removeCategory(id: string): Promise<void> {
         return await this.delete(`/${id}`);
     }   
+
+    async getRecipes(id: string): Promise<Recipe[]> {
+        return await this.get<Recipe[]>(`/${id}/recipes`).then((response) => response.data);
+    }
 }

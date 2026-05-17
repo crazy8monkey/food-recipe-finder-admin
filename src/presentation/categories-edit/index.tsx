@@ -23,6 +23,11 @@ import CategoryClient from '../../api/category-client';
 import { SnackBarContext } from '../../context/snackbar';
 import { useGetCategory } from '../../domain/use-case/category/use-get-category';
 import { useSaveCategory } from '../../domain/use-case/category/use-save-category';
+import { useGetCategoryRecipes } from '../../domain/use-case/category/use-get-category-recipes';
+import RecipeLine from './recipe-line';
+import { Recipe } from '../../domain/model/recipe';
+import { useGetCategories } from '../../domain/use-case/category/use-get-categories';
+import { Category } from '../../domain/model/category';
 
 const CategoriesEdit = () => {
     
@@ -35,7 +40,10 @@ const CategoriesEdit = () => {
     }, [])
 
     const currentCategory = useGetCategory(categoryAdapter, params.category_id);
+    const currentRecipes = useGetCategoryRecipes(categoryAdapter, params.category_id);
+    const categoryList = useGetCategories(categoryAdapter)
     const { mutateAsync: updateCategory} = useSaveCategory(categoryAdapter)
+    const [selectableCatories, setSelectableCatories] = useState<Category[]>([])
 
     const [name, setName] = useState<string>('');
 
@@ -44,6 +52,14 @@ const CategoriesEdit = () => {
             setName(currentCategory.data.name);
         }
     }, [currentCategory.data])
+
+
+    useEffect(() => {
+        if(categoryList.data && params.category_id) {
+            const filteredCatories = categoryList.data.filter(category => category.category_id !== params.category_id);
+            setSelectableCatories(filteredCatories);
+        }
+    }, [categoryList.data, params.category_id])
     
     const saveCategory = useCallback(async() => {
         if(params.category_id) {
@@ -82,20 +98,6 @@ const CategoriesEdit = () => {
                                 value={name}
                                 onChange={(evt) => setName(evt.target.value)}
                                 variant='outlined' />
-                            {/* 
-                            <Box>
-                                Analyze Recipes from this Category?
-                                <Radio
-                                    checked={category.analyze_category === true}
-                                    onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
-                                    value={true}
-                                /> Yes
-                                <Radio
-                                    checked={category.analyze_category === false}
-                                    onChange={(evt) => handleCategoryChange(evt.target.value, 'analyze_category')}
-                                    value={false}
-                                /> No
-                            </Box> */}
                         </CardContent>
                         <CardActions>
                             <Button onClick={saveCategory} variant="text">Save</Button>
@@ -103,11 +105,27 @@ const CategoriesEdit = () => {
                     </Card>
                 }
 
-                {/* {category.analyze_category === true &&
-                    <Box style={{margin: '15px 0px 0px 0px'}}>
-                        <AnalyzeCategory category_id={category.id} />
-                    </Box>  
-                }  */}
+                {currentRecipes.isError && 
+                    <div>There is some problem!</div>
+                }
+
+                {currentRecipes.isLoading  &&
+                    <div>Loading...</div>
+                }
+
+                {currentRecipes.data &&    
+                    <Box style={{margin: '15px 0px'}}>
+                        {currentRecipes.data.map((recipe:Recipe) => {
+                            return (
+                                <RecipeLine 
+                                    recipe={recipe} 
+                                    currentCategories={selectableCatories}  
+                                />
+                            )
+                            
+                        })}
+                    </Box>
+                }
             </Box>
         </Container>
     )
