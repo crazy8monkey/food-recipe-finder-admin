@@ -57,6 +57,10 @@ const CategoriesList = () => {
             ),
         },
         { 
+            key: "recipe_count", 
+            label: "Recipe Count"
+        },
+        { 
             key: "remove", 
             label: "",
             align: "right" as const,

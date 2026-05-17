@@ -48,7 +48,7 @@ const CategoriesEdit = () => {
     const currentRecipes = useGetCategoryRecipes(categoryAdapter, params.category_id);
     const categoryList = useGetCategories(categoryAdapter)
     const { mutateAsync: updateCategory} = useSaveCategory(categoryAdapter)
-    const { mutateAsync: switchRecipeAsync } = useSwitchRecipeCategory(categoryAdapter)
+    const { mutateAsync: switchRecipeAsync } = useSwitchRecipeCategory(categoryAdapter, params.category_id as string)
     const [selectableCatories, setSelectableCatories] = useState<Category[]>([])
 
     const [name, setName] = useState<string>('');

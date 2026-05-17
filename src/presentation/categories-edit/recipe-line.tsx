@@ -21,19 +21,19 @@ const RecipeLine = (props: RecipeLineProps) => {
 
     const saveCategory = useCallback(async() => {
         if(current_category) {
+            const selectedCategory = currentCategories.find(category => category.name === newCategory);
             await switchRecipe({
-                current_category,
                 recipe_id: recipe.recipe_id as string,
-                category_id: newCategory
+                category_id: selectedCategory?.category_id as string
             })
         }
             
-    }, [newCategory, recipe.recipe_id, current_category, switchRecipe]);
+    }, [newCategory, currentCategories, recipe.recipe_id, current_category, switchRecipe]);
 
     return (
         <Box className="recipeLine">
             <Box className="name">
-                {recipe.name} {recipe.url !== "" && recipe.url !== null && <Link to={recipe.url}></Link>} 
+                {recipe.name} <Link to={recipe.url} style={{color: 'black'}} target="_blank">{recipe.url}</Link> 
             </Box>
             <Box className="categoryDropDown">
                 <Autocomplete
