@@ -1,5 +1,5 @@
 import BaseAPIClient from "./base-client";
-import { Category } from "../domain/model/category";
+import { Category, SwitchCategory } from "../domain/model/category";
 import { Recipe } from "../domain/model/recipe";
 
 export default class CategoryClient extends BaseAPIClient<any> {
@@ -29,5 +29,9 @@ export default class CategoryClient extends BaseAPIClient<any> {
 
     async getRecipes(id: string): Promise<Recipe[]> {
         return await this.get<Recipe[]>(`/${id}/recipes`).then((response) => response.data);
+    }
+
+    async switchRecipe(id: string, payload: SwitchCategory): Promise<Recipe> {
+        return await this.put<Recipe>(`/${id}/recipes`, payload).then((response) => response.data);
     }
 }

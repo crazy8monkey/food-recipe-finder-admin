@@ -14,9 +14,8 @@ import {
     TextField,
     Button,
     Container,
-    Card,
-    CardContent,
-    CardActions
+    Tab,
+    Tabs
 } from '@mui/material'
 import CategoryAdapter from '../../domain/adapter/category-adapter';
 import CategoryClient from '../../api/category-client';
@@ -28,12 +27,18 @@ import RecipeLine from './recipe-line';
 import { Recipe } from '../../domain/model/recipe';
 import { useGetCategories } from '../../domain/use-case/category/use-get-categories';
 import { Category } from '../../domain/model/category';
+import CustomTabPanel from '../components/tab-panel';
+import { useSwitchRecipeCategory } from '../../domain/use-case/category/use-switch-recipe-category';
 
 const CategoriesEdit = () => {
     
     const params = useParams()
 
-    const { setMessage } = useContext(SnackBarContext)
+    const { setMessage } = useContext(SnackBarContext);
+    const [tabIndex, setTabIndex] = useState(0);
+    const handleTabChange = (event: unknown, newValue: number) => {
+        setTabIndex(newValue);
+    };
 
     const categoryAdapter = useMemo(() => {
         return new CategoryAdapter(new CategoryClient());
@@ -43,6 +48,7 @@ const CategoriesEdit = () => {
     const currentRecipes = useGetCategoryRecipes(categoryAdapter, params.category_id);
     const categoryList = useGetCategories(categoryAdapter)
     const { mutateAsync: updateCategory} = useSaveCategory(categoryAdapter)
+    const { mutateAsync: switchRecipeAsync } = useSwitchRecipeCategory(categoryAdapter)
     const [selectableCatories, setSelectableCatories] = useState<Category[]>([])
 
     const [name, setName] = useState<string>('');
@@ -79,18 +85,24 @@ const CategoriesEdit = () => {
             <Box style={{margin: '15px 0px'}}>
                 <Link to='/categories'>Categories</Link> &gt; Categories
             </Box>
-            <Box style={{margin: '15px 0px'}}>
-                {currentCategory.isError && 
-                    <div>There is some problem!</div>
-                }
+            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                    <Tab label="Category"/>
+                    <Tab label="Recipes"/>
+                </Tabs>
+            </Box>
+            <CustomTabPanel value={tabIndex} index={0}>
+                <Box style={{margin: '15px 0px'}}>
+                    {currentCategory.isError && 
+                        <div>There is some problem!</div>
+                    }
 
-                {currentCategory.isLoading  &&
-                    <div>Loading...</div>
-                }
+                    {currentCategory.isLoading  &&
+                        <div>Loading...</div>
+                    }
 
-                {currentCategory.data &&
-                    <Card variant="outlined">
-                        <CardContent>
+                    {currentCategory.data &&
+                        <>
                             <TextField 
                                 label="Category Name" 
                                 name='category'
@@ -98,35 +110,38 @@ const CategoriesEdit = () => {
                                 value={name}
                                 onChange={(evt) => setName(evt.target.value)}
                                 variant='outlined' />
-                        </CardContent>
-                        <CardActions>
                             <Button onClick={saveCategory} variant="text">Save</Button>
-                        </CardActions>
-                    </Card>
-                }
+                        </>                    
+                    }
+                </Box>
+            </CustomTabPanel>
+            <CustomTabPanel value={tabIndex} index={1}>
+                <Box style={{margin: '15px 0px'}}>                
+                    {currentRecipes.isError && 
+                        <div>There is some problem!</div>
+                    }
 
-                {currentRecipes.isError && 
-                    <div>There is some problem!</div>
-                }
+                    {currentRecipes.isLoading  &&
+                        <div>Loading...</div>
+                    }
 
-                {currentRecipes.isLoading  &&
-                    <div>Loading...</div>
-                }
-
-                {currentRecipes.data &&    
-                    <Box style={{margin: '15px 0px'}}>
-                        {currentRecipes.data.map((recipe:Recipe) => {
-                            return (
-                                <RecipeLine 
-                                    recipe={recipe} 
-                                    currentCategories={selectableCatories}  
-                                />
-                            )
-                            
-                        })}
-                    </Box>
-                }
-            </Box>
+                    {currentRecipes.data &&    
+                        <Box style={{margin: '15px 0px'}}>
+                            {currentRecipes.data.map((recipe:Recipe) => {
+                                return (
+                                    <RecipeLine 
+                                        recipe={recipe}
+                                        currentCategories={selectableCatories}
+                                        current_category={params.category_id} 
+                                        switchRecipe={switchRecipeAsync}
+                                    />
+                                )
+                            })}
+                        </Box>
+                    }
+                </Box>
+            </CustomTabPanel>
+            
         </Container>
     )
 }

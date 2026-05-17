@@ -13,3 +13,9 @@ export interface CategoryItem {
     name: string;
     analyze_category: boolean;
 }
+
+export interface SwitchCategory {
+    current_category: string;
+    recipe_id: string;
+    category_id: string;
+}

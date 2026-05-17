@@ -1,4 +1,4 @@
-import { Category } from "../model/category";
+import { Category, SwitchCategory } from "../model/category";
 import { Recipe } from "../model/recipe";
 
 export interface ICategoryRepository {
@@ -8,4 +8,5 @@ export interface ICategoryRepository {
     updateCategory(id:string, data: Category): Promise<Category>;
     removeCategory(id: string): Promise<void>;
     getRecipes(id: string): Promise<Recipe[]>;
+    switchRecipe(id: string, payload: SwitchCategory): Promise<Recipe>
 }

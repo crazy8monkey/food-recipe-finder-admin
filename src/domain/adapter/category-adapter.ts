@@ -1,5 +1,5 @@
 import CategoryClient from "../../api/category-client";
-import { Category } from "../model/category";
+import { Category, SwitchCategory } from "../model/category";
 import { Recipe } from "../model/recipe";
 import { ICategoryRepository } from "../repository/category-repository";
 
@@ -33,5 +33,8 @@ export default class CategoryAdapter implements ICategoryRepository {
     async getRecipes(id: string): Promise<Recipe[]> {
         return await this.api.getRecipes(id);
     }
-    
+
+    async switchRecipe(id: string, payload: SwitchCategory): Promise<Recipe> {
+        return await this.api.switchRecipe(id, payload);
+    }
 }
