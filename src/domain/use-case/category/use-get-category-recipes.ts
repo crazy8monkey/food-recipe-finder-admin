@@ -1,6 +1,5 @@
 import { useQuery, UseQueryResult } from '@tanstack/react-query';
 import { ICategoryRepository } from '../../repository/category-repository';
-import { Category } from '../../model/category';
 import { Recipe } from '../../model/recipe';
 
 export const useGetCategoryRecipes = (
