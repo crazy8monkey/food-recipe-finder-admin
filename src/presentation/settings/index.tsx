@@ -29,6 +29,7 @@ import { useImportRecipes } from '../../domain/use-case/settings/use-import-reci
 import { useRemoveRecipeRequest } from '../../domain/use-case/requests/use-remove-request';
 import { Recipe } from '../../domain/model/recipe';
 import { useAlgoliaImportSearchLogs } from '../../domain/use-case/settings/use-algolia-import-search-results';
+import { useAlgoliaImportCategories } from '../../domain/use-case/settings/use-algolia-import-categories';
 
 
 const VisuallyHiddenInput = styled('input')({
@@ -71,6 +72,7 @@ const Settings = () => {
     const { mutateAsync: acceptRecipeRequestAsync } = useSaveRecipeRequest(recipeRequestAdapter);
     const { mutateAsync: importIngredientsAsync } = useAlgoliaImportIngredints(algoliaAdapter);
     const { mutateAsync: importRecipesAsync } = useAlgoliaImportRecipes(algoliaAdapter);
+    const { mutateAsync: importCategoriesAsync } = useAlgoliaImportCategories(algoliaAdapter);
     const { mutateAsync: importAlgoliaLogs } = useAlgoliaImportSearchLogs(algoliaAdapter);
     const { mutateAsync: importRecipeFile } = useImportRecipes(importAdapter);
 
@@ -95,6 +97,11 @@ const Settings = () => {
         const ingredienUploadResult:AlgoliaResponse = await importRecipesAsync();
         setMessage(ingredienUploadResult.message);
     }, [importRecipesAsync, setMessage]);
+
+    const importAlgoliaCategories = useCallback(async() => {
+        const categoriesUploadResult:AlgoliaResponse = await importCategoriesAsync();
+        setMessage(categoriesUploadResult.message);
+    }, [importCategoriesAsync, setMessage]);
 
     const importAlgoliaSearchLogs = useCallback(async() => {
         const ingredienUploadResult:any = await importAlgoliaLogs();
@@ -142,6 +149,7 @@ const Settings = () => {
             <CustomTabPanel value={tabIndex} index={1}>
                 <Button onClick={importAlgoliaIngredients}>IMPORT INGREDIENTS</Button>
                 <Button onClick={importAlgoliaRecipes}>IMPORT RECIPES</Button>
+                <Button onClick={importAlgoliaCategories}>IMPORT CATEGORIES</Button>
                 <Button onClick={importAlgoliaSearchLogs}>IMPORT Search Results</Button>
             </CustomTabPanel>
             <CustomTabPanel value={tabIndex} index={2}>
