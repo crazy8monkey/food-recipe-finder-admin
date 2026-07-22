@@ -1,0 +1,13 @@
+import { Blog } from "../domain/model/blog";
+import BaseAPIClient from "./base-client";
+
+export default class BlogClient extends BaseAPIClient<any> {
+    constructor() {
+        super('/blog')
+    }
+    
+    async getPosts(): Promise<Blog[]> {
+        return await this.get<Blog[]>('').then((response) => response.data);
+    }
+
+}

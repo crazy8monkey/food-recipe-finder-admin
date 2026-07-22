@@ -40,8 +40,14 @@ const drawerMenu = () => {
     {
       url: '/contacts',
       name: 'Contacts'
+    },
+    {
+      url: '/blog',
+      name: 'Blog'
     }
   ]
+
+  
   
   return (
     <>
