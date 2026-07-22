@@ -22,4 +22,8 @@ export default class BlogClient extends BaseAPIClient<any> {
         return await this.put<Blog>(`/${slug}`, post).then((response) => response.data);
     }
 
+    async removePost(slug:string): Promise<void> {
+        return await this.delete(`/${slug}`);
+    }
+
 }

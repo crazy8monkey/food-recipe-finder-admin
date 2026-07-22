@@ -2,24 +2,29 @@ import { Box, Button, Container, IconButton, Typography } from "@mui/material";
 import PaginationContainer from "../components/pagination-container";
 import { Blog } from "../../domain/model/blog";
 import { Link } from "react-router-dom";
-import { useCallback, useMemo } from "react";
+import { useCallback, useContext, useMemo } from "react";
 import DeleteIcon from '@mui/icons-material/Delete';
 import BlogAdapter from "../../domain/adapter/blog-adapter";
 import BlogClient from "../../api/blog-client";
 import { useGetBlogPosts } from "../../domain/use-case/blog/use-get-blog-posts";
+import { useRemoveBlogPost } from "../../domain/use-case/blog/use-delete-blog-post";
+import { SnackBarContext } from "../../context/snackbar";
 
 const BlogList = () => {
+
+    const { setMessage } = useContext(SnackBarContext);
 
     const blogAdapter = useMemo(() => {
         return new BlogAdapter(new BlogClient());
     }, []);
 
-    const blogList = useGetBlogPosts(blogAdapter)
+    const blogList = useGetBlogPosts(blogAdapter);
+    const { mutateAsync: removeBlogPostAsync } = useRemoveBlogPost(blogAdapter)
 
-    const removeBlog = useCallback(async(recipeId: string) => {
-        //await removeRecipeAsync(recipeId);     
-        //setMessage("Recipe Removed");
-    }, [])
+    const removeBlog = useCallback(async(slug: string) => {
+        await removeBlogPostAsync(slug);     
+        setMessage("Blog Post Removed");
+    }, [setMessage, removeBlogPostAsync])
 
     const columns = [  
         { 

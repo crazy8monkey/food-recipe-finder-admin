@@ -24,4 +24,8 @@ export default class BlogAdapter implements IBlogRepository {
     async updatePost(slug: string, post: Blog): Promise<Blog> {
         return await this.api.updatePost(slug, post);
     }
+
+    async removePost(slug: string): Promise<void> {
+        return await this.api.removePost(slug);
+    }
 }

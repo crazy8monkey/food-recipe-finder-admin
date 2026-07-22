@@ -21,7 +21,7 @@ import { useSaveCategory } from '../../domain/use-case/category/use-save-categor
 
 const CategoriesList = () => {
 
-    const { setMessage } = useContext(SnackBarContext)
+    const { setMessage } = useContext(SnackBarContext);
 
     const categoryAdapter = useMemo(() => {
         return new CategoryAdapter(new CategoryClient());
