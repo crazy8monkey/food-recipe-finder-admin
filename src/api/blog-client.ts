@@ -10,4 +10,16 @@ export default class BlogClient extends BaseAPIClient<any> {
         return await this.get<Blog[]>('').then((response) => response.data);
     }
 
+    async getPost(slug: string): Promise<Blog> {
+        return await this.get<Blog>(`/${slug}`).then((response) => response.data);
+    }
+
+    async newPost(post: Blog): Promise<Blog> {
+        return await this.post<Blog>('', post).then((response) => response.data);
+    }
+
+    async updatePost(slug:string, post: Blog): Promise<Blog> {
+        return await this.put<Blog>(`/${slug}`, post).then((response) => response.data);
+    }
+
 }

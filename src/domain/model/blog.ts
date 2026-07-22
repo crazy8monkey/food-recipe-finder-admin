@@ -1,4 +1,4 @@
 export interface Blog {
-    slug: string;
+    slug?: string;
     title: string;
 }

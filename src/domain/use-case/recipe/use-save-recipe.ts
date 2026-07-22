@@ -10,7 +10,6 @@ export const useSaveRecipe = (
 
     return useMutation({
         mutationFn: async (data: SaveRecipe): Promise<void> => {
-            console.log("saved data => ", data);
             if (data.recipe_id) {
                 await repository.updateRecipe(data.recipe_id, data);
             } else {

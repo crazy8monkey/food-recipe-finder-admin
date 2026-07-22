@@ -18,6 +18,7 @@ import { SnackBarContext } from './context/snackbar';
 import Settings from './presentation/settings';
 import AccountsList from './presentation/accounts-list';
 import BlogList from './presentation/blog-list';
+import BlogPost from './presentation/blog-post';
 
 function App() {
   const [message, setMessage] = useState<string>("");
@@ -92,6 +93,16 @@ function App() {
         <Route path="/blog" element={
           <GuardedRoute>
             <BlogList />
+          </GuardedRoute>
+        }/>
+        <Route path="/blog/add" element={
+          <GuardedRoute>
+            <BlogPost />
+          </GuardedRoute>
+        }/>
+        <Route path="/blog/edit/:slug" element={
+          <GuardedRoute>
+            <BlogPost />
           </GuardedRoute>
         }/>
       </Routes>
