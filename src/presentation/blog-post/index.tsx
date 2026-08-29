@@ -1,12 +1,32 @@
 import { useParams } from "react-router-dom";
 import { Blog } from "../../domain/model/blog";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { Box, Button, Container, TextField, Typography } from "@mui/material";
+import { Box, Button, Checkbox, Container, TextField, Typography } from "@mui/material";
 import { SnackBarContext } from "../../context/snackbar";
 import { useSaveBlogPost } from "../../domain/use-case/blog/use-save-blog-post";
 import BlogAdapter from "../../domain/adapter/blog-adapter";
 import BlogClient from "../../api/blog-client";
 import { useGetBlogPost } from "../../domain/use-case/blog/use-get-blog-post";
+import { CKEditor } from "@ckeditor/ckeditor5-react";
+import {
+    ClassicEditor,
+    Essentials,
+    Paragraph,
+    Bold,
+    Italic,
+    Underline,
+    Link,
+    List,
+    Heading,
+    Image,
+    ImageToolbar,
+    ImageUpload,
+    Table,
+    TableToolbar
+} from "ckeditor5";
+
+import "ckeditor5/ckeditor5.css";
+
 
 const BlogPost = () => {
     const params = useParams();
@@ -17,7 +37,10 @@ const BlogPost = () => {
     }, []);
 
     const [blog, setBlog] = useState<Blog>({
-        title: ""
+        title: "",
+        description: "",
+        text: "",
+        visible: false
     });
     const getBlogPost = useGetBlogPost(blogAdapter, params.slug);
 
@@ -49,19 +72,93 @@ const BlogPost = () => {
     return (
         <Container>
             <Typography variant='h2'>{params.slug ? "Edit" : "Add"} Blog Post</Typography>
+            <Box style={{margin: '15px 0px'}}>
+                <Checkbox
+                    checked={blog.visible}
+                    onChange={(evt) => {
+                        const currentBlog = {...blog}
+                        currentBlog.visible = evt.target.checked ? true : false
+                        setBlog(currentBlog);
+                    }}
+                /> Visible                
+            </Box>
             <Box style={{padding:'20px 0px 0px 0px'}}>
                 <Box style={{margin: '15px 0px'}}>
                     <TextField 
                         label="Post" 
-                        name='name'
+                        name='title'
                         fullWidth
                         value={blog.title}
                         onChange={(evt) => {
-                            const currentRecipe = {...blog};
-                            currentRecipe.title = evt.target.value;
-                            setBlog(currentRecipe)
+                            const currentBlog = {...blog};
+                            currentBlog.title = evt.target.value;
+                            setBlog(currentBlog)
                         }}
                         variant='outlined' 
+                    />
+                </Box>
+                <Box>
+                    <div>Post Description</div>
+                    <textarea 
+                        value={blog.description}
+                        onChange={(evt) => {
+                            const currentBlog = {...blog};
+                            currentBlog.description = evt.target.value;
+                            setBlog(currentBlog)
+                        }}
+                    />
+                </Box>
+                <Box>
+                    <div>Post Content</div>
+                    <CKEditor
+                        editor={ClassicEditor}
+                        data={blog?.text ?? ""}
+                        config={{
+                            licenseKey: "GPL",
+                            plugins: [
+                                Link, Essentials, Paragraph,
+                                Bold, Italic, Underline,
+                                List, Heading, Image,
+                                ImageToolbar, ImageUpload, Table,
+                                TableToolbar
+                            ],
+                            toolbar: [ 
+                                "undo", "redo", "|",
+                                "heading", "|",
+                                "bold", "italic", "underline", "|",
+                                "link", "bulletedList", "numberedList"
+                            ],
+                            image: {
+                                toolbar: [
+                                    "imageTextAlternative",
+                                    "imageStyle:inline",
+                                    "imageStyle:block"
+                                ]
+                            },
+                            table: {
+                                contentToolbar: [
+                                    "tableColumn",
+                                    "tableRow",
+                                    "mergeTableCells"
+                                ]
+                            },
+                            link: {
+                                addTargetToExternalLinks: true,
+                                defaultProtocol: "https://"
+                            }
+                        }}
+                        onChange={(event, editor) => {
+                            const data = editor.getData();
+
+                            setBlog(prev => {
+                                if (!prev) return prev;
+
+                                return {
+                                    ...prev,
+                                    text: data
+                                };
+                            });
+                        }}
                     />
                 </Box>
                 <Button onClick={submitBlogPost} variant="text">Save</Button>        
