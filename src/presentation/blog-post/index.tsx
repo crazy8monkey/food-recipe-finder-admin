@@ -82,7 +82,7 @@ const BlogPost = () => {
                     }}
                 /> Visible                
             </Box>
-            <Box style={{padding:'20px 0px 0px 0px'}}>
+            <Box style={{padding:'0px 0px 0px 0px'}}>
                 <Box style={{margin: '15px 0px'}}>
                     <TextField 
                         label="Post" 
