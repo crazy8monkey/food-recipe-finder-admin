@@ -15,7 +15,7 @@ export const useSaveBlogPost = (
             } else {
                 const newBlogPost = await repository.newPost(data);
                 if (!newBlogPost) return;
-                navigate(`/blog/edit/${newBlogPost.slug}`);
+                navigate(`/blog/edit/${newBlogPost.blogger_id}`);
             }
         },
         

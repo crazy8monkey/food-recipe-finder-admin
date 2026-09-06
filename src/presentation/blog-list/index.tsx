@@ -34,7 +34,7 @@ const BlogList = () => {
             label: "Post",
             filterable: true,
             render: (row: Blog) => (
-                <Link to={`/blog/edit/${row.slug}`}>
+                <Link to={`/blog/edit/${row.blogger_id}`}>
                     {row.title}
                 </Link>
             ),

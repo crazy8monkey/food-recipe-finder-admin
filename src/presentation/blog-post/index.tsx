@@ -22,7 +22,8 @@ import {
     ImageToolbar,
     ImageUpload,
     Table,
-    TableToolbar
+    TableToolbar,
+    HorizontalLine
 } from "ckeditor5";
 
 import "ckeditor5/ckeditor5.css";
@@ -37,6 +38,7 @@ const BlogPost = () => {
     }, []);
 
     const [blog, setBlog] = useState<Blog>({
+        blogger_id: "",
         title: "",
         description: "",
         text: "",
@@ -120,13 +122,14 @@ const BlogPost = () => {
                                 Bold, Italic, Underline,
                                 List, Heading, Image,
                                 ImageToolbar, ImageUpload, Table,
-                                TableToolbar
+                                TableToolbar, HorizontalLine
                             ],
                             toolbar: [ 
                                 "undo", "redo", "|",
                                 "heading", "|",
                                 "bold", "italic", "underline", "|",
-                                "link", "bulletedList", "numberedList"
+                                "link", "bulletedList", "numberedList", "|",
+                                "horizontalLine"
                             ],
                             image: {
                                 toolbar: [
