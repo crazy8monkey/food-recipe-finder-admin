@@ -9,6 +9,8 @@ import BlogClient from "../../api/blog-client";
 import { useGetBlogPosts } from "../../domain/use-case/blog/use-get-blog-posts";
 import { useRemoveBlogPost } from "../../domain/use-case/blog/use-delete-blog-post";
 import { SnackBarContext } from "../../context/snackbar";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye } from '@fortawesome/free-solid-svg-icons';
 
 const BlogList = () => {
 
@@ -35,6 +37,16 @@ const BlogList = () => {
                 <Link to={`/blog/edit/${row.slug}`}>
                     {row.title}
                 </Link>
+            ),
+        },
+         { 
+            key: "visible", 
+            label: "Visible",
+            filterable: true,
+            render: (row: Blog) => row.visible && (
+                <div style={{fontSize:'20px', color: '#11b0fb'}}>
+                    <FontAwesomeIcon icon={faEye} />
+                </div>
             ),
         },
         { 
