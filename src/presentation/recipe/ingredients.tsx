@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
 import './styles.scss'
-import IngredientLine from './ingredient-line';
-import { Box } from '@mui/material';
+import { Box, Chip } from '@mui/material';
 import IngredientGrid from './ingredient-grid';
 import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
 import { Ingredient } from '../../domain/model/ingredient';
@@ -65,17 +64,15 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                 />
                 <div className="recipeIngredientList">
                     
-                    <div style={{ width:'100%'}}>
+                    <Box sx={{ width: '100%', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 1, pt: 2 }}>
                         {ingredients.map((ingredient: RecipeIngredient, index) => (
-                            <div style={{ margin: '0px 0px 11px 0px' }} key={index}>
-                                <IngredientLine 
-                                    ingredient={ingredient} 
-                                    index={index} 
-                                    deleteIngredient={deleteIngredient}
-                                />
-                            </div>    
+                            <Chip
+                                key={ingredient.ingredient_id ?? index}
+                                label={ingredient.name}
+                                onDelete={() => deleteIngredient(index)}
+                            />
                         ))}
-                    </div>
+                    </Box>
                     <div className="selectIngredientList">
                         <div style={{ position: 'absolute', top: '50px', bottom: '0px', width: '100%'}}>
                             <IngredientGrid 
