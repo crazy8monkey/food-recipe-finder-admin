@@ -1,115 +1,165 @@
-import { Box, Button, Checkbox, Container, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
-import { ChangeEvent, useCallback, useMemo, useState } from "react";
+import { Box, Button, Checkbox, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
+import { ChangeEvent, KeyboardEvent, useCallback, useContext, useMemo, useState } from "react";
+import AddIcon from "@mui/icons-material/Add";
+import ClearIcon from "@mui/icons-material/Clear";
+import SearchIcon from "@mui/icons-material/Search";
 import IngredientAdapter from "../../domain/adapter/ingredient-adapter";
 import IngredientClient from "../../api/ingredient-client";
 import { useSaveIngredient } from "../../domain/use-case/ingredient/use-save-ingredient";
-import ClearIcon from "@mui/icons-material/Clear";
 import { Ingredient } from "../../domain/model/ingredient";
-
+import { SnackBarContext } from "../../context/snackbar";
 
 interface IngredientGridProperties {
     items: Ingredient[];
     checkedItems: string[];
-    handleToggle:(nutrition_id: string) => void;
+    handleToggle:(ingredient: Ingredient) => void;
+}
+
+// Exact matches first, then names starting with the search, then the rest
+const matchRank = (name: string, search: string) => {
+    const lowerName = name.toLowerCase();
+    if (lowerName === search) return 0;
+    return lowerName.startsWith(search) ? 1 : 2;
 }
 
 const IngredientGrid = (props: IngredientGridProperties) => {
     
     const { items, checkedItems, handleToggle } = props;
+    const { setMessage } = useContext(SnackBarContext);
 
     const ingredientAdapter = useMemo(() => {
         return new IngredientAdapter(new IngredientClient());
     }, [])
 
-    const { mutateAsync: saveNutritionAsync} = useSaveIngredient(ingredientAdapter)
+    const { mutateAsync: saveIngredientAsync, isPending } = useSaveIngredient(ingredientAdapter)
 
-    
     const [filterText, setFilterText] = useState("");
+    const newName = filterText.trim();
+    const search = newName.toLowerCase();
 
-    const filteredItems: Ingredient[] = items.filter((item: Ingredient) =>
-        item.name.toLowerCase().includes(filterText.toLowerCase())
-    );
+    const filteredItems = useMemo(() => items
+        .filter((item) => item.name.toLowerCase().includes(search))
+        .sort((a, b) =>
+            matchRank(a.name, search) - matchRank(b.name, search) || a.name.localeCompare(b.name)
+        ), [items, search]);
+
+    const checkedIds = useMemo(() => new Set(checkedItems), [checkedItems]);
+    const isChecked = (item: Ingredient) => checkedIds.has(item.ingredient_id as string);
+
+    // An empty list means the ingredients have not loaded, so we can't tell what is new
+    const canCreate = search !== "" && items.length > 0
+        && !items.some((item) => item.name.trim().toLowerCase() === search);
 
     const handleAddNew = useCallback(async() => {
-        await saveNutritionAsync({ 
-            name: filterText, 
-            affiliate_link: ''
-        });      
-    },[filterText, saveNutritionAsync]);
+        try {
+            const created = await saveIngredientAsync({ 
+                name: newName, 
+                affiliate_link: ''
+            });
+            if (created?.ingredient_id) {
+                handleToggle({ ...created, name: newName });
+            }
+            setFilterText("");
+        } catch (err: any) {
+            setMessage(err.response?.data?.detail ?? "Unable to add ingredient");
+        }
+    },[newName, saveIngredientAsync, handleToggle, setMessage]);
+
+    const handleKeyDown = (evt: KeyboardEvent) => {
+        if (evt.key !== "Enter" || evt.nativeEvent.isComposing || !search) return;
+        evt.preventDefault();
+
+        const topMatch = filteredItems[0];
+        if (topMatch) {
+            if (!isChecked(topMatch)) handleToggle(topMatch);
+            setFilterText("");
+        } else if (canCreate && !isPending) {
+            handleAddNew();
+        }
+    };
 
     return (
-        <Container>
-            <Box sx={{ p: 1 }}>
+        <Box>
+            <Box>
                 <TextField
                     size="small"
                     fullWidth
-                    placeholder="Search…"
+                    label="Find an ingredient"
                     value={filterText}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => setFilterText(e.target.value)}
-                    InputProps={{
-                    endAdornment: filterText ? (
-                        <InputAdornment position="end">
-                            <IconButton onClick={() => setFilterText("")} edge="end" size="small">
-                                <ClearIcon />
-                            </IconButton>
-                        </InputAdornment>
-                    ) : null
+                    onKeyDown={handleKeyDown}
+                    helperText={search
+                        ? `${filteredItems.length} of ${items.length} match. Press Enter to add the top result.`
+                        : "Start typing to see ingredients"}
+                    slotProps={{
+                        input: {
+                            startAdornment: (
+                                <InputAdornment position="start">
+                                    <SearchIcon fontSize="small" />
+                                </InputAdornment>
+                            ),
+                            endAdornment: filterText ? (
+                                <InputAdornment position="end">
+                                    <IconButton aria-label="Clear search" onClick={() => setFilterText("")} edge="end" size="small">
+                                        <ClearIcon fontSize="small" />
+                                    </IconButton>
+                                </InputAdornment>
+                            ) : null
+                        }
                     }}
                 />
-            </Box>
-            <Box sx={{ height: 500, overflow: 'auto' }}>
-                {filteredItems.length > 0 ? (
-                    <List dense component="div" role="list">
-                        {filteredItems.map((value: Ingredient) => {
-                            const labelId = `transfer-list-item-${value.ingredient_id}-label`;
-
-                            return (
-                                <ListItemButton
-                                    key={value.ingredient_id}
-                                    role="listitem"
-                                    onClick={() => handleToggle(value.ingredient_id as string)}
-                                >
-                                    <ListItemIcon>
-                                        <Checkbox
-                                            checked={checkedItems.includes(value.ingredient_id as string)}
-                                            tabIndex={-1}
-                                            disableRipple
-                                            inputProps={{
-                                                'aria-labelledby': labelId,
-                                            }}
-                                        />
-                                    </ListItemIcon>
-                                    <ListItemText id={labelId} primary={value.name as string} />
-                                </ListItemButton>
-                            );
-                        })}
-                    </List>
-                ) : (
-                    <Box
-                        sx={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            height: "100%",
-                            gap: 1
-                        }}
+                {canCreate && (
+                    <Button
+                        fullWidth
+                        variant="outlined"
+                        size="small"
+                        startIcon={<AddIcon />}
+                        disabled={isPending}
+                        onClick={handleAddNew}
+                        sx={{ mt: 1, textTransform: 'none' }}
                     >
-                        <Typography variant="body2" color="text.secondary">
-                            No results found
-                        </Typography>
-                        <Button
-                            variant="contained"
-                            size="small"
-                            onClick={handleAddNew}
-                        >
-                            Add "{filterText}"
-                        </Button>
-                    </Box>
+                        Create "{newName}"
+                    </Button>
                 )}
-            
             </Box>
-        </Container>
+            {search && (
+                <Box sx={{ maxHeight: 420, overflow: 'auto', mt: 1 }}>
+                    {filteredItems.length > 0 ? (
+                        <List dense disablePadding component="div" role="group" aria-label="Ingredients">
+                            {filteredItems.map((item) => {
+                                const checked = isChecked(item);
+
+                                return (
+                                    <ListItemButton
+                                        key={item.ingredient_id}
+                                        role="checkbox"
+                                        aria-checked={checked}
+                                        selected={checked}
+                                        onClick={() => handleToggle(item)}
+                                    >
+                                        <ListItemIcon sx={{ minWidth: 36 }} aria-hidden>
+                                            <Checkbox
+                                                edge="start"
+                                                size="small"
+                                                checked={checked}
+                                                tabIndex={-1}
+                                                disableRipple
+                                                sx={{ p: 0.5 }}
+                                            />
+                                        </ListItemIcon>
+                                        <ListItemText primary={item.name} />
+                                    </ListItemButton>
+                                );
+                            })}
+                        </List>
+                    ) : (
+                        <Typography variant="body2" color="text.secondary" align="center" sx={{ p: 4 }}>
+                            No matching ingredients
+                        </Typography>
+                    )}
+                </Box>
+            )}
+        </Box>
     )   
 }
 

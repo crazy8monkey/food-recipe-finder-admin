@@ -9,7 +9,7 @@ import { UseQueryResult } from '@tanstack/react-query';
 
 interface RecipeIngredientsProperties {
     ingredients: RecipeIngredient[],
-    setIngredients:(list: RecipeIngredient[]) => void;
+    setIngredients: React.Dispatch<React.SetStateAction<RecipeIngredient[]>>;
     recipeId?: string;
     selectedNutritionList: Ingredient[];
     recipeUseQuery: UseQueryResult<Recipe>
@@ -20,33 +20,16 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
     const { recipeId, ingredients, selectedNutritionList, recipeUseQuery, setIngredients } = props;
     
     
-    const handleToggle = useCallback((ingredient_id: string) => {
-        const selectedNutrition = selectedNutritionList.find(
-            item => item.ingredient_id === ingredient_id
+    const handleToggle = useCallback((ingredient: Ingredient) => {
+        const ingredient_id = ingredient.ingredient_id;
+        if (!ingredient_id) return;
+
+        setIngredients(current =>
+            current.some(item => item.ingredient_id === ingredient_id)
+                ? current.filter(item => item.ingredient_id !== ingredient_id)
+                : [...current, { name: ingredient.name, ingredient_id }]
         );
-
-        if (!selectedNutrition) {
-            console.warn(`Nutrition with id ${ingredient_id} not found.`);
-            return;
-        }
-
-        const newIngredients = [...ingredients];
-        const existingIndex = newIngredients.findIndex(
-            ing => ing.ingredient_id === ingredient_id
-        );
-
-        if (existingIndex !== -1) {
-            newIngredients.splice(existingIndex, 1);
-        } else {
-            newIngredients.push({
-                name: selectedNutrition.name,
-                ingredient_id
-            });
-        }
-
-        setIngredients(newIngredients);
-        
-    }, [ingredients, selectedNutritionList, setIngredients]);
+    }, [setIngredients]);
 
     const deleteIngredient = useCallback((index: number) => {
         const currentIngredients = [...ingredients];
@@ -64,7 +47,7 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                 />
                 <div className="recipeIngredientList">
                     
-                    <Box sx={{ width: '100%', display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 1, pt: 2 }}>
+                    <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 1 }}>
                         {ingredients.map((ingredient: RecipeIngredient, index) => (
                             <Chip
                                 key={ingredient.ingredient_id ?? index}
@@ -74,13 +57,11 @@ const RecipeIngredients = (props:RecipeIngredientsProperties) => {
                         ))}
                     </Box>
                     <div className="selectIngredientList">
-                        <div style={{ position: 'absolute', top: '50px', bottom: '0px', width: '100%'}}>
-                            <IngredientGrid 
-                                items={selectedNutritionList}
-                                handleToggle={handleToggle}
-                                checkedItems={ingredients.map((i: RecipeIngredient) => i.ingredient_id)} 
-                            />
-                        </div>
+                        <IngredientGrid 
+                            items={selectedNutritionList}
+                            handleToggle={handleToggle}
+                            checkedItems={ingredients.map((i: RecipeIngredient) => i.ingredient_id)} 
+                        />
                     </div>
                 </div>
             </Box>

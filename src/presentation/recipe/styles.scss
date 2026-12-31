@@ -1,5 +1,11 @@
 .recipeIngredientList {
     display:flex;
+    gap: 24px;
+    margin-top: 16px;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+    }
 }
 
 .ingredientListWrapper {
@@ -8,6 +14,9 @@
 }
 
 .selectIngredientList {
-    position:relative;
-    width: 400px;
+    flex: 0 0 400px;
+
+    @media (max-width: 768px) {
+        flex-basis: auto;
+    }
 }
