@@ -17,6 +17,8 @@ import GuardedRoute from './presentation/components/guarded-route';
 import { SnackBarContext } from './context/snackbar';
 import Settings from './presentation/settings';
 import AccountsList from './presentation/accounts-list';
+import BrandsList from './presentation/brands-list';
+import ViewBrand from './presentation/brand';
 import BlogList from './presentation/blog-list';
 import BlogPost from './presentation/blog-post';
 
@@ -75,6 +77,21 @@ function App() {
             <IngredientEdit />
           </GuardedRoute>
         }/>    
+        <Route path="/brands" element={
+          <GuardedRoute>
+            <BrandsList />
+          </GuardedRoute>
+        }/>
+        <Route path="/brands/add" element={
+          <GuardedRoute>
+            <ViewBrand />
+          </GuardedRoute>
+        }/>
+        <Route path="/brands/:id" element={
+          <GuardedRoute>
+            <ViewBrand />
+          </GuardedRoute>
+        }/>
         <Route path="/search-results" element={
           <GuardedRoute>
             <SearchList />
