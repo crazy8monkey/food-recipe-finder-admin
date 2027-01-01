@@ -1,83 +1,41 @@
 import { Box, Checkbox, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
 
+type RecipeDetails = Pick<Recipe, 'name' | 'image' | 'url' | 'attribution' | 'visible'>;
+
 interface RecipeDetailProperties {
-    recipe: Recipe;
-    setRecipe: (recipe:Recipe) => void;
+    recipe: RecipeDetails;
+    updateRecipe: (changes: Partial<RecipeDetails>) => void;
 }
 
-const RecipeDetail = (props: RecipeDetailProperties) => {
-    const { recipe, setRecipe } = props;
+const textFields = [
+    { key: 'name', label: 'Recipe Name' },
+    { key: 'image', label: 'Recipe Image URL' },
+    { key: 'url', label: 'Recipe URL' },
+    { key: 'attribution', label: 'Attribution' }
+] as const;
 
+const RecipeDetail = ({ recipe, updateRecipe }: RecipeDetailProperties) => {
     return (
         <>
             <Box style={{margin: '15px 0px'}}>
                 <Checkbox
                     checked={recipe.visible}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe}
-                        currentRecipe.visible = evt.target.checked ? true : false
-                        console.log("currentRecipe.visible => ", currentRecipe.visible)
-                        setRecipe(currentRecipe);
-                    }}
-                /> Visible                
+                    onChange={(evt) => updateRecipe({ visible: evt.target.checked })}
+                /> Visible
             </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                    label="Recipe Name" 
-                    name='name'
-                    fullWidth
-                    value={recipe.name}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe};
-                        currentRecipe.name = evt.target.value;
-                        setRecipe(currentRecipe)
-                    }}
-                    variant='outlined' 
-                />
-            </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                    label="Recipe Image URL" 
-                    name='recipe_image'
-                    fullWidth
-                    value={recipe.image}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe};
-                        currentRecipe.image = evt.target.value;
-                        setRecipe(currentRecipe)
-                    }}
-                    variant='outlined' 
-                />
-            </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                    label="Recipe URL" 
-                    name='url'
-                    fullWidth
-                    value={recipe.url}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe};
-                        currentRecipe.url = evt.target.value;
-                        setRecipe(currentRecipe)
-                    }}
-                    variant='outlined' 
-                />
-            </Box>
-            <Box style={{margin: '15px 0px'}}>
-                <TextField 
-                    label="Attribution" 
-                    name='attribution'
-                    fullWidth
-                    value={recipe.attribution}
-                    onChange={(evt) => {
-                        const currentRecipe = {...recipe};
-                        currentRecipe.attribution = evt.target.value;
-                        setRecipe(currentRecipe)
-                    }}
-                    variant='outlined' 
-                />
-            </Box>
+            {textFields.map(({ key, label }) => (
+                <Box key={key} style={{margin: '15px 0px'}}>
+                    <TextField
+                        label={label}
+                        name={key}
+                        fullWidth
+                        value={recipe[key] ?? ''}
+                        onChange={(evt) => updateRecipe({ [key]: evt.target.value })}
+                        variant='outlined'
+                    />
+                </Box>
+            ))}
         </>
     )
 }

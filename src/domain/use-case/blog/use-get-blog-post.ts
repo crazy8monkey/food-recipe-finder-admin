@@ -8,13 +8,8 @@ export const useGetBlogPost = (
 ): UseQueryResult<Blog> => {
     return useQuery({
         queryKey:['blog-post', id],
-        queryFn:() => {
-            if(id) {
-                return repository.getPost(id)
-            }
-        },
+        queryFn:() => repository.getPost(id as string),
         staleTime: 1000,
         enabled: !!id
     })
 }
-

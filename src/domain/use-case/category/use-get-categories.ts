@@ -11,4 +11,3 @@ export const useGetCategories = (
         staleTime: 1000
     })
 }
-

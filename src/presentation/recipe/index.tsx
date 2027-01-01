@@ -1,120 +1,86 @@
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import './styles.scss'
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { SnackBarContext } from '../../context/snackbar';
-import RecipeAdapter from '../../domain/adapter/recipe-adapter';
-import RecipeClient from '../../api/recipe-client';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
+import { Box, Button, Container, Typography } from '@mui/material';
+import { ingredientRepository, recipeRepository } from '../../repositories';
 import { useGetRecipe } from '../../domain/use-case/recipe/use-get-recipe';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
-import { Recipe, RecipeIngredient, SaveRecipe } from '../../domain/model/recipe';
-import { Ingredient } from '../../domain/model/ingredient';
 import { useSaveRecipe } from '../../domain/use-case/recipe/use-save-recipe';
-import { Box, Button, Container, Typography } from '@mui/material';
+import { Recipe, RecipeIngredient } from '../../domain/model/recipe';
+import { toggleIngredient } from '../../domain/services/toggle-ingredient';
+import { useRunAction } from '../hooks/use-run-action';
 import RecipeDetail from './detail';
 import Categories from './categories';
 import RecipeIngredients from './ingredients';
-import { Category } from '../../domain/model/category';
 
+type RecipeForm = Omit<Recipe, 'recipe_id'>;
+
+const emptyRecipe: RecipeForm = {
+  name: "",
+  url: "",
+  visible: false,
+  categories: [],
+  ingredients: [],
+  image: "",
+  attribution: ""
+};
 
 const ViewRecipe = () => {
-  const params = useParams();
+  const { id } = useParams();
+  const runAction = useRunAction();
 
-  const { setMessage } = useContext(SnackBarContext);
+  const { data, refetch } = useGetRecipe(recipeRepository, id);
+  const { data: selectableIngredients = [] } = useGetIngredients(ingredientRepository);
+  const { mutateAsync: saveRecipeAsync, isPending } = useSaveRecipe(recipeRepository);
 
-  const recipeAdapter = useMemo(() => {
-    return new RecipeAdapter(new RecipeClient());
-  }, [])
-
-  const ingredientAdapter = useMemo(() => {
-    return new IngredientAdapter(new IngredientClient());
-  }, [])
-  
-  const getRecipe = useGetRecipe(recipeAdapter, params.id);
-  
-  const nutritionList = useGetIngredients(ingredientAdapter);
-  const [ingredients, setIngredients] = useState<RecipeIngredient[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [selectableIngredients, setSelectableIngredients] = useState<Ingredient[]>([]);
-  
-  const [recipe, setRecipe] = useState<Recipe>({
-    name: "",
-    url: "",
-    visible: false,
-    categories:[],
-    ingredients: [],
-    image: "",
-    attribution: ""
-  });
-  
-  
-  useEffect(() => {
-    if(getRecipe.data) {
-      setRecipe(getRecipe.data);
-      setIngredients(getRecipe.data.ingredients)
-      setCategories(getRecipe.data.categories);
-    } 
-  }, [getRecipe.data])
+  const [recipe, setRecipe] = useState<RecipeForm>(emptyRecipe);
 
   useEffect(() => {
-    if(nutritionList.data) {
-      setSelectableIngredients(nutritionList.data);
-    } 
-  }, [nutritionList.data])
+    if (data) setRecipe(data);
+  }, [data]);
 
-  const { mutateAsync: saveRecipeAsync } = useSaveRecipe(recipeAdapter)
-  
-  const submitRecipe = useCallback(async() => {
+  const updateRecipe = (changes: Partial<RecipeForm>) => setRecipe((current) => ({ ...current, ...changes }));
 
-    try {
-      const updatedRecipe: SaveRecipe = {
-        ...recipe,
-        ingredients: [...ingredients.map((ingredient: RecipeIngredient) => ingredient.ingredient_id)],
-        categories: [...categories],
-      };
+  const handleToggle = useCallback(({ ingredient_id, name }: RecipeIngredient) => {
+    setRecipe((current) => ({
+      ...current,
+      ingredients: toggleIngredient(current.ingredients, { ingredient_id, name })
+    }));
+  }, []);
 
-      if(params.id) {
-        updatedRecipe.recipe_id = params.id
-      }
-      await saveRecipeAsync(updatedRecipe);
-    
-      setMessage( params.id ? "Recipe Updated" : "Recipe Added");
-    
-    } catch (err: any) {
-      setMessage(err.response?.data?.detail)
-    }
-    
-    
-  }, [params, recipe, ingredients, categories, setMessage, saveRecipeAsync])
+  const saveRecipe = () => runAction(
+    () => saveRecipeAsync({
+      ...recipe,
+      recipe_id: id,
+      // The API only accepts text, though it returns null when there's no image
+      image: recipe.image ?? "",
+      ingredients: recipe.ingredients.map((ingredient) => ingredient.ingredient_id)
+    }),
+    { success: id ? "Recipe Updated" : "Recipe Added", failure: "Unable to save recipe" }
+  );
 
-  return(
+  return (
     <Container>
-      <Typography variant='h2'>{params.id ? "Edit" : "Add"} Recipe</Typography>
+      <Typography variant='h2'>{id ? "Edit" : "Add"} Recipe</Typography>
       <Box style={{padding:'20px 0px 0px 0px'}}>
-        
-        <RecipeDetail 
-          recipe={recipe}
-          setRecipe={setRecipe} 
+        <RecipeDetail recipe={recipe} updateRecipe={updateRecipe} />
+
+        <Categories
+          categories={recipe.categories}
+          setCategories={(categories) => updateRecipe({ categories })}
         />
 
-        <Categories 
-          categories={categories} 
-          setCategories={setCategories} 
+        <RecipeIngredients
+          recipeId={id}
+          ingredients={recipe.ingredients}
+          selectableIngredients={selectableIngredients}
+          onToggle={handleToggle}
+          onImported={refetch}
         />
 
-        <RecipeIngredients 
-          ingredients={ingredients}
-          setIngredients={setIngredients}
-          selectedNutritionList={selectableIngredients}
-          recipeId={params.id} 
-          recipeUseQuery={getRecipe}
-        />
-        
-        <Button onClick={submitRecipe} variant="text">Save</Button>        
+        <Button onClick={saveRecipe} disabled={isPending || (!!id && !data)} variant="text">Save</Button>
       </Box>
     </Container>
   )
-} 
+}
 
 export default ViewRecipe;

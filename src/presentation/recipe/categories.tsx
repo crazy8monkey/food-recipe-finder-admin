@@ -1,41 +1,26 @@
 import { Autocomplete, Box, TextField } from "@mui/material";
 import { Category } from "../../domain/model/category";
-import CategoryAdapter from "../../domain/adapter/category-adapter";
-import { useMemo } from "react";
-import CategoryClient from "../../api/category-client";
+import { categoryRepository } from "../../repositories";
 import { useGetCategories } from "../../domain/use-case/category/use-get-categories";
 
-interface CategoriesProperites {
-    categories: Category[]; 
+interface CategoriesProperties {
+    categories: Category[];
     setCategories: (categories: Category[]) => void;
 }
 
-const Categories = (props: CategoriesProperites) => {
-    const { categories, setCategories } = props;
+const Categories = ({ categories, setCategories }: CategoriesProperties) => {
+    const categoryList = useGetCategories(categoryRepository);
 
-    const categoryAdapter = useMemo(() => {
-        return new CategoryAdapter(new CategoryClient());
-    }, [])
-      
-    const categoryList = useGetCategories(categoryAdapter);
-    
     return categoryList.data ? (
         <Box style={{margin:'15px 0px'}}>
             <Autocomplete
                 multiple
-                freeSolo
-                id="tags-outlined"
                 options={categoryList.data}
-                value={[...categories]}
-                getOptionLabel={(option) =>
-                    typeof option === 'string' ? option : option.name
-                }
-                onChange={(event, newValue) => {
-                    const mapped = newValue.map((item) =>
-                        typeof item === 'string' ? { id: "", name: item } : item
-                    );
-                    setCategories(mapped);
-                }}
+                value={categories}
+                getOptionLabel={(category) => category.name ?? ''}
+                getOptionKey={(category) => category.category_id}
+                isOptionEqualToValue={(option, value) => option.category_id === value.category_id}
+                onChange={(_, selected) => setCategories(selected)}
                 filterSelectedOptions
                 renderInput={(params) => (
                     <TextField
@@ -47,7 +32,7 @@ const Categories = (props: CategoriesProperites) => {
                 )}
             />
         </Box>
-    ) : <div>Loading...</div> 
+    ) : <div>Loading...</div>
 }
 
 export default Categories;

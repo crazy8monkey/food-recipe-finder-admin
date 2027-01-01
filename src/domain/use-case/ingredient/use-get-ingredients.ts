@@ -11,4 +11,3 @@ export const useGetIngredients = (
         staleTime: 1000
     })
 }
-

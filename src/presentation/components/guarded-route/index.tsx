@@ -1,17 +1,8 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
+import { getAccessToken } from '../../../api/auth-tokens';
 
-interface GuardedRouteInterface {
-    children: React.ReactNode;
-  }
-
-const GuardedRoute: React.FC<GuardedRouteInterface> = ({ children }) => {
-    
-    if (localStorage.getItem("admin_token") == null) {
-        return <Navigate to='/' />;
-    }
-    
-    return <>{children}</>;
+const GuardedRoute = () => {
+    return getAccessToken() === null ? <Navigate to='/' /> : <Outlet />;
 };
 
 export default GuardedRoute;

@@ -11,4 +11,3 @@ export const useGetSearchResults = (
         staleTime: 1000
     })
 }
-

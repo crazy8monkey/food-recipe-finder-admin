@@ -1,51 +1,32 @@
 import { Autocomplete, Box, Button, TextField } from "@mui/material";
 import { Recipe } from "../../domain/model/recipe";
-import { Category, SwitchCategory } from "../../domain/model/category";
+import { Category } from "../../domain/model/category";
 import './styles.scss';
-import { useCallback, useState } from "react";
-import { UseMutateAsyncFunction } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 interface RecipeLineProps {
     recipe: Recipe;
-    currentCategories: Category[];
-    current_category?: string;
-    switchRecipe: UseMutateAsyncFunction<Category | null, Error, SwitchCategory, unknown>
+    categories: Category[];
+    onSwitch: (recipeId: string, categoryId: string) => void;
 }
 
-
-const RecipeLine = (props: RecipeLineProps) => {
-    const { recipe, currentCategories, current_category, switchRecipe } = props; 
-
-    const [newCategory, setNewCategory] = useState<string>('');
-
-    const saveCategory = useCallback(async() => {
-        if(current_category) {
-            const selectedCategory = currentCategories.find(category => category.name === newCategory);
-            await switchRecipe({
-                recipe_id: recipe.recipe_id as string,
-                category_id: selectedCategory?.category_id as string
-            })
-        }
-            
-    }, [newCategory, currentCategories, recipe.recipe_id, current_category, switchRecipe]);
+const RecipeLine = ({ recipe, categories, onSwitch }: RecipeLineProps) => {
+    const [newCategory, setNewCategory] = useState<Category | null>(null);
 
     return (
         <Box className="recipeLine">
             <Box className="name">
-                {recipe.name} <Link to={recipe.url} style={{color: 'black'}} target="_blank">{recipe.url}</Link> 
+                {recipe.name} <Link to={recipe.url} style={{color: 'black'}} target="_blank">{recipe.url}</Link>
             </Box>
             <Box className="categoryDropDown">
                 <Autocomplete
-                    id="new-cateogry"
-                    options={currentCategories}
-                    getOptionLabel={(option) =>
-                        typeof option === 'string' ? option : option.name
-                    }
-                    filterSelectedOptions
-                    onInputChange={(event, newInputValue) => {
-                        setNewCategory(newInputValue)
-                    }}
+                    options={categories}
+                    getOptionLabel={(category) => category.name}
+                    getOptionKey={(category) => category.category_id}
+                    isOptionEqualToValue={(option, value) => option.category_id === value.category_id}
+                    value={newCategory}
+                    onChange={(_, category) => setNewCategory(category)}
                     renderInput={(params) => (
                         <TextField
                             {...params}
@@ -57,7 +38,13 @@ const RecipeLine = (props: RecipeLineProps) => {
                 />
             </Box>
             <Box>
-                <Button onClick={saveCategory} variant="text">Switch</Button>
+                <Button
+                    onClick={() => newCategory && onSwitch(recipe.recipe_id, newCategory.category_id)}
+                    disabled={!newCategory}
+                    variant="text"
+                >
+                    Switch
+                </Button>
             </Box>
         </Box>
     )

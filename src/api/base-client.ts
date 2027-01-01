@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from "axios";
+import axios, { AxiosError, AxiosInstance, AxiosRequestConfig, InternalAxiosRequestConfig } from "axios";
 import { TokenResponse } from "../domain/model/login";
 import { clearTokens, getAccessToken, getRefreshToken, saveTokens } from "./auth-tokens";
 
@@ -52,7 +52,7 @@ const refreshAccessToken = (): Promise<string> => {
     return pendingRefresh;
 };
 
-export default class BaseAPIClient<U> {
+export default class BaseAPIClient {
     private client: AxiosInstance;
 
     constructor(url: string, headerType?: string) {
@@ -106,19 +106,19 @@ export default class BaseAPIClient<U> {
         });
     }
 
-    async get<T>(url: string): Promise<AxiosResponse<T>> {
-        return this.client.get(url);
+    async get<T>(url: string): Promise<T> {
+        return (await this.client.get<T>(url)).data;
     }
 
-    async post<T>(url: string, data: U, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> {
-        return this.client.post(url, data, config);
+    async post<T>(url: string, data: unknown, config?: AxiosRequestConfig): Promise<T> {
+        return (await this.client.post<T>(url, data, config)).data;
     }
 
-    async put<T>(url: string, data: U): Promise<AxiosResponse<T>> {
-        return this.client.put(url, data);
+    async put<T>(url: string, data: unknown): Promise<T> {
+        return (await this.client.put<T>(url, data)).data;
     }
 
     async delete(url: string): Promise<void> {
-        return this.client.delete(url);
+        await this.client.delete(url);
     }
 }

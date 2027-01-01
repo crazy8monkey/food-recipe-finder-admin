@@ -1,18 +1,16 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
 import { IRecipeRepository } from '../../repository/recipe-repository';
-import { ImportRecipeResonse } from '../../model/recipe';
+import { ImportIngredientsResponse } from '../../model/recipe';
 
-export interface ImportIngredients {
+interface ImportIngredients {
     id: string;
     ingredients: string;
 }
 
 export const useImportIngredients = (
     repository: IRecipeRepository
-): UseMutationResult<any, Error, ImportIngredients, any> => {
+): UseMutationResult<ImportIngredientsResponse, Error, ImportIngredients> => {
     return useMutation({
-        mutationFn:(data: ImportIngredients): Promise<ImportRecipeResonse> => {
-            return repository.importIngredients(data.id, data.ingredients)
-        }            
+        mutationFn: ({ id, ingredients }: ImportIngredients) => repository.importIngredients(id, ingredients)
     });
 };

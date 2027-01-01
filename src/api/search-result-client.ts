@@ -1,16 +1,17 @@
+import { ISearchResultRepository } from "../domain/repository/search-result-repository";
 import { KeyWord } from "../domain/model/key-word";
 import BaseAPIClient from "./base-client";
 
-export default class SearchResultClient extends BaseAPIClient<any> {
+export default class SearchResultClient extends BaseAPIClient implements ISearchResultRepository {
     constructor() {
         super('/search')
     }
 
     async getList(): Promise<KeyWord[]> {
-        return await this.get<KeyWord[]>(``).then((response) => response.data);
+        return this.get<KeyWord[]>('');
     }
 
     async remove(id: string): Promise<void> {
-        return await this.delete(`/${id}`);
+        return this.delete(`/${id}`);
     }
 }

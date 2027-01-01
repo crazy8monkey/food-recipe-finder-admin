@@ -11,4 +11,3 @@ export const useGetRecipeList = (
         staleTime: 1000
     })
 }
-

@@ -5,15 +5,10 @@ import { Ingredient } from '../../model/ingredient';
 export const useGetIngredient = (
     repository: IIngredientRepository,
     id?: string
-): UseQueryResult<Ingredient | undefined> => {
+): UseQueryResult<Ingredient> => {
     return useQuery({
         queryKey:['ingredient', id],
-        queryFn:() => {
-            if(id) {
-                return repository.getItem(id);
-            }
-        },
+        queryFn:() => repository.getItem(id as string),
         enabled:!!id
     })
 }
-

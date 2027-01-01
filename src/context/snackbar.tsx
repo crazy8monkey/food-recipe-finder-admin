@@ -1,11 +1,9 @@
-import React from "react";
+import { createContext } from "react";
 
-export interface SnackBar {
-  message : string;
-  setMessage : (messsage : string) => void;
+interface SnackBar {
+  setMessage: (message: string) => void;
 }
 
-export const SnackBarContext = React.createContext<SnackBar>({
-  message: '',
+export const SnackBarContext = createContext<SnackBar>({
   setMessage: () => {}
 });

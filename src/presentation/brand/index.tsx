@@ -1,16 +1,13 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Box, Button, Chip, CircularProgress, Container, TextField, Typography } from '@mui/material';
-import BrandAdapter from '../../domain/adapter/brand-adapter';
-import BrandClient from '../../api/brand-client';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
+import { brandRepository, ingredientRepository } from '../../repositories';
 import { useGetBrand } from '../../domain/use-case/brand/use-get-brand';
 import { useSaveBrand } from '../../domain/use-case/brand/use-save-brand';
 import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingredients';
-import { BrandDetail } from '../../domain/model/brand';
-import { Ingredient } from '../../domain/model/ingredient';
-import { SnackBarContext } from '../../context/snackbar';
+import { BrandDetail, BrandIngredient } from '../../domain/model/brand';
+import { toggleIngredient } from '../../domain/services/toggle-ingredient';
+import { useRunAction } from '../hooks/use-run-action';
 import IngredientGrid from '../recipe/ingredient-grid';
 
 type BrandForm = Pick<BrandDetail, 'name' | 'url' | 'image' | 'image_background' | 'selling_ingredients'>;
@@ -27,19 +24,11 @@ const ViewBrand = () => {
 
     const { id } = useParams();
     const navigate = useNavigate();
-    const { setMessage } = useContext(SnackBarContext);
+    const runAction = useRunAction();
 
-    const brandAdapter = useMemo(() => {
-        return new BrandAdapter(new BrandClient());
-    }, [])
-
-    const ingredientAdapter = useMemo(() => {
-        return new IngredientAdapter(new IngredientClient());
-    }, [])
-
-    const { data, isError } = useGetBrand(brandAdapter, id);
-    const { data: ingredients = [] } = useGetIngredients(ingredientAdapter);
-    const { mutateAsync: saveBrandAsync, isPending } = useSaveBrand(brandAdapter);
+    const { data, isError } = useGetBrand(brandRepository, id);
+    const { data: ingredients = [] } = useGetIngredients(ingredientRepository);
+    const { mutateAsync: saveBrandAsync, isPending } = useSaveBrand(brandRepository);
 
     const [brand, setBrand] = useState<BrandForm | null>(id ? null : emptyBrand);
 
@@ -55,24 +44,16 @@ const ViewBrand = () => {
         setBrand(current => current && { ...current, ...changes });
     };
 
-    const toggleIngredient = useCallback((ingredientId: string, name: string | null) => {
+    const handleToggle = useCallback(({ ingredient_id, name }: BrandIngredient) => {
         setBrand(current => current && {
             ...current,
-            selling_ingredients: current.selling_ingredients.some(item => item.ingredient_id === ingredientId)
-                ? current.selling_ingredients.filter(item => item.ingredient_id !== ingredientId)
-                : [...current.selling_ingredients, { ingredient_id: ingredientId, name }]
+            selling_ingredients: toggleIngredient(current.selling_ingredients, { ingredient_id, name })
         });
     }, []);
 
-    const handleToggle = useCallback((ingredient: Ingredient) => {
-        if (ingredient.ingredient_id) toggleIngredient(ingredient.ingredient_id, ingredient.name);
-    }, [toggleIngredient]);
-
-    const saveBrand = async() => {
-        if (!brand) return;
-
-        try {
-            const saved = await saveBrandAsync({
+    const saveBrand = async (brand: BrandForm) => {
+        const saved = await runAction(
+            () => saveBrandAsync({
                 id,
                 data: {
                     name: brand.name.trim(),
@@ -81,13 +62,10 @@ const ViewBrand = () => {
                     image_background: brand.image_background ?? null,
                     selling_ingredients: brand.selling_ingredients.map(item => item.ingredient_id)
                 }
-            });
-            setMessage(id ? "Brand Updated" : "Brand Added");
-            if (!id) navigate(`/brands/${saved.brand_id}`, { replace: true });
-        } catch (err: any) {
-            const detail = err.response?.data?.detail;
-            setMessage(typeof detail === 'string' ? detail : "Unable to save brand");
-        }
+            }),
+            { success: id ? "Brand Updated" : "Brand Added", failure: "Unable to save brand" }
+        );
+        if (saved && !id) navigate(`/brands/${saved.brand_id}`, { replace: true });
     };
 
     return (
@@ -156,7 +134,7 @@ const ViewBrand = () => {
                                 <Chip
                                     key={item.ingredient_id}
                                     label={item.name ?? ingredientNames.get(item.ingredient_id) ?? item.ingredient_id}
-                                    onDelete={() => toggleIngredient(item.ingredient_id, item.name)}
+                                    onDelete={() => handleToggle(item)}
                                 />
                             ))}
                         </Box>
@@ -168,7 +146,7 @@ const ViewBrand = () => {
                             />
                         </Box>
                     </Box>
-                    <Button onClick={saveBrand} disabled={isPending || !brand.name.trim()} sx={{ my: 2 }}>
+                    <Button onClick={() => saveBrand(brand)} disabled={isPending || !brand.name.trim()} sx={{ my: 2 }}>
                         Save
                     </Button>
                 </>

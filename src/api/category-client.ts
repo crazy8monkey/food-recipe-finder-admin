@@ -1,37 +1,38 @@
+import { ICategoryRepository } from "../domain/repository/category-repository";
 import BaseAPIClient from "./base-client";
-import { Category, SwitchCategory } from "../domain/model/category";
+import { Category, CategoryInput, SwitchCategory } from "../domain/model/category";
 import { Recipe } from "../domain/model/recipe";
 
-export default class CategoryClient extends BaseAPIClient<any> {
+export default class CategoryClient extends BaseAPIClient implements ICategoryRepository {
     constructor() {
         super('/categories')
     }
-    
+
     async getCategories(): Promise<Category[]> {
-        return await this.get<Category[]>('').then((response) => response.data);
+        return this.get<Category[]>('');
     }
 
-    async createCategory(data: Category): Promise<Category> {
-        return await this.post<Category>(``, data).then((response) => response.data);
+    async createCategory(data: CategoryInput): Promise<Category> {
+        return this.post<Category>('', data);
     }
 
     async getCategory(id: string): Promise<Category> {
-        return await this.get<Category>(`/${id}`).then((response) => response.data);
+        return this.get<Category>(`/${id}`);
     }
 
-    async updateCategory(id:string, data: Category): Promise<Category> {
-        return await this.put<Category>(`/${id}`, data).then((response) => response.data);
+    async updateCategory(id: string, data: CategoryInput): Promise<Category> {
+        return this.put<Category>(`/${id}`, data);
     }
 
     async removeCategory(id: string): Promise<void> {
-        return await this.delete(`/${id}`);
-    }   
+        return this.delete(`/${id}`);
+    }
 
     async getRecipes(id: string): Promise<Recipe[]> {
-        return await this.get<Recipe[]>(`/${id}/recipes`).then((response) => response.data);
+        return this.get<Recipe[]>(`/${id}/recipes`);
     }
 
     async switchRecipe(id: string, payload: SwitchCategory): Promise<Recipe> {
-        return await this.put<Recipe>(`/${id}/recipes`, payload).then((response) => response.data);
+        return this.put<Recipe>(`/${id}/recipes`, payload);
     }
 }

@@ -1,57 +1,46 @@
 import { Button, TextareaAutosize } from "@mui/material"
-import { useCallback, useMemo, useState } from "react";
-import RecipeAdapter from "../../domain/adapter/recipe-adapter";
-import RecipeClient from "../../api/recipe-client";
+import { useState } from "react";
+import { recipeRepository } from "../../repositories";
 import { useImportIngredients } from "../../domain/use-case/recipe/use-import-ingredients";
-import { UseQueryResult } from "@tanstack/react-query";
-import { Recipe } from "../../domain/model/recipe";
+import { useRunAction } from "../hooks/use-run-action";
 
 interface IngredientProps {
     recipeId?: string;
-    recipeUseQuery: UseQueryResult<Recipe>
+    onImported: () => void;
 }
 
-export const IngredientInput = (props: IngredientProps) => {
-    const { recipeId, recipeUseQuery } = props;
-
+export const IngredientInput = ({ recipeId, onImported }: IngredientProps) => {
+    const runAction = useRunAction();
     const [ingredientString, setIngredientString] = useState<string>('');
-    const [unmatchedIngredients, setUnmatchedIngredients] = useState<string[]>([]);
+    const { mutateAsync: importIngredientsAsync, data } = useImportIngredients(recipeRepository);
 
-    const recipeAdapter = useMemo(() => {
-        return new RecipeAdapter(new RecipeClient());
-      }, [])
+    const unmatchedIngredients = data?.unmatched_items ?? [];
 
-    const { mutateAsync: importIngredientsAsync} = useImportIngredients(recipeAdapter)
-
-    const importIngredients = useCallback(async() => {
-        if(recipeId) {
-            const response = await importIngredientsAsync({id: recipeId, ingredients: ingredientString});
-            setUnmatchedIngredients(response.unmatched_items);
-            recipeUseQuery.refetch()
-        }
-    }, [recipeId, ingredientString, recipeUseQuery, importIngredientsAsync])
+    const importIngredients = async () => {
+        const imported = await runAction(
+            () => importIngredientsAsync({ id: recipeId as string, ingredients: ingredientString }),
+            { failure: "Unable to import ingredients" }
+        );
+        if (imported) onImported();
+    };
 
     return (
         <>
-            <div>
-                <TextareaAutosize
-                    aria-label="minimum height"
-                    minRows={5}
-                    placeholder="Enter Ingredients Array"
-                    onChange={(evt) => setIngredientString(evt.target.value)}
-                    style={{ width: '100%' }}
-                />
-            </div>
-            {unmatchedIngredients.length >0 && (
+            <TextareaAutosize
+                aria-label="Ingredients to import"
+                minRows={5}
+                placeholder="Enter Ingredients Array"
+                onChange={(evt) => setIngredientString(evt.target.value)}
+                style={{ width: '100%' }}
+            />
+            {unmatchedIngredients.length > 0 && (
                 <div>
                     Missing Ingredients
                     <div>{unmatchedIngredients.join(",")}</div>
                 </div>
             )}
-            
-            
-            <Button onClick={importIngredients} variant="text">Import</Button>
+            {/* A recipe has to be saved before ingredients can be imported into it */}
+            <Button onClick={importIngredients} disabled={!recipeId} variant="text">Import</Button>
         </>
-        
     )
 }

@@ -1,7 +1,6 @@
 import { CircularProgress, Container, FormControlLabel, IconButton, InputAdornment, MenuItem, Paper, Radio, RadioGroup, Stack, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TablePagination, TableRow, TextField, Typography } from "@mui/material";
 import { UseQueryResult } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import PaginationActions from "./actions";
 import ClearIcon from "@mui/icons-material/Clear";
 
 type Align = "inherit" | "left" | "center" | "right" | "justify";
@@ -22,7 +21,7 @@ interface PaginationContainerProps<TData> {
 }
 
 
-export function PaginationContainer<TData>({
+function PaginationContainer<TData>({
     queryResult,
     columns,
     rowKey
@@ -36,9 +35,8 @@ export function PaginationContainer<TData>({
     const [filterKey, setFilterKey] = useState<string>("");
     const [filterValue, setFilterValue] = useState("");
 
-    const selectedColumn = useMemo(() => {
-        return columns.find(c => c.key === filterKey);
-    }, [columns, filterKey]);
+    const filterableColumns = columns.filter((col) => col.filterable);
+    const selectedColumn = columns.find((col) => col.key === filterKey);
 
     /** Filter data */
     const filteredData = useMemo(() => {
@@ -57,25 +55,27 @@ export function PaginationContainer<TData>({
         });
     }, [data, filterKey, filterValue]);
 
-    /** Paginate AFTER filtering */
-    const paginatedRows = useMemo(() => {
-        const start = page * rowsPerPage;
-        const end = start + rowsPerPage;
+    // Removing rows can leave the current page past the end. "All" is -1 rows per page.
+    const lastPage = rowsPerPage > 0 ? Math.max(0, Math.ceil(filteredData.length / rowsPerPage) - 1) : 0;
+    const currentPage = Math.min(page, lastPage);
 
-        return rowsPerPage > 0
-            ? filteredData.slice(start, end)
-            : filteredData;
-    }, [filteredData, page, rowsPerPage]);
+    const start = currentPage * rowsPerPage;
+    const visibleRows = rowsPerPage > 0
+        ? filteredData.slice(start, start + rowsPerPage)
+        : filteredData;
 
-    const emptyRows =
-        page > 0
-            ? Math.max(0, (1 + page) * rowsPerPage - filteredData.length)
-            : 0;
+    // Keeps the height of the table steady on a shorter last page
+    const emptyRows = currentPage > 0 ? rowsPerPage - visibleRows.length : 0;
+
+    const changeFilterValue = (value: string) => {
+        setFilterValue(value);
+        setPage(0);
+    };
 
     return (
         <Container>
             {/* Filter input */}
-            {columns.some(col => col.filterable) && (
+            {filterableColumns.length > 0 && (
                 <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
                     <TextField
                         select
@@ -88,23 +88,18 @@ export function PaginationContainer<TData>({
                         }}
                         sx={{ minWidth: 180 }}
                     >
-                        {columns
-                            .filter(col => col.filterable)
-                            .map(col => (
-                                <MenuItem key={col.key} value={col.key}>
-                                    {col.label}
-                                </MenuItem>
-                            ))}
+                        {filterableColumns.map((col) => (
+                            <MenuItem key={col.key} value={col.key}>
+                                {col.label}
+                            </MenuItem>
+                        ))}
                     </TextField>
                     {/* BOOLEAN FILTER */}
                     {selectedColumn?.type === "boolean" ? (
                         <RadioGroup
                             row
                             value={filterValue}
-                            onChange={(e) => {
-                                setFilterValue(e.target.value);
-                                setPage(0);
-                            }}
+                            onChange={(e) => changeFilterValue(e.target.value)}
                         >
                             <FormControlLabel value="true" control={<Radio />} label="True" />
                             <FormControlLabel value="false" control={<Radio />} label="False" />
@@ -115,26 +110,23 @@ export function PaginationContainer<TData>({
                             size="small"
                             label="Value"
                             value={filterValue}
-                            onChange={(e) => {
-                                setFilterValue(e.target.value);
-                                setPage(0);
-                            }}
+                            onChange={(e) => changeFilterValue(e.target.value)}
                             disabled={!filterKey}
                             fullWidth
-                            InputProps={{
-                                endAdornment: filterValue ? (
-                                    <InputAdornment position="end">
-                                        <IconButton
-                                            size="small"
-                                            onClick={() => {
-                                                setFilterValue("");
-                                                setPage(0);
-                                            }}
-                                        >
-                                            <ClearIcon />
-                                        </IconButton>
-                                    </InputAdornment>
-                                ) : undefined,
+                            slotProps={{
+                                input: {
+                                    endAdornment: filterValue ? (
+                                        <InputAdornment position="end">
+                                            <IconButton
+                                                size="small"
+                                                aria-label="Clear filter"
+                                                onClick={() => changeFilterValue("")}
+                                            >
+                                                <ClearIcon />
+                                            </IconButton>
+                                        </InputAdornment>
+                                    ) : undefined
+                                }
                             }}
                         />
                     )}
@@ -144,9 +136,9 @@ export function PaginationContainer<TData>({
             {isLoading && <CircularProgress />}
             {isError && <Typography color="error">Failed to load data.</Typography>}
 
-            {!filteredData || filteredData.length === 0 ? (
-                <Typography>No data available.</Typography>
-            ) : (
+            {data && filteredData.length === 0 && <Typography>No data available.</Typography>}
+
+            {filteredData.length > 0 && (
                 <TableContainer component={Paper}>
                     <Table>
                         <TableHead>
@@ -160,16 +152,16 @@ export function PaginationContainer<TData>({
                         </TableHead>
 
                         <TableBody>
-                            {paginatedRows.map((row) => (
+                            {visibleRows.map((row) => (
                                 <TableRow key={String(row[rowKey])}>
                                     {columns.map((col) => (
                                         <TableCell
-                                            key={String(col.key)}
+                                            key={col.key}
                                             align={col.align ?? "left"}
                                         >
                                             {col.render
                                                 ? col.render(row)
-                                                : String(row[col.key as keyof TData])}
+                                                : String(row[col.key as keyof TData] ?? "")}
                                         </TableCell>
                                     ))}
                                 </TableRow>
@@ -187,14 +179,15 @@ export function PaginationContainer<TData>({
                                 <TablePagination
                                     rowsPerPageOptions={[5, 10, 25, { label: 'All', value: -1 }]}
                                     count={filteredData.length}
-                                    page={page}
+                                    page={currentPage}
                                     rowsPerPage={rowsPerPage}
                                     onPageChange={(_, newPage) => setPage(newPage)}
                                     onRowsPerPageChange={e => {
                                         setRowsPerPage(parseInt(e.target.value, 10));
                                         setPage(0);
                                     }}
-                                    ActionsComponent={PaginationActions}
+                                    showFirstButton
+                                    showLastButton
                                 />
                             </TableRow>
                         </TableFooter>

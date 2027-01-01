@@ -1,4 +1,6 @@
+export type AlgoliaIndex = 'ingredients' | 'recipes' | 'categories';
+
 export interface AlgoliaResponse {
-    success:boolean;
+    success: boolean;
     message: string;
 }

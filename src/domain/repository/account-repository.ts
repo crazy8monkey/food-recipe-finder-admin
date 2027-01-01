@@ -1,3 +1,5 @@
+import { Account } from "../model/account";
+
 export interface IAccountRepository {
-    getList(): Promise<any[]>;
+    getList(): Promise<Account[]>;
 }

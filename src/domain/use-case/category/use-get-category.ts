@@ -5,15 +5,10 @@ import { Category } from '../../model/category';
 export const useGetCategory = (
     repository: ICategoryRepository,
     id?: string
-): UseQueryResult<Category | undefined> => {
+): UseQueryResult<Category> => {
     return useQuery({
         queryKey:['category', id],
-        queryFn:() => {
-            if(id) {
-                return repository.getCategory(id)
-            }
-        },
+        queryFn:() => repository.getCategory(id as string),
         enabled: !!id
     })
 }
-

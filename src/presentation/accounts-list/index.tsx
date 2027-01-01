@@ -1,6 +1,4 @@
-import { useCallback, useMemo } from "react";
-import AccountAdapter from "../../domain/adapter/account-adapter";
-import AccountClient from "../../api/account-client";
+import { accountRepository } from "../../repositories";
 import { useGetAccountList } from "../../domain/use-case/use-get-account-list";
 import { Account } from "../../domain/model/account";
 import { Link } from "react-router-dom";
@@ -10,17 +8,7 @@ import PaginationContainer from "../components/pagination-container";
 
 
 const AccountsList = () => {
-
-    const categoryAdapter = useMemo(() => {
-        return new AccountAdapter(new AccountClient());
-    }, [])
-
-    const accountList = useGetAccountList(categoryAdapter);
-
-    const handleRemove = useCallback((id: string) => {
-        console.log("Removing user:", id);
-        // Place your mutation or state update here
-    }, []);
+    const accountList = useGetAccountList(accountRepository);
 
     const columns = [  
         { key: "first_name", label: "First Name" },
@@ -38,8 +26,9 @@ const AccountsList = () => {
         {
             key: "remove",
             label: "Remove",
-            render: (row: Account) => (
-                <IconButton color="error" onClick={() => handleRemove(row.user_id)}>
+            // TODO: removing accounts isn't implemented yet
+            render: () => (
+                <IconButton color="error" aria-label="Remove account">
                     <DeleteIcon />
                 </IconButton>
             ),

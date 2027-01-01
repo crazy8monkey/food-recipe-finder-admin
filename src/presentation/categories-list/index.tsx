@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from "react-router-dom";
 import {
     Container,
@@ -9,42 +9,31 @@ import {
     IconButton,
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete';
-import CategoryClient from '../../api/category-client';
-import CategoryAdapter from '../../domain/adapter/category-adapter';
+import { categoryRepository } from '../../repositories';
 import { Category } from '../../domain/model/category';
 import { useRemoveCategory } from '../../domain/use-case/category/use-remove-category';
-import { SnackBarContext } from '../../context/snackbar';
+import { useRunAction } from '../hooks/use-run-action';
 import PaginationContainer from '../components/pagination-container';
 import { useGetCategories } from '../../domain/use-case/category/use-get-categories';
 import { useSaveCategory } from '../../domain/use-case/category/use-save-category';
 
-
 const CategoriesList = () => {
-
-    const { setMessage } = useContext(SnackBarContext);
-
-    const categoryAdapter = useMemo(() => {
-        return new CategoryAdapter(new CategoryClient());
-    }, [])
-
+    const runAction = useRunAction();
     const [newCategory, setNewCategory] = useState<string>("");
 
-    const categoryList = useGetCategories(categoryAdapter)
-    const { mutateAsync: saveNewCategory} = useSaveCategory(categoryAdapter)
-    const { mutateAsync: removeCategoryAsync } = useRemoveCategory(categoryAdapter)
+    const categoryList = useGetCategories(categoryRepository);
+    const { mutateAsync: saveCategoryAsync } = useSaveCategory(categoryRepository);
+    const { mutateAsync: removeCategoryAsync } = useRemoveCategory(categoryRepository);
 
-
-    const saveCategory = useCallback(async() => {
-        await saveNewCategory({ category: { name: newCategory } });
-        setMessage("Category Added");
+    const saveCategory = () => runAction(async () => {
+        await saveCategoryAsync({ category: { name: newCategory } });
         setNewCategory('');
-    }, [newCategory, setMessage, saveNewCategory])
+    }, { success: "Category Added", failure: "Unable to add category" });
 
-    const removeCategory = useCallback(async(categoryId: string) => {
-        await removeCategoryAsync(categoryId);
-        setNewCategory('');
-        setMessage("Category Removed");
-    }, [removeCategoryAsync, setMessage, setNewCategory])
+    const removeCategory = (categoryId: string) => runAction(
+        () => removeCategoryAsync(categoryId),
+        { success: "Category Removed", failure: "Unable to remove category" }
+    );
 
     const columns = [  
         { 
@@ -65,7 +54,7 @@ const CategoriesList = () => {
             label: "",
             align: "right" as const,
             render: (row: Category) => (
-                <IconButton color="error" onClick={() => removeCategory(row.category_id as string)}>
+                <IconButton color="error" aria-label={`Delete ${row.name}`} onClick={() => removeCategory(row.category_id)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -80,14 +69,13 @@ const CategoriesList = () => {
                 </Box>
                 <Box style={{margin: "0px 0px 15px 0px"}}>
                     <TextField 
-                        id="outlined-basic" 
                         label="New Category" 
                         variant="outlined" 
                         fullWidth
                         value={newCategory}
                         onChange={(evt) => setNewCategory(evt.target.value)}
                     />
-                    <Button variant="text" onClick={() => saveCategory()}>Save</Button>
+                    <Button variant="text" onClick={saveCategory}>Save</Button>
                 </Box>
             </Container>
             <PaginationContainer 

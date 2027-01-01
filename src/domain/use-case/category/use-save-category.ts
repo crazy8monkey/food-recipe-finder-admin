@@ -1,33 +1,24 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
 import { ICategoryRepository } from '../../repository/category-repository';
 import { Category, SaveCategory } from '../../model/category';
+import { addToCachedList } from '../../services/cached-list';
 
 export const useSaveCategory = (
     repository: ICategoryRepository
-): UseMutationResult<Category | null, Error, SaveCategory, unknown> => {
-    const queryClient = useQueryClient()
+): UseMutationResult<Category, Error, SaveCategory> => {
+    const queryClient = useQueryClient();
+
     return useMutation({
-        mutationFn:(data: SaveCategory): Promise<Category | null> => {
-            if(data.id) {
-                return repository.updateCategory(data.id, data.category)
-            } else {
-                return repository.createCategory(data.category)
-            }            
+        mutationFn: ({ id, category }: SaveCategory) => {
+            return id ? repository.updateCategory(id, category) : repository.createCategory(category);
         },
-        onSuccess(data, variables) {
-            if(variables.id) {
-                queryClient.setQueryData(['category', variables.id], variables.category)
-            } else {
-                queryClient.setQueryData(['category-list'], (oldData: Category[]) => {
-                    const newData = [...oldData];
-                    newData.push({
-                        category_id: variables.id,
-                        ...variables.category
-                    })
-                    return newData;
-                });
+        onSuccess: (saved, { id, category }) => {
+            if (id) {
+                // Updating returns no body
+                queryClient.setQueryData<Category>(['category', id], { category_id: id, ...category });
+            } else if (saved) {
+                addToCachedList<Category>(queryClient, 'category-list', { recipe_count: 0, ...saved });
             }
         }
     });
 }
-

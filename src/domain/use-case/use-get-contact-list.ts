@@ -11,4 +11,3 @@ export const useGetContactList = (
         staleTime: 1000
     })
 }
-

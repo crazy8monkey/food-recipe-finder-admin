@@ -1,13 +1,12 @@
 import { Box, Button, Checkbox, IconButton, InputAdornment, List, ListItemButton, ListItemIcon, ListItemText, TextField, Typography } from "@mui/material";
-import { ChangeEvent, KeyboardEvent, useCallback, useContext, useMemo, useState } from "react";
+import { KeyboardEvent, useMemo, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import ClearIcon from "@mui/icons-material/Clear";
 import SearchIcon from "@mui/icons-material/Search";
-import IngredientAdapter from "../../domain/adapter/ingredient-adapter";
-import IngredientClient from "../../api/ingredient-client";
+import { ingredientRepository } from "../../repositories";
 import { useSaveIngredient } from "../../domain/use-case/ingredient/use-save-ingredient";
 import { Ingredient } from "../../domain/model/ingredient";
-import { SnackBarContext } from "../../context/snackbar";
+import { useRunAction } from "../hooks/use-run-action";
 
 interface IngredientGridProperties {
     items: Ingredient[];
@@ -23,15 +22,9 @@ const matchRank = (name: string, search: string) => {
 }
 
 const IngredientGrid = (props: IngredientGridProperties) => {
-    
     const { items, checkedItems, handleToggle } = props;
-    const { setMessage } = useContext(SnackBarContext);
-
-    const ingredientAdapter = useMemo(() => {
-        return new IngredientAdapter(new IngredientClient());
-    }, [])
-
-    const { mutateAsync: saveIngredientAsync, isPending } = useSaveIngredient(ingredientAdapter)
+    const runAction = useRunAction();
+    const { mutateAsync: saveIngredientAsync, isPending } = useSaveIngredient(ingredientRepository);
 
     const [filterText, setFilterText] = useState("");
     const newName = filterText.trim();
@@ -44,26 +37,17 @@ const IngredientGrid = (props: IngredientGridProperties) => {
         ), [items, search]);
 
     const checkedIds = useMemo(() => new Set(checkedItems), [checkedItems]);
-    const isChecked = (item: Ingredient) => checkedIds.has(item.ingredient_id as string);
+    const isChecked = (item: Ingredient) => checkedIds.has(item.ingredient_id);
 
     // An empty list means the ingredients have not loaded, so we can't tell what is new
     const canCreate = search !== "" && items.length > 0
         && !items.some((item) => item.name.trim().toLowerCase() === search);
 
-    const handleAddNew = useCallback(async() => {
-        try {
-            const created = await saveIngredientAsync({ 
-                name: newName, 
-                affiliate_link: ''
-            });
-            if (created?.ingredient_id) {
-                handleToggle({ ...created, name: newName });
-            }
-            setFilterText("");
-        } catch (err: any) {
-            setMessage(err.response?.data?.detail ?? "Unable to add ingredient");
-        }
-    },[newName, saveIngredientAsync, handleToggle, setMessage]);
+    const handleAddNew = () => runAction(async () => {
+        const created = await saveIngredientAsync({ name: newName, affiliate_link: '' });
+        handleToggle(created);
+        setFilterText("");
+    }, { failure: "Unable to add ingredient" });
 
     const handleKeyDown = (evt: KeyboardEvent) => {
         if (evt.key !== "Enter" || evt.nativeEvent.isComposing || !search) return;
@@ -86,7 +70,7 @@ const IngredientGrid = (props: IngredientGridProperties) => {
                     fullWidth
                     label="Find an ingredient"
                     value={filterText}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) => setFilterText(e.target.value)}
+                    onChange={(e) => setFilterText(e.target.value)}
                     onKeyDown={handleKeyDown}
                     helperText={search
                         ? `${filteredItems.length} of ${items.length} match. Press Enter to add the top result.`

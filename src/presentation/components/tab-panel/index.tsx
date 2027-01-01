@@ -1,5 +1,4 @@
 import Box from '@mui/material/Box';
-import Typography from '@mui/material/Typography';
 
 interface CustomTabPanelProperties {
   children?: React.ReactNode;
@@ -7,24 +6,12 @@ interface CustomTabPanelProperties {
   value: number;
 }
 
-const CustomTabPanel = (props: CustomTabPanelProperties) => {
-    const { children, value, index, ...other } = props;
-  
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`simple-tabpanel-${index}`}
-        aria-labelledby={`simple-tab-${index}`}
-        {...other}
-      >
-        {value === index && (
-          <Box sx={{ p: 3 }}>
-            <Typography>{children}</Typography>
-          </Box>
-        )}
-      </div>
-    );
-  }
+const CustomTabPanel = ({ children, value, index }: CustomTabPanelProperties) => {
+  return (
+    <div role="tabpanel" hidden={value !== index}>
+      {value === index && <Box sx={{ p: 3, typography: 'body1' }}>{children}</Box>}
+    </div>
+  );
+}
 
 export default CustomTabPanel;

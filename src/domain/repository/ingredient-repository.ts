@@ -1,12 +1,9 @@
-import { Ingredient } from "../model/ingredient";
-import { Product } from "../model/product";
+import { Ingredient, SaveIngredient } from "../model/ingredient";
 
 export interface IIngredientRepository {
     getList(): Promise<Ingredient[]>;
     getItem(id: string): Promise<Ingredient>;
-    creatItem(data: Ingredient): Promise<Ingredient>;
-    updateItem(id: string, data: Ingredient): Promise<Ingredient>;
+    createItem(data: SaveIngredient): Promise<Ingredient>;
+    updateItem(id: string, data: SaveIngredient): Promise<Ingredient>;
     remove(id: string): Promise<void>;
-    getIngredienProducts(id: number): Promise<Product[]>;
-    saveProducts(id: number, data: Product[]): Promise<Product[]>;
 }

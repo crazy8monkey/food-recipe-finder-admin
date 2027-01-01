@@ -1,29 +1,29 @@
-import { Blog } from "../domain/model/blog";
+import { IBlogRepository } from "../domain/repository/blog-repository";
+import { Blog, SaveBlog } from "../domain/model/blog";
 import BaseAPIClient from "./base-client";
 
-export default class BlogClient extends BaseAPIClient<any> {
+export default class BlogClient extends BaseAPIClient implements IBlogRepository {
     constructor() {
         super('/blog')
     }
-    
+
     async getPosts(): Promise<Blog[]> {
-        return await this.get<Blog[]>('').then((response) => response.data);
+        return this.get<Blog[]>('');
     }
 
     async getPost(id: string): Promise<Blog> {
-        return await this.get<Blog>(`/${id}`).then((response) => response.data);
+        return this.get<Blog>(`/${id}`);
     }
 
-    async newPost(post: Blog): Promise<Blog> {
-        return await this.post<Blog>('', post).then((response) => response.data);
+    async newPost(post: SaveBlog): Promise<Blog> {
+        return this.post<Blog>('', post);
     }
 
-    async updatePost(slug:string, post: Blog): Promise<Blog> {
-        return await this.put<Blog>(`/${slug}`, post).then((response) => response.data);
+    async updatePost(slug: string, post: SaveBlog): Promise<Blog> {
+        return this.put<Blog>(`/${slug}`, post);
     }
 
-    async removePost(slug:string): Promise<void> {
-        return await this.delete(`/${slug}`);
+    async removePost(slug: string): Promise<void> {
+        return this.delete(`/${slug}`);
     }
-
 }

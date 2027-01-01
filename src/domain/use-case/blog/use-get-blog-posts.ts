@@ -11,4 +11,3 @@ export const useGetBlogPosts = (
         staleTime: 1000
     })
 }
-

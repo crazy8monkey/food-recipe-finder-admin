@@ -1,5 +1,5 @@
 import './styles.scss';
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
     Container,
     TextField,
@@ -7,25 +7,20 @@ import {
     Typography,
     Box
 } from '@mui/material'
-import LoginClient from '../../api/login-client';
-import LoginAdapter from '../../domain/adapter/login-adapter';
+import { loginRepository } from '../../repositories';
+import { useRunAction } from '../hooks/use-run-action';
 import { useLogin } from '../../domain/use-case/use-login';
 
 const Login = () => {
-
-    const loginAdapter = useMemo(() => {
-        return new LoginAdapter(new LoginClient());
-    }, [])
-
-    const { mutateAsync: loginUser } = useLogin(loginAdapter)
+    const runAction = useRunAction();
+    const { mutateAsync: loginUser } = useLogin(loginRepository);
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
-    const handleSubmit = useCallback(async(evt: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = (evt: React.FormEvent<HTMLFormElement>) => {
         evt.preventDefault();
-        await loginUser({ email, password })
-    }, [email, password, loginUser])
-    
+        return runAction(() => loginUser({ email, password }), { failure: "Unable to log in" });
+    };
 
     return (
         <Container maxWidth="sm">

@@ -1,17 +1,15 @@
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
-import { AlgoliaResponse } from '../../model/algolia';
+import { ImportResult } from '../../model/import';
 import { IImportRepository } from '../../repository/import-repository';
 
 export const useImportRecipes = (
     repository: IImportRepository
-): UseMutationResult<AlgoliaResponse, void, File, unknown> => {
+): UseMutationResult<ImportResult, Error, File> => {
     return useMutation({
-        
-        mutationFn: async (data: File): Promise<any> => {
+        mutationFn: (file: File) => {
             const formData = new FormData();
-            formData.append('file', data);
+            formData.append('file', file);
             return repository.saveRecipes(formData);
-        }   
+        }
     });
 }
-

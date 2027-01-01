@@ -19,6 +19,13 @@ You may also see any lint errors in the console.
 Launches the test runner in the interactive watch mode.\
 See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
+### `npm run test:coverage`
+
+Runs every test once and reports coverage for all of `src`. Fails if coverage drops below the
+limits in the `jest` section of `package.json`. The full report is written to `coverage/`.
+
+Tests use a fake API (`src/test/fake-api.ts`), so they never send requests to the real one.
+
 ### `npm run build`
 
 Builds the app for production to the `build` folder.\
@@ -64,6 +71,13 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/a
 ### Deployment
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run test:coverage`
+
+Runs every test once and reports coverage for all of `src`. Fails if coverage drops below the
+limits in the `jest` section of `package.json`. The full report is written to `coverage/`.
+
+Tests use a fake API (`src/test/fake-api.ts`), so they never send requests to the real one.
 
 ### `npm run build` fails to minify
 

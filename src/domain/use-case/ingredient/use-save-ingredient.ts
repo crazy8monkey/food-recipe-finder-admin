@@ -1,34 +1,26 @@
 import { useMutation, UseMutationResult, useQueryClient } from '@tanstack/react-query';
 import { IIngredientRepository } from '../../repository/ingredient-repository';
-import { Ingredient } from '../../model/ingredient';
+import { Ingredient, SaveIngredient } from '../../model/ingredient';
+import { addToCachedList } from '../../services/cached-list';
 
 export const useSaveIngredient = (
     repository: IIngredientRepository
-): UseMutationResult<Ingredient| void, Error, Ingredient, unknown> => {
-    const queryClient = useQueryClient()
+): UseMutationResult<Ingredient, Error, SaveIngredient> => {
+    const queryClient = useQueryClient();
+
     return useMutation({
-        mutationFn:(data: Ingredient): Promise<Ingredient| void> => {
-            console.log("data => ", data)
-            if(data.ingredient_id) {
-                return repository.updateItem(data.ingredient_id, data);                    
-            } else {
-                return repository.creatItem(data);
-            }
+        mutationFn: (data: SaveIngredient) => {
+            return data.ingredient_id
+                ? repository.updateItem(data.ingredient_id, data)
+                : repository.createItem(data);
         },
-        onSuccess(data, variables) {
-            if(variables.ingredient_id) {
-                queryClient.setQueryData(['ingredient', variables.ingredient_id], variables)
-            } else if (data?.ingredient_id) {
-                queryClient.setQueryData(['ingredient-list'], (oldData: Ingredient[]) => {
-                    const newData = [...oldData];
-                    newData.push({
-                        ingredient_id: data.ingredient_id,
-                        ...variables
-                    })
-                    return newData;
-                });
+        onSuccess: (saved, data) => {
+            if (data.ingredient_id) {
+                // Updating returns no body
+                queryClient.setQueryData(['ingredient', data.ingredient_id], data);
+            } else if (saved) {
+                addToCachedList<Ingredient>(queryClient, 'ingredient-list', saved);
             }
         }
     });
 }
-

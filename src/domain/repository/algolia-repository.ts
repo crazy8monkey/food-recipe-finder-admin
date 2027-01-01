@@ -1,8 +1,6 @@
-import { AlgoliaResponse } from "../model/algolia";
+import { AlgoliaIndex, AlgoliaResponse } from "../model/algolia";
 
 export interface IAlgoliaRepository {
-    ingredients(): Promise<AlgoliaResponse>;
-    recipes(): Promise<AlgoliaResponse>;
-    categories(): Promise<AlgoliaResponse>;
-    logs(): Promise<any>;
+    importIndex(index: AlgoliaIndex): Promise<AlgoliaResponse>;
+    importSearchLogs(): Promise<unknown[]>;
 }

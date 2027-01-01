@@ -1,14 +1,5 @@
-import { 
-    useState, 
-    useEffect, 
-    useMemo,
-    useCallback,
-    useContext
-} from 'react'
-import { 
-    Link, 
-    useParams 
-} from "react-router-dom";
+import { useState, useEffect } from 'react'
+import { Link, useParams } from "react-router-dom";
 import {
     Box,
     TextField,
@@ -17,68 +8,44 @@ import {
     Tab,
     Tabs
 } from '@mui/material'
-import CategoryAdapter from '../../domain/adapter/category-adapter';
-import CategoryClient from '../../api/category-client';
-import { SnackBarContext } from '../../context/snackbar';
+import { categoryRepository } from '../../repositories';
 import { useGetCategory } from '../../domain/use-case/category/use-get-category';
 import { useSaveCategory } from '../../domain/use-case/category/use-save-category';
 import { useGetCategoryRecipes } from '../../domain/use-case/category/use-get-category-recipes';
-import RecipeLine from './recipe-line';
-import { Recipe } from '../../domain/model/recipe';
 import { useGetCategories } from '../../domain/use-case/category/use-get-categories';
-import { Category } from '../../domain/model/category';
-import CustomTabPanel from '../components/tab-panel';
 import { useSwitchRecipeCategory } from '../../domain/use-case/category/use-switch-recipe-category';
+import CustomTabPanel from '../components/tab-panel';
+import { useRunAction } from '../hooks/use-run-action';
+import RecipeLine from './recipe-line';
 
 const CategoriesEdit = () => {
-    
-    const params = useParams()
+    const categoryId = useParams().category_id as string;
+    const runAction = useRunAction();
 
-    const { setMessage } = useContext(SnackBarContext);
+    const currentCategory = useGetCategory(categoryRepository, categoryId);
+    const currentRecipes = useGetCategoryRecipes(categoryRepository, categoryId);
+    const { data: categories = [] } = useGetCategories(categoryRepository);
+    const { mutateAsync: saveCategoryAsync } = useSaveCategory(categoryRepository);
+    const { mutateAsync: switchRecipeAsync } = useSwitchRecipeCategory(categoryRepository, categoryId);
+
     const [tabIndex, setTabIndex] = useState(0);
-    const handleTabChange = (event: unknown, newValue: number) => {
-        setTabIndex(newValue);
-    };
-
-    const categoryAdapter = useMemo(() => {
-        return new CategoryAdapter(new CategoryClient());
-    }, [])
-
-    const currentCategory = useGetCategory(categoryAdapter, params.category_id);
-    const currentRecipes = useGetCategoryRecipes(categoryAdapter, params.category_id);
-    const categoryList = useGetCategories(categoryAdapter)
-    const { mutateAsync: updateCategory} = useSaveCategory(categoryAdapter)
-    const { mutateAsync: switchRecipeAsync } = useSwitchRecipeCategory(categoryAdapter, params.category_id as string)
-    const [selectableCatories, setSelectableCatories] = useState<Category[]>([])
-
     const [name, setName] = useState<string>('');
 
-    useEffect(() => {
-        if(currentCategory.data) {
-            setName(currentCategory.data.name);
-        }
-    }, [currentCategory.data])
-
+    const otherCategories = categories.filter((category) => category.category_id !== categoryId);
 
     useEffect(() => {
-        if(categoryList.data && params.category_id) {
-            const filteredCatories = categoryList.data.filter(category => category.category_id !== params.category_id);
-            setSelectableCatories(filteredCatories);
-        }
-    }, [categoryList.data, params.category_id])
-    
-    const saveCategory = useCallback(async() => {
-        if(params.category_id) {
-            await updateCategory({
-                id: params.category_id,
-                category: {
-                    name
-                }
-            });
-            setMessage("Category Updated");
-        }
-        
-    }, [params.category_id, name, updateCategory, setMessage]); 
+        if (currentCategory.data) setName(currentCategory.data.name);
+    }, [currentCategory.data]);
+
+    const saveCategory = () => runAction(
+        () => saveCategoryAsync({ id: categoryId, category: { name } }),
+        { success: "Category Updated", failure: "Unable to update category" }
+    );
+
+    const switchRecipe = (recipe_id: string, category_id: string) => runAction(
+        () => switchRecipeAsync({ recipe_id, category_id }),
+        { failure: "Unable to switch category" }
+    );
 
     return (
         <Container>
@@ -86,7 +53,7 @@ const CategoriesEdit = () => {
                 <Link to='/categories'>Categories</Link> &gt; Categories
             </Box>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tabs value={tabIndex} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tabs value={tabIndex} onChange={(_, index: number) => setTabIndex(index)} aria-label="Category sections">
                     <Tab label="Category"/>
                     <Tab label="Recipes"/>
                 </Tabs>
@@ -127,21 +94,18 @@ const CategoriesEdit = () => {
 
                     {currentRecipes.data &&    
                         <Box style={{margin: '15px 0px'}}>
-                            {currentRecipes.data.map((recipe:Recipe) => {
-                                return (
-                                    <RecipeLine 
-                                        recipe={recipe}
-                                        currentCategories={selectableCatories}
-                                        current_category={params.category_id} 
-                                        switchRecipe={switchRecipeAsync}
-                                    />
-                                )
-                            })}
+                            {currentRecipes.data.map((recipe) => (
+                                <RecipeLine
+                                    key={recipe.recipe_id}
+                                    recipe={recipe}
+                                    categories={otherCategories}
+                                    onSwitch={switchRecipe}
+                                />
+                            ))}
                         </Box>
                     }
                 </Box>
             </CustomTabPanel>
-            
         </Container>
     )
 }

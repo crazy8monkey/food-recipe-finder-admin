@@ -1,36 +1,26 @@
-import { useCallback, useContext, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar, Box, Button, Container, IconButton, Typography } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import BrandAdapter from '../../domain/adapter/brand-adapter';
-import BrandClient from '../../api/brand-client';
+import { brandRepository } from '../../repositories';
 import { useGetBrands } from '../../domain/use-case/brand/use-get-brands';
 import { useRemoveBrand } from '../../domain/use-case/brand/use-remove-brand';
-import { SnackBarContext } from '../../context/snackbar';
+import { useRunAction } from '../hooks/use-run-action';
 import { Brand } from '../../domain/model/brand';
 import PaginationContainer from '../components/pagination-container';
 
 const BrandsList = () => {
+    const runAction = useRunAction();
+    const brandList = useGetBrands(brandRepository);
+    const { mutateAsync: removeBrandAsync } = useRemoveBrand(brandRepository);
 
-    const { setMessage } = useContext(SnackBarContext);
-
-    const brandAdapter = useMemo(() => {
-        return new BrandAdapter(new BrandClient());
-    }, [])
-
-    const brandList = useGetBrands(brandAdapter);
-    const { mutateAsync: removeBrandAsync } = useRemoveBrand(brandAdapter);
-
-    const removeBrand = useCallback(async(brand: Brand) => {
+    const removeBrand = async (brand: Brand) => {
         if (!window.confirm(`Delete ${brand.name}? This can't be undone.`)) return;
 
-        try {
-            await removeBrandAsync(brand.brand_id);
-            setMessage("Brand Removed");
-        } catch (err: any) {
-            setMessage(err.response?.data?.detail ?? "Unable to remove brand");
-        }
-    }, [removeBrandAsync, setMessage]);
+        await runAction(
+            () => removeBrandAsync(brand.brand_id),
+            { success: "Brand Removed", failure: "Unable to remove brand" }
+        );
+    };
 
     const columns = [
         {

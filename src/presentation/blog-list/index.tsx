@@ -2,31 +2,22 @@ import { Box, Button, Container, IconButton, Typography } from "@mui/material";
 import PaginationContainer from "../components/pagination-container";
 import { Blog } from "../../domain/model/blog";
 import { Link } from "react-router-dom";
-import { useCallback, useContext, useMemo } from "react";
 import DeleteIcon from '@mui/icons-material/Delete';
-import BlogAdapter from "../../domain/adapter/blog-adapter";
-import BlogClient from "../../api/blog-client";
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import { blogRepository } from "../../repositories";
 import { useGetBlogPosts } from "../../domain/use-case/blog/use-get-blog-posts";
-import { useRemoveBlogPost } from "../../domain/use-case/blog/use-delete-blog-post";
-import { SnackBarContext } from "../../context/snackbar";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEye } from '@fortawesome/free-solid-svg-icons';
+import { useRemoveBlogPost } from "../../domain/use-case/blog/use-remove-blog-post";
+import { useRunAction } from "../hooks/use-run-action";
 
 const BlogList = () => {
+    const runAction = useRunAction();
+    const blogList = useGetBlogPosts(blogRepository);
+    const { mutateAsync: removeBlogPostAsync } = useRemoveBlogPost(blogRepository);
 
-    const { setMessage } = useContext(SnackBarContext);
-
-    const blogAdapter = useMemo(() => {
-        return new BlogAdapter(new BlogClient());
-    }, []);
-
-    const blogList = useGetBlogPosts(blogAdapter);
-    const { mutateAsync: removeBlogPostAsync } = useRemoveBlogPost(blogAdapter)
-
-    const removeBlog = useCallback(async(slug: string) => {
-        await removeBlogPostAsync(slug);     
-        setMessage("Blog Post Removed");
-    }, [setMessage, removeBlogPostAsync])
+    const removeBlog = (slug: string) => runAction(
+        () => removeBlogPostAsync(slug),
+        { success: "Blog Post Removed", failure: "Unable to remove blog post" }
+    );
 
     const columns = [  
         { 
@@ -43,17 +34,13 @@ const BlogList = () => {
             key: "visible", 
             label: "Visible",
             filterable: true,
-            render: (row: Blog) => row.visible && (
-                <div style={{fontSize:'20px', color: '#11b0fb'}}>
-                    <FontAwesomeIcon icon={faEye} />
-                </div>
-            ),
+            render: (row: Blog) => row.visible && <VisibilityIcon sx={{ color: '#11b0fb' }} />,
         },
         { 
             key: "remove", 
             label: "",
             render: (row: Blog) => (
-                <IconButton edge="end" aria-label="delete" onClick={() => removeBlog(row.slug as string)}>
+                <IconButton edge="end" aria-label="delete" onClick={() => removeBlog(row.slug)}>
                     <DeleteIcon />
                 </IconButton>
             )
@@ -67,7 +54,7 @@ const BlogList = () => {
                     <Typography variant='h2'>Blog Posts</Typography>
                 </Box>
                 <Box>
-                    <Button href="/blog/add" variant="text">ADD BLOG POST</Button>
+                    <Button component={Link} to="/blog/add" variant="text">ADD BLOG POST</Button>
                 </Box>
             </Container>
             <PaginationContainer 

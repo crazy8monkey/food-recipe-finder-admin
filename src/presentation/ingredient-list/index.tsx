@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useContext } from 'react';
+import { useState } from 'react';
 import { Link } from "react-router-dom";
 import {
     Container,
@@ -9,9 +9,8 @@ import {
     Button
 } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
-import { SnackBarContext } from '../../context/snackbar';
+import { ingredientRepository } from '../../repositories';
+import { useRunAction } from '../hooks/use-run-action';
 import { useSaveIngredient } from '../../domain/use-case/ingredient/use-save-ingredient';
 import PaginationContainer from '../components/pagination-container';
 import { Ingredient } from '../../domain/model/ingredient';
@@ -19,32 +18,22 @@ import { useGetIngredients } from '../../domain/use-case/ingredient/use-get-ingr
 import { useRemoveIngredient } from '../../domain/use-case/ingredient/use-remove-ingredient';
 
 const IngredientList = () => {
+    const runAction = useRunAction();
+    const [newIngredient, setNewIngredient] = useState("");
 
-    const { setMessage } = useContext(SnackBarContext)
+    const ingredientList = useGetIngredients(ingredientRepository);
+    const { mutateAsync: removeIngredientAsync } = useRemoveIngredient(ingredientRepository);
+    const { mutateAsync: saveIngredientAsync } = useSaveIngredient(ingredientRepository);
 
-    const ingredientAdapter = useMemo(() => {
-        return new IngredientAdapter(new IngredientClient());
-    }, [])
+    const saveIngredient = () => runAction(async () => {
+        await saveIngredientAsync({ name: newIngredient, affiliate_link: '' });
+        setNewIngredient('');
+    }, { success: "Ingredient Added", failure: "Unable to add ingredient" });
 
-    const nutritionList = useGetIngredients(ingredientAdapter);
-    const { mutateAsync: removeIngredientAsync } = useRemoveIngredient(ingredientAdapter)
-    const { mutateAsync: saveIngredientAsync} = useSaveIngredient(ingredientAdapter)
-
-    const [newNutrition, setNewNutrition] = useState("");
-   
-    const saveIntrution = useCallback(async() => {
-        await saveIngredientAsync({ 
-            name: newNutrition, 
-            affiliate_link: ''
-        });
-        setMessage("Ingredient Added");
-        setNewNutrition('');
-    }, [newNutrition, saveIngredientAsync, setMessage, setNewNutrition]);
-
-    const removeNutrition = useCallback(async(nutritionId: string) => {
-        await removeIngredientAsync(nutritionId);
-        setMessage("Ingredient Removed");
-    }, [setMessage, removeIngredientAsync])
+    const removeIngredient = (ingredientId: string) => runAction(
+        () => removeIngredientAsync(ingredientId),
+        { success: "Ingredient Removed", failure: "Unable to remove ingredient" }
+    );
 
     const columns = [  
         { 
@@ -58,16 +47,10 @@ const IngredientList = () => {
             filterable: true
         },
          { 
-            key: "affiliant_link", 
-            label: "Affiliant Link",
-            render: (row: Ingredient) => (
-                <>
-                    {row.affiliate_link !== "" && 
-                        <Link to={row.affiliate_link} target='_blank'>
-                            View Product  
-                        </Link>
-                    }
-                </>
+            key: "affiliate_link", 
+            label: "Affiliate Link",
+            render: (row: Ingredient) => row.affiliate_link && (
+                <Link to={row.affiliate_link} target='_blank'>View Product</Link>
             ),
         },
         { 
@@ -75,7 +58,7 @@ const IngredientList = () => {
             label: "",
             align: "right" as const,
             render: (row: Ingredient) => (
-                <IconButton color="error" onClick={() => removeNutrition(row.ingredient_id as string)}>
+                <IconButton color="error" aria-label={`Delete ${row.name}`} onClick={() => removeIngredient(row.ingredient_id)}>
                     <DeleteIcon />
                 </IconButton>
             ),
@@ -90,19 +73,18 @@ const IngredientList = () => {
                 </Box>
                 <Box style={{margin: "0px 0px 15px 0px"}}>
                     <TextField 
-                        id="outlined-basic" 
                         label="Add Nutrition" 
                         variant="outlined" 
                         fullWidth
-                        value={newNutrition}
-                        onChange={(evt) => setNewNutrition(evt.target.value)}
+                        value={newIngredient}
+                        onChange={(evt) => setNewIngredient(evt.target.value)}
                     />
-                    <Button variant="text" onClick={() => saveIntrution()}>Save</Button>
+                    <Button variant="text" onClick={saveIngredient}>Save</Button>
                 </Box>
             </Container>
             <PaginationContainer 
                 rowKey="ingredient_id" 
-                queryResult={nutritionList} 
+                queryResult={ingredientList} 
                 columns={columns} 
             />
         </>

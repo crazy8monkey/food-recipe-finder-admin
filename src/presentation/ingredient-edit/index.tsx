@@ -1,5 +1,4 @@
-import './styles.scss';
-import React, { useState, useEffect, useMemo, useCallback, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useParams } from "react-router-dom";
 import {
     Container,
@@ -7,47 +6,32 @@ import {
     Box,
     Button,
 } from '@mui/material'
-import IngredientAdapter from '../../domain/adapter/ingredient-adapter';
-import IngredientClient from '../../api/ingredient-client';
+import { ingredientRepository } from '../../repositories';
 import { useSaveIngredient } from '../../domain/use-case/ingredient/use-save-ingredient';
-import { SnackBarContext } from '../../context/snackbar';
+import { useRunAction } from '../hooks/use-run-action';
 import { useGetIngredient } from '../../domain/use-case/ingredient/use-get-ingredient';
 
 const IngredientEdit = () => {
-    
-    const params = useParams()
+    const { id } = useParams();
+    const runAction = useRunAction();
 
-    const { setMessage } = useContext(SnackBarContext);
-
-    const ingredientAdapter = useMemo(() => {
-        return new IngredientAdapter(new IngredientClient());
-    }, [])
-
-    const ingredient = useGetIngredient(ingredientAdapter, params.id)
-    const { mutateAsync: updateIngredientInfo } = useSaveIngredient(ingredientAdapter)
+    const { data } = useGetIngredient(ingredientRepository, id);
+    const { mutateAsync: saveIngredientAsync } = useSaveIngredient(ingredientRepository);
 
     const [name, setName] = useState<string>('');
-    const [affiliateLink, setAffilianLink] = useState<string>('');
-    
+    const [affiliateLink, setAffiliateLink] = useState<string>('');
+
     useEffect(() => {
-        if(ingredient.data) {
-            setName(ingredient.data.name);
-            setAffilianLink(ingredient.data.affiliate_link)
-            
+        if (data) {
+            setName(data.name);
+            setAffiliateLink(data.affiliate_link ?? '');
         }
-    }, [ingredient.data]);
+    }, [data]);
 
-    const saveNutritionInfo = useCallback(async() => {
-        if (!params.id) return;
-
-        await updateIngredientInfo({
-            ingredient_id: params.id,
-            name,
-            affiliate_link: affiliateLink !== undefined ? affiliateLink : ''
-        });
-        setMessage("Ingredient Info Updated");
-    }, [params.id, name, affiliateLink, updateIngredientInfo, setMessage]);
-
+    const saveIngredient = () => runAction(
+        () => saveIngredientAsync({ ingredient_id: id, name, affiliate_link: affiliateLink }),
+        { success: "Ingredient Info Updated", failure: "Unable to update ingredient" }
+    );
 
     return (
         <Container>
@@ -66,15 +50,15 @@ const IngredientEdit = () => {
             </Box>
             <Box style={{margin: '15px 0px'}}>
                 <TextField 
-                    label="Affiliant Link" 
-                    name="name"
+                    label="Affiliate Link" 
+                    name="affiliate_link"
                     value={affiliateLink}
-                    onChange={(evt) => setAffilianLink(evt.target.value)}
+                    onChange={(evt) => setAffiliateLink(evt.target.value)}
                     fullWidth
                     variant='outlined' 
                 />
             </Box>
-            <Button onClick={saveNutritionInfo}>SAVE INFO</Button>
+            <Button onClick={saveIngredient} disabled={!data}>SAVE INFO</Button>
         </Container>
     );
 }

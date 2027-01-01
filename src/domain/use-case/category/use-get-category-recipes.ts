@@ -8,13 +8,8 @@ export const useGetCategoryRecipes = (
 ): UseQueryResult<Recipe[]> => {
     return useQuery({
         queryKey:['category-recipes', id],
-        queryFn:() => {
-            if(id) {
-                return repository.getRecipes(id)
-            }
-        },
+        queryFn:() => repository.getRecipes(id as string),
         staleTime: 1000,
         enabled: !!id
     })
 }
-
