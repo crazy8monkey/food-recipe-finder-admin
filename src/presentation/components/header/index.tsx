@@ -18,6 +18,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 
 import SettingsIcon from '@mui/icons-material/Settings';
 import { MenuItem } from '../../../domain/model/menu-item';
+import { clearTokens } from '../../../api/auth-tokens';
 
 const drawerMenu = () => {
   const links:MenuItem[] = [
@@ -76,7 +77,7 @@ const Header = () => {
   const [drawerState, setDrawerState] = useState<boolean>(false);
 
   const logout = () => {
-    localStorage.removeItem('admin_token');
+    clearTokens();
     navigate(`/`);
   }
 

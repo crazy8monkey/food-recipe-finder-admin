@@ -5,4 +5,6 @@ export interface Login {
 
 export interface TokenResponse {
     token: string;
+    refresh_token?: string;
+    expires_in?: number;
 }

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Login, TokenResponse } from "../model/login";
 import { ILoginRepository } from "../repository/login-repository";
+import { saveTokens } from "../../api/auth-tokens";
 import { useMutation, UseMutationResult } from '@tanstack/react-query';
 
 export const useLogin = (
@@ -11,7 +12,7 @@ export const useLogin = (
     return useMutation({
         mutationFn:(data:Login): Promise<TokenResponse> => repository.login(data, 'admin'),
         onSuccess: (data: TokenResponse) => {
-            localStorage.setItem("admin_token", data.token);
+            saveTokens(data);
             navigate(`/recipes`)
         }
     });
